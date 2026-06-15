@@ -1,0 +1,25 @@
+name: Supabase Keepalive
+
+# 每3天自动 ping Supabase，防止免费计划因7天无活动被暂停
+on:
+  schedule:
+    - cron: '0 2 */3 * *'   # 每3天 UTC 02:00 执行（北京时间10:00）
+  workflow_dispatch:          # 支持手动触发
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase to prevent auto-pause
+        run: |
+          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            "https://uzerfawdpgrcpxqfprcr.supabase.co/rest/v1/entries?select=id&limit=1" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}")
+          echo "Supabase ping status: $HTTP_STATUS"
+          if [ "$HTTP_STATUS" = "200" ]; then
+            echo "✅ Supabase is active and responding"
+          else
+            echo "❌ Supabase returned unexpected status: $HTTP_STATUS"
+            exit 1
+          fi
