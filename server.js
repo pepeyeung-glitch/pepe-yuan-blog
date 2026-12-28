@@ -142,8 +142,10 @@ function escapeHtmlAttr(str) {
 function isSiteLockBypassPath(method, rawPath) {
   const p = normalizeSitePath(rawPath);
   const low = p.toLowerCase();
-  // Always allowed public portfolio & download API
+  // Always allowed public portfolio hub, cases & download API
+  if (low === '/pepe/projects' || low.startsWith('/pepe/projects/')) return true;
   if (low === '/pepe/ai-archive' || low.startsWith('/pepe/ai-archive/')) return true;
+  if (low === '/pepe/org-chart' || low.startsWith('/pepe/org-chart/')) return true;
   if (method === 'POST' && low === '/api/pepe/ai-archive/download') return true;
   if (low === '/robots.txt') return true;
   // Admin & auth routes retain their own authentication
@@ -202,7 +204,7 @@ function renderSiteLockHtml(errMsg, nextPath) {
     <div class="body">
       <h1>站点升级维护中</h1>
       <p>当前个人主页与部分栏目正在整理更新，暂不对外开放访问。欢迎先浏览已公开发布的 AI 实战作品集。</p>
-      <a class="cta" href="/pepe/ai-archive/">浏览已公开的 AI 实战作品集 <span>→</span></a>
+      <a class="cta" href="/pepe/projects/">浏览已公开的 HR 自动化与 AI 作品集 <span>→</span></a>
       <div class="divider"></div>
       <div class="unlock-label">站长 / 受邀访客临时解锁</div>
       <form method="POST" action="/unlock" autocomplete="off">
@@ -295,8 +297,12 @@ app.use((req, res, next) => {
 
 // Static files (local uploads for dev; Supabase Storage used in production via URLs)
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
-// Keep private portfolio route out of search engine indexes
-app.use(['/pepe/ai-archive', '/public/pepe/ai-archive'], (req, res, next) => {
+// Keep private portfolio routes out of search engine indexes
+app.use([
+  '/pepe/projects', '/public/pepe/projects',
+  '/pepe/ai-archive', '/public/pepe/ai-archive',
+  '/pepe/org-chart', '/public/pepe/org-chart',
+], (req, res, next) => {
   res.set('X-Robots-Tag', 'noindex, nofollow');
   next();
 });

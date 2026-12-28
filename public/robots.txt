@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /pepe/projects
+Disallow: /public/pepe/projects
 Disallow: /pepe/ai-archive
 Disallow: /public/pepe/ai-archive
+Disallow: /pepe/org-chart
+Disallow: /public/pepe/org-chart
 Sitemap: https://www.pepeyuan.com/public/sitemap.xml
