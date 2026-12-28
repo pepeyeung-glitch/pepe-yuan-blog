@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Pepe Yeung | 多级组织全景看板与架构图自动化生成器</title>
+<title>Pepe Yeung | Multi-Tier Org Chart &amp; Panorama Generator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Mono:wght@400;500&family=LXGW+WenKai+TC&family=Long+Cang&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js" onerror="window.__loadPptxFallback()"></script>
 <script>
 window.__loadPptxFallback = function() {
@@ -33,11 +33,11 @@ window.__loadPptxFallback = function() {
     --corp-orange: #E6724B;
     --corp-dark: #0F1423;
     --corp-grey: #76879B;
-    --font-display: 'Space Grotesk', 'LXGW WenKai TC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
-    --font-body: 'Space Grotesk', 'LXGW WenKai TC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
-    --font-script: 'Caveat', 'Long Cang', 'KaiTi', cursive;
+    --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-script: 'Caveat', cursive;
     --font-mono: 'DM Mono', ui-monospace, Consolas, monospace;
-    --font-corp: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif;
+    --font-corp: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -156,7 +156,7 @@ window.__loadPptxFallback = function() {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: clamp(26px, 3.6vh, 42px) clamp(38px, 4.4vw, 66px) clamp(22px, 2.8vh, 34px);
+    padding: clamp(24px, 3.2vh, 38px) clamp(38px, 4.4vw, 66px) clamp(20px, 2.6vh, 30px);
     background:
       radial-gradient(120% 90% at 20% 10%, rgba(255, 255, 255, 0.22), transparent 60%),
       radial-gradient(140% 100% at 80% 95%, rgba(0, 0, 0, 0.06), transparent 55%),
@@ -175,7 +175,7 @@ window.__loadPptxFallback = function() {
   }
   .slide > * { position: relative; z-index: 2; }
 
-  /* Dark Cobalt Closing Variant (.ink) */
+  /* Dark Cobalt Closing Variant */
   .slide-ink {
     background:
       radial-gradient(90% 80% at 80% 20%, rgba(45, 79, 184, 0.38), transparent 60%),
@@ -194,9 +194,9 @@ window.__loadPptxFallback = function() {
     align-items: center;
     justify-content: space-between;
     font-family: var(--font-mono);
-    font-size: clamp(11px, 0.95vw, 14px);
+    font-size: clamp(11px, 0.92vw, 13.5px);
     font-weight: 500;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.11em;
     text-transform: uppercase;
     flex-shrink: 0;
     gap: 16px;
@@ -211,13 +211,13 @@ window.__loadPptxFallback = function() {
     align-items: center;
     justify-content: space-between;
     font-family: var(--font-mono);
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 500;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
     opacity: 0.68;
     flex-shrink: 0;
-    margin-top: 12px;
+    margin-top: 10px;
   }
 
   /* Universal Pinned Card */
@@ -227,11 +227,11 @@ window.__loadPptxFallback = function() {
     border: 1.5px solid var(--ink);
     border-radius: 4px;
     box-shadow: 5px 6px 0 0 var(--ink);
-    padding: clamp(16px, 2vh, 24px) clamp(18px, 2vw, 26px);
+    padding: clamp(15px, 1.9vh, 22px) clamp(17px, 1.9vw, 24px);
   }
   .pinned-card.alt { background: var(--paper-2); }
-  .pinned-card.alt2 { background: var(--paper-extra); transform: rotate(0.75deg); }
-  .pinned-card.tilt-l { transform: rotate(-0.7deg); }
+  .pinned-card.alt2 { background: var(--paper-extra); transform: rotate(0.7deg); }
+  .pinned-card.tilt-l { transform: rotate(-0.65deg); }
 
   .pin-svg {
     position: absolute;
@@ -240,16 +240,16 @@ window.__loadPptxFallback = function() {
     z-index: 8;
   }
 
-  /* Cinnabar Red Stamp (-4deg) */
+  /* Cinnabar Red Stamp (-3.5deg) */
   .stamp {
     display: inline-block;
     border: 3px solid var(--red);
     color: var(--red);
     padding: 5px 14px;
     font-family: var(--font-mono);
-    font-size: clamp(11.5px, 0.95vw, 13.5px);
+    font-size: clamp(11px, 0.9vw, 13px);
     font-weight: 500;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     transform: rotate(-3.5deg);
     line-height: 1.2;
@@ -259,7 +259,7 @@ window.__loadPptxFallback = function() {
     font-family: var(--font-script);
     color: var(--ink);
     font-weight: 600;
-    line-height: 1.15;
+    line-height: 1.12;
   }
   .slide-ink .scribble { color: var(--paper); }
   .scribble .u {
@@ -288,9 +288,9 @@ window.__loadPptxFallback = function() {
     border-radius: 999px;
     padding: 3px 10px;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 500;
-    letter-spacing: 0.11em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     white-space: nowrap;
   }
@@ -317,9 +317,9 @@ window.__loadPptxFallback = function() {
     color: var(--paper);
     border: 1.5px solid var(--ink);
     border-radius: 4px;
-    padding: 11px 22px;
+    padding: 11px 20px;
     font-family: var(--font-body);
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 700;
     cursor: pointer;
     text-decoration: none;
@@ -353,19 +353,19 @@ window.__loadPptxFallback = function() {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    gap: 16px;
-    margin: 6px 0 clamp(12px, 1.8vh, 20px);
+    gap: 18px;
+    margin: 6px 0 clamp(12px, 1.6vh, 18px);
     flex-shrink: 0;
   }
   .sec-title {
     font-family: var(--font-display);
-    font-size: clamp(23px, 2.35vw, 37px);
+    font-size: clamp(22px, 2.25vw, 35px);
     font-weight: 700;
-    line-height: 1.18;
-    letter-spacing: -0.02em;
+    line-height: 1.14;
+    letter-spacing: -0.025em;
   }
   .sec-head .scribble {
-    font-size: clamp(18px, 1.45vw, 21px) !important;
+    font-size: clamp(19px, 1.5vw, 23px) !important;
     white-space: nowrap;
     flex-shrink: 0;
   }
@@ -373,34 +373,34 @@ window.__loadPptxFallback = function() {
   /* ===== SCREEN 01: COVER ===== */
   .cover-grid {
     display: grid;
-    grid-template-columns: 1.12fr 0.88fr;
+    grid-template-columns: 1.1fr 0.9fr;
     gap: clamp(24px, 3vw, 44px);
     align-items: center;
     margin: auto 0;
   }
   .cover-title {
     font-family: var(--font-display);
-    font-size: clamp(34px, 4vw, 60px);
+    font-size: clamp(32px, 3.7vw, 54px);
     font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
     margin: 14px 0 14px;
   }
   .cover-lead {
-    font-size: clamp(14.5px, 1.12vw, 17.5px);
-    line-height: 1.66;
+    font-size: clamp(14px, 1.08vw, 16.5px);
+    line-height: 1.62;
     max-width: 580px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .cover-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     margin-top: 14px;
   }
   .dossier-card {
-    padding: clamp(18px, 2.2vh, 24px);
+    padding: clamp(16px, 2vh, 22px);
     box-shadow: 7px 8px 0 0 var(--ink);
   }
   .dossier-head {
@@ -410,6 +410,7 @@ window.__loadPptxFallback = function() {
     padding-bottom: 10px;
     border-bottom: 1.5px dashed rgba(31, 58, 138, 0.42);
     margin-bottom: 12px;
+    gap: 10px;
   }
   .mini-corp-frame {
     background: #FFFFFF;
@@ -423,34 +424,35 @@ window.__loadPptxFallback = function() {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: clamp(14px, 1.8vw, 24px);
-    margin-top: clamp(12px, 1.8vh, 20px);
-    margin-bottom: 6px;
+    margin-top: clamp(10px, 1.6vh, 18px);
+    margin-bottom: 4px;
     flex-shrink: 0;
   }
   .note-mini .note-tag {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 10.5px;
     letter-spacing: 0.13em;
     text-transform: uppercase;
     opacity: 0.72;
     margin-bottom: 4px;
   }
   .note-mini h3 {
-    font-size: clamp(19px, 1.7vw, 25px);
+    font-size: clamp(18px, 1.58vw, 23px);
     font-weight: 700;
     margin-bottom: 4px;
     line-height: 1.18;
+    letter-spacing: -0.02em;
   }
   .note-mini p {
-    font-size: clamp(12.5px, 0.94vw, 14.5px);
-    line-height: 1.48;
+    font-size: clamp(12px, 0.92vw, 14px);
+    line-height: 1.46;
   }
 
   /* ===== SCREEN 02: DOUBLE DILEMMA ===== */
   .table-card {
     padding: 0;
     overflow: visible;
-    margin-bottom: clamp(16px, 2.2vh, 24px);
+    margin-bottom: clamp(14px, 2vh, 22px);
   }
   .table-clip {
     overflow: hidden;
@@ -459,22 +461,22 @@ window.__loadPptxFallback = function() {
   .cmp-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: clamp(12.5px, 0.98vw, 15px);
+    font-size: clamp(12px, 0.95vw, 14.5px);
   }
   .cmp-table th, .cmp-table td {
-    padding: clamp(10px, 1.3vh, 14px) clamp(12px, 1.3vw, 18px);
+    padding: clamp(9px, 1.2vh, 13px) clamp(11px, 1.25vw, 16px);
     text-align: left;
     border-bottom: 1.5px solid rgba(31, 58, 138, 0.4);
     border-right: 1.5px solid rgba(31, 58, 138, 0.4);
-    line-height: 1.42;
+    line-height: 1.38;
   }
   .cmp-table th:last-child, .cmp-table td:last-child { border-right: none; }
   .cmp-table tr:last-child td { border-bottom: none; }
   .cmp-table thead th {
     background: var(--paper-2);
     font-family: var(--font-mono);
-    font-size: 11.5px;
-    letter-spacing: 0.12em;
+    font-size: 11px;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
   }
   .cmp-table tr.highlight-row td {
@@ -487,7 +489,7 @@ window.__loadPptxFallback = function() {
     gap: clamp(18px, 2.2vw, 28px);
     flex: 1;
     min-height: 0;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
   .pain-card {
     display: flex;
@@ -496,26 +498,27 @@ window.__loadPptxFallback = function() {
   }
   .pain-big {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(32px, 3vw, 46px);
+    font-size: clamp(28px, 2.65vw, 40px);
     font-weight: 700;
-    line-height: 1.05;
+    line-height: 1.06;
+    letter-spacing: -0.025em;
     margin: 6px 0 10px;
   }
   .pain-list {
     padding-left: 18px;
-    font-size: clamp(13px, 0.98vw, 15px);
-    line-height: 1.65;
+    font-size: clamp(12.5px, 0.94vw, 14.5px);
+    line-height: 1.58;
   }
-  .pain-list li { margin-bottom: 4px; }
+  .pain-list li { margin-bottom: 5px; }
 
   /* ===== SCREEN 03: CORE ENGINE MECHANICS ===== */
   .engine-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: clamp(16px, 2vw, 26px);
+    gap: clamp(16px, 2vw, 24px);
     flex: 1;
     min-height: 0;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
   .engine-card {
     display: flex;
@@ -524,33 +527,34 @@ window.__loadPptxFallback = function() {
   }
   .step-num-script {
     font-family: 'Caveat', cursive;
-    font-size: clamp(44px, 3.8vw, 58px);
+    font-size: clamp(42px, 3.6vw, 54px);
     font-weight: 700;
     line-height: 0.84;
     margin-bottom: 8px;
   }
   .engine-card h3 {
-    font-size: clamp(18px, 1.55vw, 24px);
+    font-size: clamp(17.5px, 1.48vw, 22px);
     font-weight: 700;
-    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+    margin-bottom: 7px;
   }
   .engine-card p {
-    font-size: clamp(13px, 0.96vw, 14.5px);
-    line-height: 1.56;
-    margin-bottom: 10px;
+    font-size: clamp(12.5px, 0.93vw, 14px);
+    line-height: 1.52;
+    margin-bottom: 9px;
   }
   .engine-bullets {
     padding-left: 18px;
-    font-size: clamp(12.5px, 0.92vw, 14px);
-    line-height: 1.62;
+    font-size: clamp(12px, 0.9vw, 13.5px);
+    line-height: 1.55;
   }
-  .engine-bullets li { margin-bottom: 4px; }
+  .engine-bullets li { margin-bottom: 5px; }
   .card-margin-foot {
-    margin-top: 12px;
-    padding-top: 10px;
+    margin-top: 10px;
+    padding-top: 9px;
     border-top: 1.5px dashed rgba(31, 58, 138, 0.42);
-    font-size: clamp(18px, 1.45vw, 22px);
-    transform: rotate(-1.2deg);
+    font-size: clamp(19px, 1.48vw, 23px);
+    transform: rotate(-1deg);
   }
 
   /* ===== SCREEN 04: LIVE INTERACTIVE SANDBOX ===== */
@@ -558,19 +562,20 @@ window.__loadPptxFallback = function() {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    gap: 12px;
     flex-wrap: wrap;
-    margin: 6px 0 10px;
+    margin: 4px 0 9px;
     flex-shrink: 0;
   }
   .sandbox-title {
-    font-size: clamp(22px, 2.2vw, 32px);
+    font-size: clamp(20px, 1.95vw, 29px);
     font-weight: 700;
-    line-height: 1.15;
+    line-height: 1.14;
+    letter-spacing: -0.025em;
   }
   .preset-tabs {
     display: flex;
-    gap: 8px;
+    gap: 7px;
     flex-wrap: wrap;
   }
   .preset-btn {
@@ -578,9 +583,9 @@ window.__loadPptxFallback = function() {
     background: var(--cream);
     color: var(--ink);
     border-radius: 4px;
-    padding: 6px 12px;
+    padding: 5px 11px;
     font-family: var(--font-body);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     box-shadow: 2px 3px 0 0 var(--ink);
@@ -596,7 +601,7 @@ window.__loadPptxFallback = function() {
   .sandbox-stage {
     display: grid;
     grid-template-columns: 45% 55%;
-    gap: clamp(16px, 1.8vw, 24px);
+    gap: clamp(14px, 1.7vw, 22px);
     flex: 1;
     min-height: 0;
     align-items: stretch;
@@ -614,28 +619,36 @@ window.__loadPptxFallback = function() {
   .excel-ribbon {
     background: var(--excel-green);
     color: #FFFFFF;
-    padding: 8px 14px;
+    padding: 8px 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: 12.5px;
+    font-size: 12px;
     flex-shrink: 0;
   }
   .excel-file-id {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     font-weight: 700;
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 11.5px;
+    min-width: 0;
+  }
+  #xl-filename {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .excel-badge {
     background: rgba(255,255,255,0.2);
     border-radius: 3px;
-    padding: 2px 7px;
-    font-size: 11px;
+    padding: 2px 6px;
+    font-size: 10.5px;
     font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .excel-badge.dirty {
     background: var(--paper);
@@ -651,6 +664,8 @@ window.__loadPptxFallback = function() {
     font-size: 11px;
     cursor: pointer;
     font-family: var(--font-body);
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .excel-reset:hover { background: rgba(255,255,255,0.16); }
 
@@ -660,7 +675,7 @@ window.__loadPptxFallback = function() {
     background: #F1F6F3;
     border-bottom: 1px solid #CBE0D4;
     padding: 6px 10px;
-    gap: 6px;
+    gap: 5px;
     align-items: center;
     flex-wrap: wrap;
     flex-shrink: 0;
@@ -670,9 +685,9 @@ window.__loadPptxFallback = function() {
     border: 1px solid #9FC7B0;
     background: #FFFFFF;
     color: #1B4D32;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 600;
-    padding: 3px 9px;
+    padding: 3px 8px;
     border-radius: 3px;
     cursor: pointer;
     font-family: var(--font-body);
@@ -717,7 +732,7 @@ window.__loadPptxFallback = function() {
     border: 1px solid transparent;
     background: transparent;
     font-family: var(--font-body);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
     color: #14221B;
     width: 100%;
@@ -728,7 +743,7 @@ window.__loadPptxFallback = function() {
   .em-cell input:focus { outline: none; background: #FFFFFF; border-color: var(--excel-green); }
   .em-cell .auto-sum {
     font-family: var(--font-mono);
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 700;
     color: var(--excel-green);
     padding: 1px 3px;
@@ -750,14 +765,14 @@ window.__loadPptxFallback = function() {
   .xl-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 12.5px;
+    font-size: 12px;
   }
   .xl-table th {
     position: sticky;
     top: 0;
     background: #EBF2EE;
     color: #2B4938;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     text-align: left;
     padding: 5px 8px;
@@ -772,7 +787,7 @@ window.__loadPptxFallback = function() {
     vertical-align: middle;
   }
   .xl-table td.row-idx {
-    width: 32px;
+    width: 30px;
     text-align: center;
     background: #F4F8F5;
     color: #6B8275;
@@ -784,7 +799,7 @@ window.__loadPptxFallback = function() {
     border: 1px solid transparent;
     padding: 4px 5px;
     font-family: var(--font-body);
-    font-size: 12.5px;
+    font-size: 12px;
     color: #16211B;
     background: transparent;
     border-radius: 2px;
@@ -805,7 +820,7 @@ window.__loadPptxFallback = function() {
   .excel-tray {
     border-top: 1.5px solid var(--ink);
     background: var(--cream);
-    padding: 9px 12px;
+    padding: 8px 12px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -834,8 +849,8 @@ window.__loadPptxFallback = function() {
     color: #FFFFFF;
     border: 1.5px solid #134E2E;
     border-radius: 4px;
-    padding: 6px 14px;
-    font-size: 12.5px;
+    padding: 6px 13px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
     box-shadow: 3px 3px 0 0 #134E2E;
@@ -847,7 +862,7 @@ window.__loadPptxFallback = function() {
 
   /* Virtual Draggable .xlsx File Card */
   .xlsx-dock {
-    min-height: 52px;
+    min-height: 50px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -857,8 +872,8 @@ window.__loadPptxFallback = function() {
     width: 100%;
     border: 1.5px dashed rgba(31, 58, 138, 0.45);
     border-radius: 4px;
-    padding: 9px 12px;
-    font-size: 12px;
+    padding: 8px 12px;
+    font-size: 11.5px;
     color: var(--ink-soft);
     background: rgba(255, 255, 255, 0.55);
     text-align: center;
@@ -908,7 +923,7 @@ window.__loadPptxFallback = function() {
   .vf-meta { min-width: 0; }
   .vf-name {
     font-family: var(--font-mono);
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
     color: #123D24;
     white-space: nowrap;
@@ -916,7 +931,7 @@ window.__loadPptxFallback = function() {
     text-overflow: ellipsis;
   }
   .vf-sub {
-    font-size: 11px;
+    font-size: 10.5px;
     color: #4D6A5A;
   }
   .quick-drop-btn {
@@ -934,7 +949,6 @@ window.__loadPptxFallback = function() {
   }
   .quick-drop-btn:hover { background: var(--ink-soft); }
 
-  /* Flash animation when Save pressed */
   .excel-panel.saving-pulse { animation: savePulse 0.45s ease; }
   @keyframes savePulse {
     0% { box-shadow: 5px 6px 0 0 var(--ink); }
@@ -962,9 +976,9 @@ window.__loadPptxFallback = function() {
   }
   .gen-title {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 500;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
   }
   .gen-toolbar {
@@ -998,7 +1012,6 @@ window.__loadPptxFallback = function() {
     color: var(--paper);
   }
 
-  /* Dropzone / Processing / Result States */
   .gen-body {
     flex: 1;
     min-height: 0;
@@ -1031,18 +1044,18 @@ window.__loadPptxFallback = function() {
     box-shadow: inset 0 0 0 3px rgba(29, 111, 66, 0.2);
   }
   .dz-icon {
-    width: 58px;
-    height: 58px;
+    width: 56px;
+    height: 56px;
     border: 2px solid var(--ink);
     border-radius: 50%;
     background: var(--paper);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 26px;
+    font-size: 25px;
   }
   .dz-title { font-size: 18px; font-weight: 700; }
-  .dz-sub { font-size: 13px; line-height: 1.55; max-width: 390px; opacity: 0.85; }
+  .dz-sub { font-size: 13px; line-height: 1.55; max-width: 410px; opacity: 0.85; }
 
   /* 3-Second Processing Overlay */
   .processing-view {
@@ -1086,7 +1099,7 @@ window.__loadPptxFallback = function() {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    font-size: 13px;
+    font-size: 12.5px;
   }
   .proc-step {
     display: flex;
@@ -1134,7 +1147,7 @@ window.__loadPptxFallback = function() {
     color: var(--corp-dark);
   }
   .c-hdr {
-    padding: 2.6% 4.5% 0;
+    padding: 2.4% 4.2% 0;
     display: flex;
     align-items: center;
     flex-shrink: 0;
@@ -1154,15 +1167,15 @@ window.__loadPptxFallback = function() {
   }
   .c-sep {
     height: 2px;
-    margin: 5px 4.5% 0;
+    margin: 5px 4.2% 0;
     background: linear-gradient(90deg, var(--corp-orange), var(--corp-orange) 26%, rgba(230, 114, 75, 0.12));
     flex-shrink: 0;
   }
   .c-sum {
-    padding: 4px 4.5%;
-    font-size: 9.5px;
+    padding: 4px 4.2%;
+    font-size: 9.2px;
     color: var(--corp-grey);
-    line-height: 1.55;
+    line-height: 1.48;
     flex-shrink: 0;
   }
   .c-body {
@@ -1173,7 +1186,7 @@ window.__loadPptxFallback = function() {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 2px 3% 14px;
+    padding: 2px 2.8% 14px;
   }
   .c-top-row {
     display: flex;
@@ -1184,9 +1197,9 @@ window.__loadPptxFallback = function() {
   .c-rbox {
     background: var(--corp-blue);
     color: #FFFFFF;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
-    padding: 6px 14px;
+    padding: 6px 13px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1196,22 +1209,22 @@ window.__loadPptxFallback = function() {
     border: 1.5px solid var(--corp-blue);
     border-left: none;
     background: #FFFFFF;
-    font-size: 9.5px;
+    font-size: 8.8px;
     padding: 4px 9px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    line-height: 1.4;
+    line-height: 1.35;
   }
-  .c-mbox .lbl { color: var(--corp-grey); font-size: 8.5px; }
+  .c-mbox .lbl { color: var(--corp-grey); font-size: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
   .c-mbox .main { font-weight: 700; color: var(--corp-dark); }
   .c-mbox .dep { color: var(--corp-grey); }
-  .c-spacer { height: 22px; flex-shrink: 0; }
+  .c-spacer { height: 20px; flex-shrink: 0; }
   .c-grid {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     width: 100%;
     position: relative;
     z-index: 3;
@@ -1227,21 +1240,22 @@ window.__loadPptxFallback = function() {
     flex-direction: column;
     align-items: center;
     flex: 1;
-    max-width: 112px;
+    max-width: 118px;
     min-width: 0;
   }
   .c-dbox {
     width: 100%;
     background: var(--corp-blue);
     color: #FFFFFF;
-    font-weight: 500;
+    font-weight: 600;
     text-align: center;
-    padding: 5px 3px;
-    line-height: 1.25;
+    padding: 4px 4px;
+    line-height: 1.18;
     display: flex;
     align-items: center;
     justify-content: center;
-    word-break: break-all;
+    word-break: normal;
+    overflow-wrap: break-word;
   }
   .c-vstem {
     width: 1.5px;
@@ -1255,19 +1269,19 @@ window.__loadPptxFallback = function() {
     background: #FFFFFF;
     color: var(--corp-dark);
     text-align: center;
-    padding: 4px 3px;
-    line-height: 1.25;
+    padding: 3.5px 3px;
+    line-height: 1.2;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
   }
-  .c-pbox .plbl { color: var(--corp-grey); font-size: 0.85em; }
+  .c-pbox .plbl { color: var(--corp-grey); font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.04em; }
   .c-foot {
     position: absolute;
     right: 3%;
     bottom: 2%;
-    font-size: 8.5px;
+    font-size: 8px;
     color: #B4BECB;
   }
   svg.corp-svg-lines {
@@ -1307,11 +1321,11 @@ window.__loadPptxFallback = function() {
     align-items: center;
     border-bottom: 1.5px solid var(--corp-orange);
     padding-bottom: 3px;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
-  .pano-name { font-size: 10.5px; font-weight: 700; color: var(--corp-dark); }
-  .pano-cnt { font-size: 9px; color: var(--corp-blue); font-weight: 700; }
-  .pano-mgmt { font-size: 8.5px; color: var(--corp-grey); margin-bottom: 4px; }
+  .pano-name { font-size: 10px; font-weight: 700; color: var(--corp-dark); }
+  .pano-cnt { font-size: 8.5px; color: var(--corp-blue); font-weight: 700; }
+  .pano-mgmt { font-size: 8px; color: var(--corp-grey); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pano-depts {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1321,8 +1335,8 @@ window.__loadPptxFallback = function() {
     border: 1px solid var(--corp-blue);
     background: #FFFFFF;
     text-align: center;
-    font-size: 8px;
-    line-height: 1.25;
+    font-size: 7.5px;
+    line-height: 1.22;
   }
   .pano-chip .pn {
     background: var(--corp-blue);
@@ -1332,15 +1346,21 @@ window.__loadPptxFallback = function() {
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .pano-chip .pl { padding: 2px; color: var(--corp-dark); }
+  .pano-chip .pl {
+    padding: 2px;
+    color: var(--corp-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
   .result-status-bar {
     width: 100%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 14px;
-    font-size: 11.5px;
+    gap: 12px;
+    font-size: 11px;
     color: var(--ink);
     padding-top: 4px;
   }
@@ -1349,10 +1369,10 @@ window.__loadPptxFallback = function() {
   .roi-grid {
     display: grid;
     grid-template-columns: 0.96fr 1.04fr;
-    gap: clamp(18px, 2.4vw, 32px);
+    gap: clamp(18px, 2.4vw, 30px);
     flex: 1;
     min-height: 0;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
   .roi-card {
     display: flex;
@@ -1361,7 +1381,7 @@ window.__loadPptxFallback = function() {
   }
   .roi-hero-num {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(46px, 4.8vw, 72px);
+    font-size: clamp(42px, 4.4vw, 66px);
     font-weight: 700;
     line-height: 0.95;
     letter-spacing: -0.03em;
@@ -1376,8 +1396,8 @@ window.__loadPptxFallback = function() {
   .bar-group {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin: 12px 0;
+    gap: 9px;
+    margin: 10px 0;
   }
   .bar-item {
     display: flex;
@@ -1387,11 +1407,12 @@ window.__loadPptxFallback = function() {
   .bar-meta {
     display: flex;
     justify-content: space-between;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
+    gap: 8px;
   }
   .bar-rail {
-    height: 20px;
+    height: 19px;
     border: 1.5px solid var(--ink);
     background: #FFFFFF;
     border-radius: 3px;
@@ -1404,26 +1425,26 @@ window.__loadPptxFallback = function() {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 8px;
-    margin: 10px 0;
+    margin: 8px 0;
   }
   .f-box {
     background: var(--cream);
     border: 1.5px solid var(--ink);
     border-radius: 3px;
-    padding: 8px 6px;
+    padding: 7px 6px;
     text-align: center;
   }
-  .f-box strong { display: block; font-size: 17px; }
-  .f-box span { font-size: 11px; opacity: 0.8; }
+  .f-box strong { display: block; font-size: 16px; }
+  .f-box span { font-size: 10.5px; opacity: 0.8; }
 
   /* ===== SCREEN 06: REUSABILITY & PRIVACY ===== */
   .reuse-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: clamp(16px, 2vw, 24px);
+    gap: clamp(14px, 1.9vw, 22px);
     flex: 1;
     min-height: 0;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .reuse-card {
     display: flex;
@@ -1437,19 +1458,20 @@ window.__loadPptxFallback = function() {
     margin-bottom: 6px;
   }
   .reuse-card h3 {
-    font-size: clamp(18px, 1.55vw, 23px);
+    font-size: clamp(17.5px, 1.48vw, 22px);
     font-weight: 700;
-    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+    margin-bottom: 7px;
   }
   .reuse-card p {
-    font-size: clamp(13px, 0.98vw, 15px);
-    line-height: 1.6;
+    font-size: clamp(12.5px, 0.94vw, 14.5px);
+    line-height: 1.56;
   }
   .reuse-banner {
     border: 1.5px dashed var(--ink);
     background: var(--cream);
     border-radius: 4px;
-    padding: 12px 20px;
+    padding: 11px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1457,44 +1479,45 @@ window.__loadPptxFallback = function() {
     flex-shrink: 0;
   }
 
-  /* ===== SCREEN 07: CLOSING (DEEP COBALT .INK) ===== */
+  /* ===== SCREEN 07: CLOSING (DEEP COBALT) ===== */
   .closing-main {
     display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
-    gap: clamp(28px, 3.6vw, 56px);
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(26px, 3.4vw, 52px);
     align-items: center;
     margin: auto 0;
   }
   .closing-title {
     font-family: var(--font-display);
-    font-size: clamp(34px, 4vw, 60px);
+    font-size: clamp(32px, 3.7vw, 54px);
     font-weight: 700;
-    line-height: 1.18;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
     color: var(--paper);
-    margin: 18px 0 18px;
+    margin: 16px 0 16px;
   }
   .closing-sub {
-    font-size: clamp(15px, 1.15vw, 18px);
-    line-height: 1.72;
+    font-size: clamp(14.5px, 1.1vw, 17px);
+    line-height: 1.66;
     color: rgba(239, 229, 106, 0.85);
     max-width: 600px;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
   }
   .closing-btns {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 12px;
   }
   .closing-card {
     position: relative;
     border: 1.5px solid var(--paper);
     border-radius: 4px;
-    padding: 26px 26px 22px;
+    padding: 24px 24px 20px;
     background: rgba(31, 58, 138, 0.25);
     box-shadow: 6px 7px 0 0 rgba(239, 229, 106, 0.3);
   }
   .closing-card h3 {
-    font-size: 22px;
+    font-size: 21px;
     color: var(--paper);
     margin-bottom: 10px;
   }
@@ -1502,13 +1525,13 @@ window.__loadPptxFallback = function() {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    font-size: 14px;
+    gap: 9px;
+    font-size: 13.5px;
     color: rgba(239, 229, 106, 0.88);
     line-height: 1.5;
   }
   .closing-list li {
-    padding-top: 10px;
+    padding-top: 9px;
     border-top: 1.5px dashed rgba(239, 229, 106, 0.35);
   }
   .closing-list li:first-child { border-top: none; padding-top: 0; }
@@ -1518,8 +1541,8 @@ window.__loadPptxFallback = function() {
     color: var(--paper);
     padding: 5px 14px;
     font-family: var(--font-mono);
-    font-size: 12.5px;
-    letter-spacing: 0.16em;
+    font-size: 12px;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     transform: rotate(-3deg);
   }
@@ -1571,7 +1594,7 @@ window.__loadPptxFallback = function() {
     border: 1.5px solid var(--paper);
     padding: 10px 20px;
     border-radius: 4px;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 600;
     box-shadow: 4px 5px 0 0 rgba(0, 0, 0, 0.35);
     opacity: 0;
@@ -1586,6 +1609,8 @@ window.__loadPptxFallback = function() {
     .cover-grid, .pain-split, .engine-grid, .sandbox-stage, .roi-grid, .reuse-grid, .closing-main, .cover-notes {
       grid-template-columns: 1fr;
     }
+    .sec-head { flex-direction: column; align-items: flex-start; }
+    .sec-head .scribble { white-space: normal; }
     .excel-panel { max-height: 520px; }
   }
 </style>
@@ -1616,14 +1641,14 @@ window.__loadPptxFallback = function() {
 
   <!-- Progress Bar & Chapter Dots -->
   <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-  <nav class="chapter-rail" id="chapter-rail" aria-label="章节导航">
-    <button class="ch-dot active" data-idx="0" data-tip="01 · 封面"></button>
-    <button class="ch-dot" data-idx="1" data-tip="02 · 双重痛点"></button>
-    <button class="ch-dot" data-idx="2" data-tip="03 · 核心机制"></button>
-    <button class="ch-dot" data-idx="3" data-tip="04 · 在线沙盒 ★"></button>
-    <button class="ch-dot" data-idx="4" data-tip="05 · 真实 ROI"></button>
-    <button class="ch-dot" data-idx="5" data-tip="06 · 复用与安全"></button>
-    <button class="ch-dot" data-idx="6" data-tip="07 · 荣誉收尾"></button>
+  <nav class="chapter-rail" id="chapter-rail" aria-label="Chapter navigation">
+    <button class="ch-dot active" data-idx="0" data-tip="01 · Cover"></button>
+    <button class="ch-dot" data-idx="1" data-tip="02 · The Dilemma"></button>
+    <button class="ch-dot" data-idx="2" data-tip="03 · Core Engine"></button>
+    <button class="ch-dot" data-idx="3" data-tip="04 · Live Sandbox ★"></button>
+    <button class="ch-dot" data-idx="4" data-tip="05 · Verified ROI"></button>
+    <button class="ch-dot" data-idx="5" data-tip="06 · Reuse &amp; Privacy"></button>
+    <button class="ch-dot" data-idx="6" data-tip="07 · Closing"></button>
   </nav>
 
   <!-- =========================================================
@@ -1641,72 +1666,72 @@ window.__loadPptxFallback = function() {
     <main class="cover-grid">
       <div>
         <div class="stamp">BEST EMPOWERMENT · 2 / 157</div>
-        <h1 class="cover-title">多级组织全景看板与<br>架构图自动化生成器</h1>
+        <h1 class="cover-title">Multi-Tier Org Chart &amp;<br>Panorama Generator</h1>
         <p class="cover-lead">
-          告别 ￥10 万元+ HR 系统定制二开与每月 12.5 小时 PPT 拖框拉线。导入一份结构化 Excel 底表，浏览器本地 3 秒自动汇总编制、弹性排版并生成高管级 16:9 商务架构图，一键导出<strong>原生矢量可编辑 PPTX</strong>。
+          Skip $14K+ (¥100K+) HRIS customizations and 12.5 hours of monthly PowerPoint box-dragging. Drop in one structured spreadsheet, reconcile headcount locally in 3 seconds, and export an executive 16:9 deck with <strong>native editable vector PPTX</strong>.
         </p>
-        <div class="scribble" style="font-size:clamp(19px,1.65vw,24px);transform:rotate(-1.5deg);">
-          → 别光看介绍，第 4 屏直接 <span class="u">改表格、拖进去、下真 PPTX</span>！
+        <div class="scribble" style="font-size:clamp(20px,1.65vw,25px);transform:rotate(-1.3deg);">
+          → Don't just read — jump to Screen 04 to <span class="u">edit cells, drag, and download real PPTX</span>!
         </div>
         <div class="cover-actions">
-          <a class="cta-btn" href="#s4" onclick="event.preventDefault();scrollToSlide(3);">⚡ 直达第 4 屏 · 在线改表试跑 →</a>
-          <a class="cta-btn outline" href="#s2" onclick="event.preventDefault();scrollToSlide(1);">向下浏览完整案例 ↓</a>
+          <a class="cta-btn" href="#s4" onclick="event.preventDefault();scrollToSlide(3);">⚡ Jump to Screen 04 · Try Live Sandbox →</a>
+          <a class="cta-btn outline" href="#s2" onclick="event.preventDefault();scrollToSlide(1);">Explore Full Case Study ↓</a>
         </div>
       </div>
 
       <aside class="pinned-card dossier-card">
-        <svg class="pin-svg" width="128" height="42" style="top:-22px;right:24px;transform:rotate(-13deg);"><use href="#pin"/></svg>
+        <svg class="pin-svg" width="124" height="40" style="top:-20px;right:24px;transform:rotate(-13deg);"><use href="#pin"/></svg>
         <div class="dossier-head">
           <div>
-            <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;opacity:.75;">EXECUTIVE OUTPUT SPECIMEN</div>
-            <div style="font-size:17px;font-weight:700;margin-top:2px;">真实商务蓝 16:9 高管汇报成品</div>
+            <div style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;opacity:.75;">EXECUTIVE OUTPUT SPECIMEN</div>
+            <div style="font-size:16px;font-weight:700;margin-top:2px;">Boardroom-Ready 16:9 Vector Output</div>
           </div>
-          <span class="pill-yes">矢量可编辑</span>
+          <span class="pill-yes">Editable PPTX</span>
         </div>
 
         <!-- Live Corporate-Blue Mini Specimen -->
         <div class="mini-corp-frame">
           <div style="display:flex;align-items:center;margin-bottom:4px;">
             <span style="display:inline-block;width:0;height:0;border-left:8px solid #4874CB;border-top:11px solid transparent;margin-right:6px;"></span>
-            <strong style="font-size:13px;color:#0F1423;">Pepe's Company · 大区营销中心</strong>
+            <strong style="font-size:12.5px;color:#0F1423;">Pepe's Company · Regional Commercial Hub</strong>
           </div>
           <div style="height:2px;background:linear-gradient(90deg,#E6724B,#E6724B 28%,rgba(230,114,75,.12));margin-bottom:5px;"></div>
-          <div style="font-size:9px;color:#76879B;line-height:1.5;margin-bottom:8px;">
-            总人数：148人 · 正式在职：132人，岗位外包：6人，实习生：10人 · 平均司龄：4.2年
+          <div style="font-size:8.5px;color:#76879B;line-height:1.45;margin-bottom:8px;">
+            Headcount: 148 · Full-Time: 132, Contractors: 6, Interns: 10 · Avg Tenure: 4.2 yrs
           </div>
           <svg viewBox="0 0 380 132" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="64" y="2" width="116" height="34" fill="#4874CB"/>
-            <text x="122" y="23" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">大区营销中心</text>
-            <rect x="180" y="2" width="136" height="34" fill="#FFFFFF" stroke="#4874CB" stroke-width="1.5"/>
-            <text x="188" y="15" fill="#76879B" font-size="8.5">【管理团队】</text>
-            <text x="188" y="28" fill="#0F1423" font-size="9.5" font-weight="700">主：陈知行  副：林疏影</text>
+            <rect x="46" y="2" width="134" height="34" fill="#4874CB"/>
+            <text x="113" y="22" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">Regional Commercial Hub</text>
+            <rect x="180" y="2" width="154" height="34" fill="#FFFFFF" stroke="#4874CB" stroke-width="1.5"/>
+            <text x="188" y="14" fill="#76879B" font-size="7.5" letter-spacing="0.5">LEADERSHIP TEAM</text>
+            <text x="188" y="28" fill="#0F1423" font-size="8.8" font-weight="700">Lead: Alex Chen · Dep: Maya Lin</text>
             <path d="M190 36 V56 M42 56 H338 M42 56 V70 M116 56 V70 M190 56 V70 M264 56 V70 M338 56 V70" stroke="#4874CB" stroke-width="1.5"/>
-            <g font-size="8.5" text-anchor="middle">
-              <rect x="10" y="70" width="64" height="24" fill="#4874CB"/><text x="42" y="85" fill="#fff">华南营销部</text>
+            <g font-size="7.6" text-anchor="middle">
+              <rect x="10" y="70" width="64" height="24" fill="#4874CB"/><text x="42" y="85" fill="#fff" font-weight="600">NA Sales</text>
               <line x1="42" y1="94" x2="42" y2="100" stroke="#4874CB" stroke-width="1.5"/>
-              <rect x="10" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="42" y="115" fill="#0F1423">周景明</text>
+              <rect x="10" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="42" y="115" fill="#0F1423">D. Brooks</text>
 
-              <rect x="84" y="70" width="64" height="24" fill="#4874CB"/><text x="116" y="85" fill="#fff">华东营销部</text>
+              <rect x="84" y="70" width="64" height="24" fill="#4874CB"/><text x="116" y="85" fill="#fff" font-weight="600">EMEA</text>
               <line x1="116" y1="94" x2="116" y2="100" stroke="#4874CB" stroke-width="1.5"/>
-              <rect x="84" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="116" y="115" fill="#0F1423">沈清和</text>
+              <rect x="84" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="116" y="115" fill="#0F1423">S. Laurent</text>
 
-              <rect x="158" y="70" width="64" height="24" fill="#4874CB"/><text x="190" y="85" fill="#fff">华北营销部</text>
+              <rect x="158" y="70" width="64" height="24" fill="#4874CB"/><text x="190" y="85" fill="#fff" font-weight="600">APAC</text>
               <line x1="190" y1="94" x2="190" y2="100" stroke="#4874CB" stroke-width="1.5"/>
-              <rect x="158" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="190" y="115" fill="#0F1423">陆明远</text>
+              <rect x="158" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="190" y="115" fill="#0F1423">K. Sato</text>
 
-              <rect x="232" y="70" width="64" height="24" fill="#4874CB"/><text x="264" y="85" fill="#fff">华西营销部</text>
+              <rect x="232" y="70" width="64" height="24" fill="#4874CB"/><text x="264" y="85" fill="#fff" font-weight="600">LATAM</text>
               <line x1="264" y1="94" x2="264" y2="100" stroke="#4874CB" stroke-width="1.5"/>
-              <rect x="232" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="264" y="115" fill="#0F1423">苏婉清</text>
+              <rect x="232" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="264" y="115" fill="#0F1423">E. Alvarez</text>
 
-              <rect x="306" y="70" width="64" height="24" fill="#4874CB"/><text x="338" y="85" fill="#fff">大客户部</text>
+              <rect x="306" y="70" width="64" height="24" fill="#4874CB"/><text x="338" y="85" fill="#fff" font-weight="600">Key Accts</text>
               <line x1="338" y1="94" x2="338" y2="100" stroke="#4874CB" stroke-width="1.5"/>
-              <rect x="306" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="338" y="115" fill="#0F1423">顾言蹊</text>
+              <rect x="306" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="338" y="115" fill="#0F1423">M. Reed</text>
             </g>
           </svg>
         </div>
-        <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:12px;">
-          <span class="scribble" style="font-size:19px;">打开 PPT 每个框都能双击改字！</span>
-          <span style="font-family:var(--font-mono);font-size:11px;opacity:.75;">LOCAL · ZERO UPLOAD</span>
+        <div style="margin-top:9px;display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+          <span class="scribble" style="font-size:19px;">Every box &amp; connector stays native in PowerPoint!</span>
+          <span style="font-family:var(--font-mono);font-size:10.5px;opacity:.75;">LOCAL · ZERO UPLOAD</span>
         </div>
       </aside>
     </main>
@@ -1714,24 +1739,24 @@ window.__loadPptxFallback = function() {
     <div class="cover-notes">
       <div class="pinned-card note-mini tilt-l">
         <div class="note-tag">01 · BUILD VS BUY</div>
-        <h3>3 人天 vs ￥10 万+</h3>
-        <p>敏捷自研多轮迭代完工，替代外部 HR 系统定制开发费与数月排期</p>
+        <h3>3 Man-Days vs $14K+</h3>
+        <p>Rapidly built and iterated in-house, replacing ¥100K+ ($14K+) HRIS vendor quotes and multi-month queues</p>
       </div>
       <div class="pinned-card alt note-mini">
         <div class="note-tag">02 · MONTHLY LABOR</div>
-        <h3>年省 150 小时</h3>
-        <p>50 部门 × 平均 15 分钟/部门 × 12 次/年，每年释放近 19 个工作日</p>
+        <h3>150 Hours Saved / Yr</h3>
+        <p>50 departments × 15 min/chart × 12 monthly refreshes — reclaiming nearly 19 full workdays a year</p>
       </div>
       <div class="pinned-card alt2 note-mini">
         <svg class="pin-svg" width="84" height="26" style="top:-13px;right:18px;transform:rotate(14deg);"><use href="#pin-open"/></svg>
-        <div class="note-tag">03 · LIVE WORKBENCH</div>
-        <h3>3 套场景 · 3 秒出图</h3>
-        <p>支持单排树、超 12 部门双排折行、多中心合并全景与矢量 PPTX 导出</p>
+        <div class="note-tag">03 · LIVE SANDBOX</div>
+        <h3>3 Presets · 3-Sec Render</h3>
+        <p>Single-row trees, auto 2-row wrapping (&gt;12 units), multi-hub panoramas &amp; native vector PPTX export</p>
       </div>
     </div>
 
     <footer class="footer-chrome">
-      <span>2026 公司全员 AI 创新大赛 · 最佳员工赋能奖（157 案仅 2 席）</span>
+      <span>2026 ALL-HANDS AI INNOVATION AWARDS · BEST EMPLOYEE EMPOWERMENT (2 OF 157)</span>
       <span>01 / 07</span>
     </footer>
   </section>
@@ -1749,44 +1774,44 @@ window.__loadPptxFallback = function() {
     </header>
 
     <div class="sec-head">
-      <h2 class="sec-title">为什么不做 HR 系统二开，也不再手工 PPT 拖框？</h2>
-      <div class="scribble" style="font-size:22px;transform:rotate(-2deg);">一边是 <span class="u">10 万+ 预算墙</span>，一边是 <span class="u">12.5h 熬眼活</span> ↓</div>
+      <h2 class="sec-title">Why Ditch Costly HRIS Add-Ons &amp; Manual Slides?</h2>
+      <div class="scribble" style="transform:rotate(-1.8deg);">Stuck between a <span class="u">$14K+ budget wall</span> and <span class="u">12.5h slide drudgery</span> ↓</div>
     </div>
 
     <div class="pinned-card table-card">
-      <svg class="pin-svg" width="114" height="36" style="top:-20px;left:34px;transform:rotate(-8deg);"><use href="#pin"/></svg>
+      <svg class="pin-svg" width="110" height="34" style="top:-18px;left:34px;transform:rotate(-8deg);"><use href="#pin"/></svg>
       <div class="table-clip">
         <table class="cmp-table">
           <thead>
             <tr>
-              <th style="width:22%;">解决路径</th>
-              <th style="width:21%;">研发 / 采购投入</th>
-              <th style="width:23%;">50 部门月度出图耗时</th>
-              <th style="width:20%;">排版与口径准确性</th>
-              <th style="width:14%;">综合结论</th>
+              <th style="width:22%;">Approach</th>
+              <th style="width:22%;">Build / Vendor Cost</th>
+              <th style="width:22%;">Monthly Effort (50 Depts)</th>
+              <th style="width:20%;">Layout &amp; Data Integrity</th>
+              <th style="width:14%;">Verdict</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>传统 HR 系统定制二开</strong></td>
-              <td>￥10 万元+，排期数月</td>
-              <td>改样式需重新提 IT 需求</td>
-              <td>模板僵化，多级合并受限</td>
+              <td><strong>Vendor HRIS Customization</strong></td>
+              <td>$14K+ (¥100K+), months of IT queue</td>
+              <td>Every style tweak requires a new vendor ticket</td>
+              <td>Rigid exports; no custom executive rollups</td>
               <td><span class="pill-no">HIGH COST</span></td>
             </tr>
             <tr>
-              <td><strong>HR 纯手工 PPT 拖框绘线</strong></td>
-              <td>￥0 现金，高昂隐性人力</td>
-              <td>12.5 小时/次（年耗 150h）</td>
-              <td>极易连线错位、漏部门、抄错数</td>
-              <td><span class="pill-part">高耗易错</span></td>
+              <td><strong>Manual PowerPoint Drawing</strong></td>
+              <td>$0 cash, steep hidden HR labor</td>
+              <td>12.5 hrs / refresh (150 hrs / year)</td>
+              <td>Misaligned connectors, stale numbers, typos</td>
+              <td><span class="pill-part">Slow &amp; Fragile</span></td>
             </tr>
             <tr class="highlight-row">
-              <td><strong>本自动化全景引擎</strong></td>
-              <td>仅 3 个人天敏捷自研</td>
-              <td>导入底表 3 秒一键全量生成</td>
-              <td>底表直驱汇总 · 0 错连 · 矢量可改</td>
-              <td><span class="pill-yes">最优解</span></td>
+              <td><strong>Automated Panorama Engine</strong></td>
+              <td>3 man-days agile in-house build</td>
+              <td>Drop 1 spreadsheet → 3-second full deck</td>
+              <td>Single source of truth · 0 mislinks · vector PPTX</td>
+              <td><span class="pill-yes">Best Fit</span></td>
             </tr>
           </tbody>
         </table>
@@ -1796,27 +1821,27 @@ window.__loadPptxFallback = function() {
     <div class="pain-split">
       <article class="pinned-card alt pain-card tilt-l">
         <div>
-          <div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;opacity:.72;">PAIN 01 · SYSTEM CUSTOMIZATION WALL</div>
-          <div class="pain-big">￥10 万+ 与数月等待</div>
+          <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;opacity:.72;">PAIN 01 · SYSTEM CUSTOMIZATION WALL</div>
+          <div class="pain-big">$14K+ &amp; Months of Waiting</div>
           <ul class="pain-list">
-            <li>商用 HR 系统自带架构图仅支持机械树状导出，无法按高管月度汇报口径组合展示「用工结构 + 平均司龄 + 正副职班子」。</li>
-            <li>按需定制开发报价动辄 <strong>￥10 万元以上</strong>、立项排期数月；后续高管想微调字体或新增多中心合并视图，又得二次付费。</li>
+            <li>Off-the-shelf HRIS org charts export bare hierarchical trees — they cannot package boardroom metrics like workforce mix, average tenure, and Lead/Deputy splits on one slide.</li>
+            <li>Custom vendor development runs <strong>$14K+ (¥100K+)</strong> with multi-month delivery queues, and every future formatting change triggers another change order.</li>
           </ul>
         </div>
-        <div class="scribble card-margin-foot">重开发根本追不上组织调整的速度！</div>
+        <div class="scribble card-margin-foot">Heavy enterprise dev can never outpace reorgs!</div>
       </article>
 
       <article class="pinned-card alt2 pain-card">
-        <svg class="pin-svg" width="96" height="32" style="top:-16px;right:20px;transform:rotate(12deg);"><use href="#pin-open"/></svg>
+        <svg class="pin-svg" width="92" height="30" style="top:-15px;right:20px;transform:rotate(12deg);"><use href="#pin-open"/></svg>
         <div>
-          <div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;opacity:.72;">PAIN 02 · MONTHLY MANUAL TORTURE</div>
-          <div class="pain-big">12.5 小时/次 × 12 月</div>
+          <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;opacity:.72;">PAIN 02 · MONTHLY MANUAL DRUDGERY</div>
+          <div class="pain-big">12.5 Hrs / Month × 12</div>
           <ul class="pain-list">
-            <li>集团级组织涉及约 <strong>50 个一级部门</strong>、数百个下级团队；手工在 PPT 里拖文本框、对齐居中、拉正交线、手抄人数平均耗时 <strong>15 分钟/部门</strong>。</li>
-            <li>单次纯制图即硬耗 <strong>750 分钟（12.5 小时）</strong>，加上反复核数返工需 2–3 天；干部一调动、部门一合并就得推倒重画。</li>
+            <li>Enterprise reviews span ~<strong>50 Tier-1 departments</strong> and hundreds of sub-teams. Dragging boxes, centering lines, and hand-copying headcount averages <strong>15 minutes per chart</strong>.</li>
+            <li>Pure slide formatting burns <strong>750 minutes (12.5 hours)</strong> per cycle — stretching to 2–3 days with audits — and one leadership move forces a full redraw.</li>
           </ul>
         </div>
-        <div class="scribble card-margin-foot">把高价值 OD 人才逼成了“PPT 连线工”……</div>
+        <div class="scribble card-margin-foot">Turning strategic OD partners into slide-alignment clerks…</div>
       </article>
     </div>
 
@@ -1839,53 +1864,53 @@ window.__loadPptxFallback = function() {
     </header>
 
     <div class="sec-head">
-      <h2 class="sec-title">一份结构化底表直驱，三大机制彻底终结手工排版</h2>
-      <div class="scribble" style="font-size:22px;transform:rotate(-1.5deg);">全部基于真实源码沉淀，经得起 <span class="u">逐行复盘</span></div>
+      <h2 class="sec-title">One Structured Sheet In — Three Engine Pillars Out</h2>
+      <div class="scribble" style="transform:rotate(-1.5deg);">Distilled from production code, <span class="u">auditable line by line</span></div>
     </div>
 
     <div class="engine-grid">
       <article class="pinned-card engine-card">
-        <svg class="pin-svg" width="94" height="30" style="top:-15px;right:20px;transform:rotate(10deg);"><use href="#pin"/></svg>
+        <svg class="pin-svg" width="90" height="28" style="top:-14px;right:20px;transform:rotate(10deg);"><use href="#pin"/></svg>
         <div>
           <div class="step-num-script">01</div>
-          <h3>底表直驱与自动汇总</h3>
-          <p>严格校验标准结构化底表字段，数据与图表单源同步，彻底消除人工搬运抄错。</p>
+          <h3>Sheet-Driven Auto-Reconciliation</h3>
+          <p>Strict schema parsing keeps every slide number locked to the underlying roster — zero copy-paste drift.</p>
           <ul class="engine-bullets">
-            <li><strong>实时加总防抄错</strong>：覆盖 7 类用工（正式/外包/实习/返聘/联培/顾问/兼职），自动汇总总人数与事业群合并总数。</li>
-            <li><strong>智能降噪隐藏</strong>：0 人用工项自动隐藏不占版面；无正副职记录的管理团队框自动隐去。</li>
-            <li><strong>结构防呆校验</strong>：导入缺页或格式异常时秒级精准报错，零门槛上手。</li>
+            <li><strong>Live Headcount Rollups</strong>: Aggregates 7 worker types (Full-Time, Contractors, Interns, Advisors, etc.) and auto-totals multi-hub divisions.</li>
+            <li><strong>Smart Visual Declutter</strong>: Automatically hides zero-count categories and empty leadership frames to keep slides crisp.</li>
+            <li><strong>Instant Guardrails</strong>: Flags missing sheets or malformed columns immediately on drop.</li>
           </ul>
         </div>
-        <div class="scribble card-margin-foot">改表即改图，杜绝“表图打架”！</div>
+        <div class="scribble card-margin-foot">Edit the sheet, fix the deck — zero version mismatch!</div>
       </article>
 
       <article class="pinned-card alt engine-card tilt-l">
         <div>
           <div class="step-num-script">02</div>
-          <h3>自适应弹性排版引擎</h3>
-          <p>用几何布局算法接管所有“对齐、折行、缩字、连线”机械活，再多部门也不挤不乱。</p>
+          <h3>Elastic Geometry Layout Engine</h3>
+          <p>Deterministic layout math automates alignment, wrapping, font scaling, and orthogonal routing at any team size.</p>
           <ul class="engine-bullets">
-            <li><strong>超 12 部门双排折行</strong>：下级部门 ≤6 居中单排；超过 12 个自动均衡拆分双排。</li>
-            <li><strong>4 档动态字号防截断</strong>：按部门数量（≤12 / 13–20 / 21–30 / &gt;30）自动微调字号，保证长名称完整呈现。</li>
-            <li><strong>等高对齐 + 正交连线</strong>：先扫描同排最高卡片统一等高，再用 SVG 实时绘制像素级正交树状连线。</li>
+            <li><strong>Auto 2-Row Wrap (&gt;12 Teams)</strong>: Centers ≤6 teams cleanly on one line; automatically splits &gt;12 units into balanced dual rows.</li>
+            <li><strong>4-Tier Dynamic Type Scale</strong>: Steps font sizes smoothly by unit count (≤12 / 13–20 / 21–30 / &gt;30) to prevent awkward clipping.</li>
+            <li><strong>Equalized Heights + SVG Lines</strong>: Normalizes card heights per row before drawing pixel-accurate orthogonal connectors.</li>
           </ul>
         </div>
-        <div class="scribble card-margin-foot">连线永远垂直居中，绝不歪 1 像素！</div>
+        <div class="scribble card-margin-foot">Connectors stay dead-center — never 1px off!</div>
       </article>
 
       <article class="pinned-card alt2 engine-card">
-        <svg class="pin-svg" width="90" height="32" style="top:-17px;left:22px;transform:rotate(-13deg);"><use href="#pin-open"/></svg>
+        <svg class="pin-svg" width="88" height="30" style="top:-16px;left:22px;transform:rotate(-13deg);"><use href="#pin-open"/></svg>
         <div>
           <div class="step-num-script">03</div>
-          <h3>双视图与原生矢量 PPTX</h3>
-          <p>兼顾「浏览器即开即查」与「高管例会可二次编辑 PPT 交付」两种刚需场景。</p>
+          <h3>Dual Views &amp; Native Vector PPTX</h3>
+          <p>Built for both instant browser exploration and boardroom-ready PowerPoint handoffs that executives can still edit.</p>
           <ul class="engine-bullets">
-            <li><strong>单部门深度 + 6 宫格全景</strong>：一页细看单个中心树状结构，或将事业群下多中心等比缩放至 6 宫格全景自动分页。</li>
-            <li><strong>双引擎技术沉淀</strong>：覆盖浏览器前端即时引擎与 Python 矢量批产脚本，本次在线沙盒直接打通<strong>前端原生矢量 PPTX</strong>。</li>
-            <li><strong>纯前端本地隐私</strong>：所有计算均在浏览器完成，敏感人事底表零上传。</li>
+            <li><strong>Deep Tree + Multi-Hub Panorama</strong>: Inspect a single hub in full detail or zoom out to a paginated division-wide panorama grid.</li>
+            <li><strong>Real Client-Side Vector PPTX</strong>: Compiles native PowerPoint rectangles, lines, and editable text frames directly in the browser.</li>
+            <li><strong>100% Local Privacy</strong>: Zero server uploads — sensitive org rosters never leave the user's machine.</li>
           </ul>
         </div>
-        <div class="scribble card-margin-foot">下一屏，亲手改几格数据试跑看看 →</div>
+        <div class="scribble card-margin-foot">Next screen: edit live cells and run it yourself →</div>
       </article>
     </div>
 
@@ -1904,17 +1929,17 @@ window.__loadPptxFallback = function() {
         <svg width="28" height="14"><use href="#mark"/></svg>
         <span>04 // LIVE INTERACTIVE SANDBOX · PEPE'S COMPANY</span>
       </div>
-      <div>① EDIT CELLS → ② SAVE &amp; DRAG .XLSX → ③ 3S GENERATE → ④ VECTOR PPTX</div>
+      <div>① EDIT CELLS → ② SAVE &amp; DRAG .XLSX → ③ 3S RENDER → ④ VECTOR PPTX</div>
     </header>
 
     <div class="sandbox-top-bar">
       <div>
-        <h2 class="sandbox-title">在线真机沙盒：改格子 → 拖进生成器 → 3 秒出图与矢量 PPTX</h2>
+        <h2 class="sandbox-title">Live Sandbox: Edit Cells → Drag Into Engine → Export Real PPTX</h2>
       </div>
       <div class="preset-tabs" id="preset-tabs">
-        <button class="preset-btn active" data-preset="0">① 大区营销中心（5 部门单排）</button>
-        <button class="preset-btn" data-preset="1">② 全球产研中心（14 部门双排）</button>
-        <button class="preset-btn" data-preset="2">③ 创新事业群（4 中心合并）</button>
+        <button class="preset-btn active" data-preset="0">① Commercial Hub (5 Teams)</button>
+        <button class="preset-btn" data-preset="1">② Global R&amp;D (14 Teams · 2-Row)</button>
+        <button class="preset-btn" data-preset="2">③ Innovation Group (4-Hub Merge)</button>
       </div>
     </div>
 
@@ -1924,10 +1949,10 @@ window.__loadPptxFallback = function() {
         <div class="excel-ribbon">
           <div class="excel-file-id">
             <span>📗</span>
-            <span id="xl-filename">PepeCompany_大区营销中心.xlsx</span>
-            <span class="excel-badge" id="xl-dirty-badge">可点击任意单元格修改</span>
+            <span id="xl-filename">PepeCompany_Regional_Commercial_Hub.xlsx</span>
+            <span class="excel-badge" id="xl-dirty-badge">Click any cell to edit</span>
           </div>
-          <button class="excel-reset" id="btn-reset-preset" type="button">↺ 重置本案例</button>
+          <button class="excel-reset" id="btn-reset-preset" type="button">↺ Reset</button>
         </div>
 
         <!-- Preset 3 multi-center selector -->
@@ -1936,41 +1961,41 @@ window.__loadPptxFallback = function() {
         <!-- Editable Department Overview Row (auto-sums headcount) -->
         <div class="excel-meta-grid">
           <div class="em-cell span-2">
-            <label>一级部门名称（可改）</label>
+            <label>Tier-1 Hub Name (Editable)</label>
             <input type="text" id="in-dept-name">
           </div>
           <div class="em-cell">
-            <label>平均司龄（年）</label>
+            <label>Avg Tenure (Yrs)</label>
             <input type="number" step="0.1" min="0" id="in-tenure">
           </div>
           <div class="em-cell" style="background:#E8F5EE;">
-            <label>总人数（实时汇总）</label>
+            <label>Total Headcount (Auto)</label>
             <div class="auto-sum" id="out-total">0</div>
           </div>
 
           <div class="em-cell span-2">
-            <label>管理团队 · 正职（主）</label>
-            <input type="text" id="in-mgmt-main" placeholder="留空自动隐藏">
+            <label>Leadership · Primary Lead</label>
+            <input type="text" id="in-mgmt-main" placeholder="Blank hides box">
           </div>
           <div class="em-cell span-2">
-            <label>管理团队 · 副职（逗号分隔）</label>
-            <input type="text" id="in-mgmt-deps" placeholder="可留空">
+            <label>Leadership · Deputies (comma-sep)</label>
+            <input type="text" id="in-mgmt-deps" placeholder="Optional">
           </div>
 
           <div class="em-cell">
-            <label>正式在职</label>
+            <label>Full-Time</label>
             <input type="number" min="0" id="in-c-formal">
           </div>
           <div class="em-cell">
-            <label>岗位外包（0 隐藏）</label>
+            <label>Contractors (0 hides)</label>
             <input type="number" min="0" id="in-c-out">
           </div>
           <div class="em-cell">
-            <label>实习生（0 隐藏）</label>
+            <label>Interns (0 hides)</label>
             <input type="number" min="0" id="in-c-intern">
           </div>
           <div class="em-cell">
-            <label>专家顾问（0 隐藏）</label>
+            <label>Advisors (0 hides)</label>
             <input type="number" min="0" id="in-c-advisor">
           </div>
         </div>
@@ -1980,10 +2005,10 @@ window.__loadPptxFallback = function() {
           <table class="xl-table">
             <thead>
               <tr>
-                <th style="width:32px;text-align:center;">#</th>
-                <th>A · 下级部门名称（直接点格子修改）</th>
-                <th style="width:34%;">B · 负责人</th>
-                <th style="width:30px;text-align:center;">删</th>
+                <th style="width:30px;text-align:center;">#</th>
+                <th>A · Sub-Department (Click to Edit)</th>
+                <th style="width:36%;">B · Team Lead</th>
+                <th style="width:30px;text-align:center;">×</th>
               </tr>
             </thead>
             <tbody id="xl-tbody"></tbody>
@@ -1993,26 +2018,26 @@ window.__loadPptxFallback = function() {
         <!-- Save & Draggable Virtual File Tray -->
         <div class="excel-tray">
           <div class="tray-top">
-            <button class="add-row-btn" id="btn-add-row" type="button">+ 新增 1 个下级部门</button>
-            <button class="save-xl-btn" id="btn-save-xl" type="button">💾 保存表格 → 生成可拖拽虚拟 Excel</button>
+            <button class="add-row-btn" id="btn-add-row" type="button">+ Add Sub-Team</button>
+            <button class="save-xl-btn" id="btn-save-xl" type="button">💾 Save Sheet → Package Virtual .xlsx</button>
           </div>
           <div class="xlsx-dock" id="xlsx-dock">
-            <div class="xlsx-placeholder">👆 修改上方任意单元格（或直接用默认数据），点击「保存表格」将在此生成可拖拽的虚拟 .xlsx 文件卡</div>
+            <div class="xlsx-placeholder">👆 Edit any cell above (or use the preset as-is), then click "Save Sheet" to create a draggable virtual .xlsx file</div>
           </div>
         </div>
       </div>
 
       <!-- RIGHT: GENERATOR DROPZONE -> 3S ANIMATION -> CORPORATE-BLUE 16:9 RESULT -->
       <div class="pinned-card gen-panel" id="gen-panel">
-        <svg class="pin-svg" width="98" height="32" style="top:-18px;left:24px;transform:rotate(-9deg);"><use href="#pin"/></svg>
+        <svg class="pin-svg" width="96" height="30" style="top:-16px;left:24px;transform:rotate(-9deg);"><use href="#pin"/></svg>
         <div class="gen-header">
           <div class="gen-title" id="gen-status-title">ONLINE GENERATOR // WAITING FOR .XLSX</div>
           <div class="gen-toolbar" id="gen-toolbar" style="display:none;">
-            <button class="mini-tool-btn active" id="btn-view-pano" type="button" style="display:none;">⊞ 全景合并</button>
-            <button class="mini-tool-btn" id="btn-view-single" type="button" style="display:none;">🌲 单中心详图</button>
-            <button class="mini-tool-btn" id="btn-zoom" type="button">🔍 放大</button>
-            <button class="mini-tool-btn primary" id="btn-export-pptx" type="button">📥 矢量 PPTX</button>
-            <button class="mini-tool-btn" id="btn-reset-gen" type="button">↻ 重拖</button>
+            <button class="mini-tool-btn active" id="btn-view-pano" type="button" style="display:none;">⊞ Panorama</button>
+            <button class="mini-tool-btn" id="btn-view-single" type="button" style="display:none;">🌲 Hub Detail</button>
+            <button class="mini-tool-btn" id="btn-zoom" type="button">🔍 Zoom</button>
+            <button class="mini-tool-btn primary" id="btn-export-pptx" type="button">📥 Vector PPTX</button>
+            <button class="mini-tool-btn" id="btn-reset-gen" type="button">↻ Reset</button>
           </div>
         </div>
 
@@ -2020,28 +2045,28 @@ window.__loadPptxFallback = function() {
           <!-- STATE 1: DROPZONE -->
           <div class="dropzone" id="dropzone">
             <div class="dz-icon">📥</div>
-            <div class="dz-title">将左侧虚拟 .xlsx 卡片拖拽到此处</div>
+            <div class="dz-title">Drag the Virtual .xlsx Card Here</div>
             <div class="dz-sub">
-              松手后将启动 <strong>3 秒自动解析与排版动画</strong>，实时渲染出反映你刚才所有修改的 <strong>16:9 商务蓝高管架构图</strong>，并支持直接下载原生矢量可编辑 PPTX。
+              Drop to trigger the <strong>3-second layout &amp; reconciliation pipeline</strong>. The engine live-renders your exact edits into a <strong>16:9 executive org chart</strong> and unlocks native vector PPTX export.
             </div>
-            <div class="scribble" style="font-size:21px;margin-top:4px;">（也可以点文件卡右侧「⚡一键投喂」，触屏同样顺滑！）</div>
+            <div class="scribble" style="font-size:21px;margin-top:4px;">(Or click "⚡ Instant Feed" on the card — touch-friendly too!)</div>
           </div>
 
           <!-- STATE 2: 3-SECOND PROCESSING ANIMATION -->
           <div class="processing-view" id="processing-view">
             <div class="proc-top">
               <div>
-                <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--corp-grey);">LOCAL BROWSER ENGINE RUNNING</div>
-                <div style="font-size:18px;font-weight:700;margin-top:2px;" id="proc-file-label">正在解析虚拟 Excel 底表…</div>
+                <div style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;color:var(--corp-grey);">LOCAL BROWSER ENGINE RUNNING</div>
+                <div style="font-size:17px;font-weight:700;margin-top:2px;" id="proc-file-label">Parsing virtual spreadsheet…</div>
               </div>
               <div class="proc-pct" id="proc-pct">0%</div>
             </div>
             <div class="proc-bar-wrap"><div class="proc-bar-fill" id="proc-bar-fill"></div></div>
             <div class="proc-steps">
-              <div class="proc-step" id="ps-1"><span>○</span> ① 读取标准结构化工作表，校验部门与负责人字段</div>
-              <div class="proc-step" id="ps-2"><span>○</span> ② 自动汇总各级人数，隐藏 0 人用工项与空管理团队</div>
-              <div class="proc-step" id="ps-3"><span>○</span> ③ 计算弹性列宽、检测 &gt;12 自动双排与 SVG 正交连线坐标</div>
-              <div class="proc-step" id="ps-4"><span>○</span> ④ 渲染 16:9 高管商务蓝画布，装配原生矢量 PPTX 对象树</div>
+              <div class="proc-step" id="ps-1"><span>○</span> ① Read structured roster sheet &amp; validate leadership fields</div>
+              <div class="proc-step" id="ps-2"><span>○</span> ② Auto-reconcile headcount &amp; hide zero-count worker categories</div>
+              <div class="proc-step" id="ps-3"><span>○</span> ③ Compute elastic widths, &gt;12 auto-wrap rows &amp; SVG connectors</div>
+              <div class="proc-step" id="ps-4"><span>○</span> ④ Paint 16:9 executive canvas &amp; assemble native vector PPTX tree</div>
             </div>
             <div class="proc-log" id="proc-log">&gt; init local layout engine...</div>
           </div>
@@ -2050,8 +2075,8 @@ window.__loadPptxFallback = function() {
           <div class="result-wrap" id="result-wrap">
             <div class="corp-stage" id="corp-stage"></div>
             <div class="result-status-bar">
-              <span id="result-meta-note">已按当前编辑数据实时渲染 · 纯前端本地完成</span>
-              <span class="scribble" style="font-size:18px;white-space:nowrap;">← 改表再拖，秒看变化！</span>
+              <span id="result-meta-note">Rendered locally from your edited cells · 100% client-side</span>
+              <span class="scribble" style="font-size:18px;white-space:nowrap;">← Tweak a cell &amp; re-drop!</span>
             </div>
           </div>
         </div>
@@ -2077,64 +2102,64 @@ window.__loadPptxFallback = function() {
     </header>
 
     <div class="sec-head">
-      <h2 class="sec-title">两笔硬核账本：3 个人天，同时打穿开发成本与月度人力</h2>
-      <div class="scribble" style="font-size:22px;transform:rotate(-1.8deg);">不画大饼，全按 <span class="u">保守真实口径</span> 核算</div>
+      <h2 class="sec-title">Two Grounded Ledgers: 3 Man-Days Beating Both CapEx &amp; OpEx</h2>
+      <div class="scribble" style="transform:rotate(-1.6deg);">Zero fluff — measured on <span class="u">conservative baselines</span></div>
     </div>
 
     <div class="roi-grid">
       <article class="pinned-card roi-card tilt-l">
-        <svg class="pin-svg" width="102" height="32" style="top:-16px;right:24px;transform:rotate(12deg);"><use href="#pin"/></svg>
+        <svg class="pin-svg" width="98" height="30" style="top:-15px;right:24px;transform:rotate(12deg);"><use href="#pin"/></svg>
         <div>
-          <div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;opacity:.75;">LEDGER A · BUILD VS BUY</div>
-          <div class="roi-hero-num">3<small>个人天</small></div>
-          <p style="font-size:14.5px;line-height:1.6;">
-            对比在商用 HR 系统中定制同类多级组织架构图与 PPT 导出模块（外部开发费 <strong>￥10 万元+</strong>、需求评审加开发周期数月），本项目通过 AI 协同开发，仅用 <strong>3 个人天</strong> 即完成多轮敏捷迭代并交付稳定终版。
+          <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;opacity:.75;">LEDGER A · BUILD VS BUY</div>
+          <div class="roi-hero-num">3<small>man-days</small></div>
+          <p style="font-size:14px;line-height:1.58;">
+            Instead of commissioning a custom HRIS org-chart and PowerPoint export module (quoted at <strong>$14K+ / ¥100K+</strong> with multi-month IT lead times), this engine was built and multi-round iterated in-house with AI assistance in just <strong>3 man-days</strong>.
           </p>
           <div class="bar-group">
             <div class="bar-item">
-              <div class="bar-meta"><span>HR 系统外部定制二开</span><span style="color:var(--red);">￥100,000+ / 数月</span></div>
+              <div class="bar-meta"><span>External HRIS Vendor Customization</span><span style="color:var(--red);">$14K+ (¥100K+) / Months</span></div>
               <div class="bar-rail"><div class="bar-fill-red" style="width:100%;"></div></div>
             </div>
             <div class="bar-item">
-              <div class="bar-meta"><span>本项目 AI 敏捷自研终版</span><span>3 人天 / ￥0 外部开发费</span></div>
+              <div class="bar-meta"><span>In-House AI-Assisted Engine (Final)</span><span>3 Man-Days / $0 Vendor Fee</span></div>
               <div class="bar-rail"><div class="bar-fill-ink" style="width:6%;"></div></div>
             </div>
           </div>
-          <ul class="pain-list" style="margin-top:12px;">
-            <li><strong>零立项阻塞</strong>：绕过漫长采购招标与供应商排期，3 天内完成原型到多轮反馈收敛。</li>
-            <li><strong>极速响应口径变更</strong>：新增 6 宫格全景合并或矢量 PPTX 导出，业务侧自主即可迭代。</li>
+          <ul class="pain-list" style="margin-top:10px;">
+            <li><strong>Zero Procurement Bottlenecks</strong>: Moved from first prototype to production-hardened build inside a single workweek.</li>
+            <li><strong>Instant Format Agility</strong>: Adding multi-hub panoramas or vector PPTX export took hours directly on the business side.</li>
           </ul>
         </div>
-        <div class="scribble card-margin-foot">业务想改展示维度？自己半小时迭代上线！</div>
+        <div class="scribble card-margin-foot">Need a new leadership metric? Ship it in 30 minutes!</div>
       </article>
 
       <article class="pinned-card alt2 roi-card">
-        <svg class="pin-svg" width="94" height="32" style="top:-16px;left:24px;transform:rotate(-12deg);"><use href="#pin-open"/></svg>
+        <svg class="pin-svg" width="90" height="30" style="top:-15px;left:24px;transform:rotate(-12deg);"><use href="#pin-open"/></svg>
         <div>
-          <div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;opacity:.75;">LEDGER B · MONTHLY RECURRING LABOR</div>
-          <div class="roi-hero-num">150<small>小时 / 年</small></div>
+          <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;opacity:.75;">LEDGER B · RECURRING MONTHLY LABOR</div>
+          <div class="roi-hero-num">150<small>hrs / year</small></div>
           <div class="formula-strip">
-            <div class="f-box"><strong>50 个</strong><span>一级部门</span></div>
-            <div class="f-box"><strong>15 分钟</strong><span>单部门手绘</span></div>
-            <div class="f-box"><strong>12.5 小时</strong><span>单次全量耗时</span></div>
-            <div class="f-box"><strong>× 12 月</strong><span>近 19 个工作日</span></div>
+            <div class="f-box"><strong>50</strong><span>Tier-1 Depts</span></div>
+            <div class="f-box"><strong>15 min</strong><span>Manual / Chart</span></div>
+            <div class="f-box"><strong>12.5 hrs</strong><span>Per Refresh</span></div>
+            <div class="f-box"><strong>× 12 mo</strong><span>~19 Workdays</span></div>
           </div>
           <div class="bar-group">
             <div class="bar-item">
-              <div class="bar-meta"><span>50 部门单次纯手工 PPT 拖框绘线</span><span style="color:var(--red);">750 分钟（12.5 小时）</span></div>
+              <div class="bar-meta"><span>Manual PPT Box &amp; Connector Formatting (50 Depts)</span><span style="color:var(--red);">750 min (12.5 hrs)</span></div>
               <div class="bar-rail"><div class="bar-fill-red" style="width:100%;"></div></div>
             </div>
             <div class="bar-item">
-              <div class="bar-meta"><span>导入标准底表 · 引擎一键全量生成</span><span>3 秒（0.05 分钟）</span></div>
+              <div class="bar-meta"><span>Drop Standard Sheet · Automated Full Deck</span><span>3 sec (0.05 min)</span></div>
               <div class="bar-rail"><div class="bar-fill-ink" style="width:2.5%;"></div></div>
             </div>
           </div>
-          <ul class="pain-list" style="margin-top:12px;">
-            <li><strong>尚未计入返工账</strong>：实际每次大调架构后的核数纠偏往往再多耗 1–2 天，真实节省远超 150 小时。</li>
-            <li><strong>角色价值跃迁</strong>：从机械对齐连线中抽身，把精力投入编制效能分析与管理跨度诊断。</li>
+          <ul class="pain-list" style="margin-top:10px;">
+            <li><strong>Before Rework Hours</strong>: Ad-hoc reorganizations typically add 1–2 extra days of manual number-checking — true savings exceed 150 hrs/yr.</li>
+            <li><strong>Higher-Leverage OD</strong>: Frees HRBPs from pixel alignment to focus on span-of-control and workforce health diagnostics.</li>
           </ul>
         </div>
-        <div class="scribble card-margin-foot">把 HR 从“PPT 绘线工具人”解放去做组织健康诊断！</div>
+        <div class="scribble card-margin-foot">Less time nudging boxes, more time advising leaders!</div>
       </article>
     </div>
 
@@ -2157,51 +2182,51 @@ window.__loadPptxFallback = function() {
     </header>
 
     <div class="sec-head">
-      <h2 class="sec-title">换一份标准底表，四类高频企业 OD 场景零改造复用</h2>
-      <div class="scribble" style="font-size:22px;transform:rotate(-1.5deg);">不绑死特定系统，天然适配 <span class="u">任意中大型组织</span></div>
+      <h2 class="sec-title">One Roster Sheet — Four High-Frequency OD Scenarios</h2>
+      <div class="scribble" style="transform:rotate(-1.4deg);">HRIS-agnostic — fits <span class="u">any multi-tier enterprise</span></div>
     </div>
 
     <div class="reuse-grid">
       <article class="pinned-card reuse-card">
-        <svg class="pin-svg" width="88" height="28" style="top:-14px;right:18px;transform:rotate(10deg);"><use href="#pin"/></svg>
+        <svg class="pin-svg" width="84" height="26" style="top:-13px;right:18px;transform:rotate(10deg);"><use href="#pin"/></svg>
         <div>
           <div class="reuse-top">
-            <span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.13em;">SCENARIO 01</span>
-            <span class="pill-yes">月度高频</span>
+            <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.13em;">SCENARIO 01</span>
+            <span class="pill-yes">Monthly Cadence</span>
           </div>
-          <h3>集团与事业部月度组织盘点</h3>
-          <p>每逢月度经营例会或干部任免调整，只需更新标准 Excel 底表并拖入工具，全公司数十个一级部门架构图秒级刷新，汇报页永远对齐最新编制口径。</p>
+          <h3>Monthly Business &amp; Org Reviews</h3>
+          <p>Before every operating review or leadership rotation, refresh the standard Excel roster and drop it in — dozens of Tier-1 charts update simultaneously with reconciled headcount.</p>
         </div>
-        <div style="margin-top:12px;padding-top:9px;border-top:1.5px dashed rgba(31,58,138,.4);display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;opacity:.8;">
-          <span>ROLE: HRBP / OD / SSC</span><span>CADENCE: MONTHLY</span>
+        <div style="margin-top:10px;padding-top:8px;border-top:1.5px dashed rgba(31,58,138,.4);display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;opacity:.8;">
+          <span>ROLE: HRBP / OD / HR OPS</span><span>CADENCE: MONTHLY</span>
         </div>
       </article>
 
       <article class="pinned-card alt reuse-card tilt-l">
         <div>
           <div class="reuse-top">
-            <span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.13em;">SCENARIO 02</span>
-            <span class="pill-part">高管汇报</span>
+            <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.13em;">SCENARIO 02</span>
+            <span class="pill-part">Exec Briefings</span>
           </div>
-          <h3>管理层战略复盘与汇报</h3>
-          <p>通过「事业群全景合并视图」一屏鸟瞰各业务板块的人数体量与管理跨度，再下钻至「单部门深度架构树」审视正式/外包/实习用工配比与平均司龄。</p>
+          <h3>Executive Strategy &amp; Workforce Mix Reviews</h3>
+          <p>Scan division-wide headcount and spans of control from the merged panorama view, then drill into individual hubs to inspect full-time vs. contractor ratios and average tenure.</p>
         </div>
-        <div style="margin-top:12px;padding-top:9px;border-top:1.5px dashed rgba(31,58,138,.4);display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;opacity:.8;">
+        <div style="margin-top:10px;padding-top:8px;border-top:1.5px dashed rgba(31,58,138,.4);display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;opacity:.8;">
           <span>OUTPUT: 16:9 VECTOR PPTX</span><span>DUAL VIEW</span>
         </div>
       </article>
 
       <article class="pinned-card alt2 reuse-card">
-        <svg class="pin-svg" width="84" height="30" style="top:-16px;left:20px;transform:rotate(-13deg);"><use href="#pin-open"/></svg>
+        <svg class="pin-svg" width="82" height="28" style="top:-15px;left:20px;transform:rotate(-13deg);"><use href="#pin-open"/></svg>
         <div>
           <div class="reuse-top">
-            <span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.13em;">SCENARIO 03</span>
-            <span class="pill-part">敏捷推演</span>
+            <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.13em;">SCENARIO 03</span>
+            <span class="pill-part">What-If Modeling</span>
           </div>
-          <h3>组织调整与架构重组推演</h3>
-          <p>在部门拆分、合并或新设业务线前期，OD 与 HRBP 直接在 Excel 修改几行映射关系即可即时生成可视化对比方案，让管理层讨论不再停留在抽象表格上。</p>
+          <h3>Reorg &amp; Merger Scenario Planning</h3>
+          <p>When exploring team splits, consolidations, or new business lines, OD partners tweak a few spreadsheet rows and compare visual options live instead of debating raw tables.</p>
         </div>
-        <div style="margin-top:12px;padding-top:9px;border-top:1.5px dashed rgba(31,58,138,.4);display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;opacity:.8;">
+        <div style="margin-top:10px;padding-top:8px;border-top:1.5px dashed rgba(31,58,138,.4);display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;opacity:.8;">
           <span>WHAT-IF SIMULATION</span><span>3-SECOND ITERATION</span>
         </div>
       </article>
@@ -2209,23 +2234,23 @@ window.__loadPptxFallback = function() {
       <article class="pinned-card reuse-card">
         <div>
           <div class="reuse-top">
-            <span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.13em;">SECURITY 04</span>
-            <span class="pill-yes">100% 离线</span>
+            <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.13em;">SECURITY 04</span>
+            <span class="pill-yes">100% Local</span>
           </div>
-          <h3>纯前端本地运行 · 零泄露合规</h3>
-          <p>组织架构、编制人数与管理者名单属于企业核心高敏信息。本引擎所有解析、排版计算与 PPTX 打包均在用户本机浏览器内完成，不调用任何外部存储或云端接口。</p>
+          <h3>Zero-Upload Client-Side Privacy</h3>
+          <p>Org charts, headcount splits, and leadership rosters are highly confidential. Every parse, geometric layout pass, and PPTX export runs inside the local browser with zero cloud transmission.</p>
         </div>
-        <div style="margin-top:12px;padding-top:9px;border-top:1.5px dashed rgba(31,58,138,.4);display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;opacity:.8;">
+        <div style="margin-top:10px;padding-top:8px;border-top:1.5px dashed rgba(31,58,138,.4);display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;opacity:.8;">
           <span>PRIVACY: CLIENT-SIDE ONLY</span><span>ZERO CLOUD UPLOAD</span>
         </div>
       </article>
     </div>
 
     <div class="reuse-banner">
-      <div class="scribble" style="font-size:clamp(20px,1.7vw,25px);">
-        → 下一步演进方向：对接企业 HR 主数据接口（API），实现组织架构图 <span class="u">按月自动同步刷新</span>！
+      <div class="scribble" style="font-size:clamp(20px,1.65vw,25px);">
+        → Next roadmap step: wire directly into enterprise HRIS master-data APIs for <span class="u">zero-touch monthly refreshes</span>!
       </div>
-      <span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;white-space:nowrap;">READY TO SCALE</span>
+      <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;white-space:nowrap;">READY TO SCALE</span>
     </div>
 
     <footer class="footer-chrome">
@@ -2235,10 +2260,9 @@ window.__loadPptxFallback = function() {
   </section>
 
   <!-- =========================================================
-       SCREEN 07: CLOSING (DEEP COBALT .INK CANVAS)
+       SCREEN 07: CLOSING (DEEP COBALT CANVAS)
   ========================================================== -->
   <section class="slide slide-ink" id="s7">
-    <!-- Giant atmospheric yellow pin outline in background -->
     <svg width="460" height="140" style="position:absolute;right:-60px;bottom:48px;color:var(--paper);opacity:0.09;transform:rotate(-16deg);pointer-events:none;z-index:1;">
       <use href="#pin"/>
     </svg>
@@ -2253,26 +2277,27 @@ window.__loadPptxFallback = function() {
 
     <main class="closing-main">
       <div>
-        <div class="stamp-yellow">AWARDED · 最佳员工赋能奖（157 案仅 2 席）</div>
-        <h2 class="closing-title">让工具回到业务手边，<br>把时间还给组织判断</h2>
+        <div class="stamp-yellow">AWARDED · BEST EMPLOYEE EMPOWERMENT (2 OF 157)</div>
+        <h2 class="closing-title">Put the Tool in HR's Hands,<br>Give Time Back to Strategy</h2>
         <p class="closing-sub">
-          不需要动辄十万级的系统二开预算，也不必把 HR 困在无穷尽的文本框对齐里。用 3 天跑通从“结构化底表”到“高管级原生矢量 PPTX”的最后一公里，这就是一线业务自驱 AI 提效的真正复利。
+          You don't need a six-figure vendor build — or days of tedious box alignment — to keep executive org charts accurate. Bridging a structured spreadsheet straight to native vector PowerPoint in 3 man-days is what practical, business-led AI automation looks like.
         </p>
         <div class="closing-btns">
-          <a class="cta-btn on-dark" href="#s4" onclick="event.preventDefault();scrollToSlide(3);">↑ 回到第 4 屏，再试一组组织数据</a>
-          <a class="cta-btn on-dark-outline" id="link-back-hub" href="/pepe/projects/">← 返回作品集目录</a>
-          <a class="cta-btn on-dark-outline" id="link-other-case" href="/pepe/ai-archive/" target="_blank" rel="noopener">另一获奖案例：AI 归档助手 →</a>
+          <a class="cta-btn on-dark" href="#s4" onclick="event.preventDefault();scrollToSlide(3);">↑ Back to Screen 04 · Try Another Preset</a>
+          <a class="cta-btn on-dark-outline" id="link-back-hub" href="/pepe/projects/">← Back to Portfolio</a>
+          <a class="cta-btn on-dark-outline" id="link-other-case" href="/pepe/ai-archive/" target="_blank" rel="noopener">Other Award Case: AI Archive Assistant →</a>
+          <a class="cta-btn on-dark-outline" id="link-zh-case" href="/pepe/org-chart/cn/">中文版</a>
         </div>
       </div>
 
       <aside class="closing-card">
-        <svg class="pin-svg" width="110" height="36" style="top:-18px;right:20px;color:var(--paper);transform:rotate(-10deg);"><use href="#pin-open"/></svg>
-        <h3>案例档案摘要</h3>
+        <svg class="pin-svg" width="108" height="34" style="top:-17px;right:20px;color:var(--paper);transform:rotate(-10deg);"><use href="#pin-open"/></svg>
+        <h3>Case File Summary</h3>
         <ul class="closing-list">
-          <li><strong>独立设计与研发：</strong>Pepe Yeung（需求洞察 → 架构设计 → 前端排版与矢量 PPTX 引擎实现）</li>
-          <li><strong>荣誉认可：</strong>2026 公司全员 AI 创新大赛 · 最佳员工赋能奖（全司 157 个提报案例仅评出 2 席）</li>
-          <li><strong>另一同期获奖作品：</strong>AI 入职材料智能归档助手（AI 应用优秀案例 · Top 5 / 157）</li>
-          <li><strong>脱敏声明：</strong>本页中「Pepe's Company」及全部组织、人名、编制数据均为独立虚构的演示样本，零涉密信息。</li>
+          <li><strong>Sole Designer &amp; Builder:</strong> Pepe Yeung (workflow discovery → layout algorithm → client-side vector PPTX engine)</li>
+          <li><strong>Recognition:</strong> 2026 All-Hands AI Innovation Awards · Best Employee Empowerment Award (2 winners out of 157 submissions)</li>
+          <li><strong>Companion Award Case:</strong> AI Onboarding Document Archive Assistant (Outstanding AI Case · Top 5 of 157)</li>
+          <li><strong>Desensitization Note:</strong> "Pepe's Company" and every team, name, and headcount figure on this page are fictional demonstration data — zero confidential records.</li>
         </ul>
       </aside>
     </main>
@@ -2287,8 +2312,8 @@ window.__loadPptxFallback = function() {
   <div class="modal-backdrop" id="zoom-modal">
     <div class="modal-box">
       <div class="modal-bar">
-        <span id="zoom-modal-title">16:9 高管汇报画布 · 放大预览</span>
-        <button class="modal-close" id="btn-close-zoom" type="button">✕ 关闭放大</button>
+        <span id="zoom-modal-title">16:9 Executive Canvas · Full Preview</span>
+        <button class="modal-close" id="btn-close-zoom" type="button">✕ Close</button>
       </div>
       <div class="corp-stage" id="zoom-stage" style="box-shadow:0 20px 60px rgba(0,0,0,0.6);"></div>
     </div>
@@ -2299,27 +2324,27 @@ window.__loadPptxFallback = function() {
 
 <script>
 /* ============================================================================
-   1. PRESET VIRTUAL DATA — 100% DESENSITIZED "PEPE'S COMPANY"
+   1. PRESET VIRTUAL DATA — 100% DESENSITIZED "PEPE'S COMPANY" (NATIVE ENGLISH)
 ============================================================================ */
 const PRESET_TEMPLATES = [
   {
-    id: 'sales',
+    id: 'commercial',
     mode: 'single',
-    fileBase: 'PepeCompany_大区营销中心',
-    divisionName: '大区营销中心',
+    fileBase: 'PepeCompany_Regional_Commercial_Hub',
+    divisionName: 'Regional Commercial Hub',
     centers: [
       {
-        name: '大区营销中心',
+        name: 'Regional Commercial Hub',
         tenure: 4.2,
-        mgmtMain: '陈知行',
-        mgmtDeps: '林疏影',
+        mgmtMain: 'Alex Chen',
+        mgmtDeps: 'Maya Lin',
         cats: { formal: 132, outsource: 6, intern: 10, advisor: 0 },
         depts: [
-          { n: '华南营销部', l: '周景明' },
-          { n: '华东营销部', l: '沈清和' },
-          { n: '华北营销部', l: '陆明远' },
-          { n: '华西营销部', l: '苏婉清' },
-          { n: '大客户战略部', l: '顾言蹊' }
+          { n: 'North America Sales', l: 'Daniel Brooks' },
+          { n: 'EMEA Commercial', l: 'Sophie Laurent' },
+          { n: 'APAC Growth', l: 'Kenji Sato' },
+          { n: 'LATAM Channels', l: 'Elena Alvarez' },
+          { n: 'Enterprise Key Accts', l: 'Marcus Reed' }
         ]
       }
     ]
@@ -2327,30 +2352,30 @@ const PRESET_TEMPLATES = [
   {
     id: 'rnd',
     mode: 'single',
-    fileBase: 'PepeCompany_全球产研中心14部门',
-    divisionName: '全球产研中心',
+    fileBase: 'PepeCompany_Global_Product_RD_14Teams',
+    divisionName: 'Global Product & R&D',
     centers: [
       {
-        name: '全球产研中心',
+        name: 'Global Product & R&D',
         tenure: 3.6,
-        mgmtMain: '许嘉树',
-        mgmtDeps: '宋知微、程砚秋',
+        mgmtMain: 'Rachel Park',
+        mgmtDeps: 'Liam Patel, Nora Lind',
         cats: { formal: 214, outsource: 18, intern: 22, advisor: 4 },
         depts: [
-          { n: '基础架构部', l: '叶景行' },
-          { n: 'AI 算法平台部', l: '唐书瑶' },
-          { n: '核心产品部', l: '梁思远' },
-          { n: '前端体验部', l: '韩若初' },
-          { n: '数据智能部', l: '纪明轩' },
-          { n: '质量效能部', l: '温知夏' },
-          { n: '安全合规部', l: '傅云深' },
-          { n: '移动端研发部', l: '季清岚' },
-          { n: '设计系统部', l: '裴景辰' },
-          { n: '开放生态部', l: '莫星河' },
-          { n: '海外本地化部', l: '江晚晴' },
-          { n: '商业中台部', l: '贺承泽' },
-          { n: '研发运维部', l: '魏知礼' },
-          { n: '前沿创新实验室', l: '谢昭宁' }
+          { n: 'Core Infrastructure', l: 'Owen Carter' },
+          { n: 'AI & ML Platform', l: 'Priya Nair' },
+          { n: 'Product Strategy', l: 'Lucas Meyer' },
+          { n: 'Web Experience', l: 'Chloe Bennett' },
+          { n: 'Data Intelligence', l: 'Ethan Kim' },
+          { n: 'QA & Reliability', l: 'Hannah Ross' },
+          { n: 'Security & Trust', l: 'Victor Silva' },
+          { n: 'Mobile Apps', l: 'Zoe Campbell' },
+          { n: 'Design Systems', l: 'Noah Wright' },
+          { n: 'Partner Ecosystem', l: 'Claire Dubois' },
+          { n: 'Localization Ops', l: 'Tariq Hassan' },
+          { n: 'Commerce Platform', l: 'Grace Liu' },
+          { n: 'DevOps & SRE', l: 'Ryan Cooper' },
+          { n: 'Applied R&D Lab', l: 'Mia Foster' }
         ]
       }
     ]
@@ -2358,64 +2383,64 @@ const PRESET_TEMPLATES = [
   {
     id: 'division',
     mode: 'panorama',
-    fileBase: 'PepeCompany_创新事业群合并',
-    divisionName: '创新事业群（4 中心全景）',
+    fileBase: 'PepeCompany_Innovation_Group_Panorama',
+    divisionName: 'Innovation Business Group (4-Hub Panorama)',
     centers: [
       {
-        name: '华南业务中心',
+        name: 'Americas Hub',
         tenure: 4.5,
-        mgmtMain: '陈知行',
-        mgmtDeps: '林疏影',
+        mgmtMain: 'Alex Chen',
+        mgmtDeps: 'Maya Lin',
         cats: { formal: 68, outsource: 4, intern: 6, advisor: 0 },
         depts: [
-          { n: '深圳直营部', l: '周景明' },
-          { n: '广州渠道部', l: '沈清和' },
-          { n: '闽粤运营部', l: '陆明远' },
-          { n: '交付支持组', l: '苏婉清' },
-          { n: '区域方案组', l: '顾言蹊' },
-          { n: '客户成功部', l: '叶景行' }
+          { n: 'US Direct Sales', l: 'Daniel Brooks' },
+          { n: 'Canada Channels', l: 'Claire Martin' },
+          { n: 'LATAM Ops', l: 'Carlos Vega' },
+          { n: 'Delivery Desk', l: 'Hannah Ross' },
+          { n: 'Solutions Arch', l: 'Marcus Reed' },
+          { n: 'Customer Success', l: 'Grace Liu' }
         ]
       },
       {
-        name: '华东业务中心',
+        name: 'EMEA Hub',
         tenure: 4.1,
-        mgmtMain: '许嘉树',
-        mgmtDeps: '宋知微',
+        mgmtMain: 'Sophie Laurent',
+        mgmtDeps: 'Lucas Meyer',
         cats: { formal: 74, outsource: 5, intern: 8, advisor: 1 },
         depts: [
-          { n: '上海大客户部', l: '唐书瑶' },
-          { n: '苏浙渠道部', l: '梁思远' },
-          { n: '行业生态部', l: '韩若初' },
-          { n: '华东交付部', l: '纪明轩' },
-          { n: '商机运营组', l: '温知夏' }
+          { n: 'UK & Nordics', l: 'Nora Lind' },
+          { n: 'DACH Enterprise', l: 'Felix Weber' },
+          { n: 'Alliances', l: 'Chloe Bennett' },
+          { n: 'EMEA Delivery', l: 'Tariq Hassan' },
+          { n: 'RevOps Desk', l: 'Mia Foster' }
         ]
       },
       {
-        name: '智能产研中心',
+        name: 'Product & AI Hub',
         tenure: 3.4,
-        mgmtMain: '程砚秋',
-        mgmtDeps: '傅云深',
+        mgmtMain: 'Rachel Park',
+        mgmtDeps: 'Victor Silva',
         cats: { formal: 92, outsource: 10, intern: 12, advisor: 2 },
         depts: [
-          { n: 'AI 引擎部', l: '季清岚' },
-          { n: '平台工程部', l: '裴景辰' },
-          { n: '产品设计部', l: '莫星河' },
-          { n: '测试保障部', l: '江晚晴' },
-          { n: '数据架构部', l: '贺承泽' },
-          { n: '安全研发组', l: '魏知礼' }
+          { n: 'AI Engine', l: 'Priya Nair' },
+          { n: 'Platform Eng', l: 'Owen Carter' },
+          { n: 'Product Design', l: 'Noah Wright' },
+          { n: 'Quality Eng', l: 'Zoe Campbell' },
+          { n: 'Data Arch', l: 'Ethan Kim' },
+          { n: 'AppSec', l: 'Ryan Cooper' }
         ]
       },
       {
-        name: '国际拓展中心',
+        name: 'APAC Expansion Hub',
         tenure: 3.9,
-        mgmtMain: '谢昭宁',
+        mgmtMain: 'Kenji Sato',
         mgmtDeps: '',
         cats: { formal: 42, outsource: 3, intern: 4, advisor: 2 },
         depts: [
-          { n: '亚太业务部', l: '林知遥' },
-          { n: '欧洲合作部', l: '沈弈辰' },
-          { n: '跨境合规部', l: '周清欢' },
-          { n: '海外交付组', l: '陆书白' }
+          { n: 'SEA Markets', l: 'Liam Patel' },
+          { n: 'ANZ Partners', l: 'Olivia Grant' },
+          { n: 'Cross-Border Reg', l: 'Claire Dubois' },
+          { n: 'Field Delivery', l: 'Samir Roy' }
         ]
       }
     ]
@@ -2428,7 +2453,7 @@ function sumCenter(c) {
 }
 function getTodayTag() {
   const d = new Date();
-  return `截止${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
 
 /* ============================================================================
@@ -2438,9 +2463,9 @@ let curPresetIdx = 0;
 let curCenterIdx = 0;
 let workingData = deepClone(PRESET_TEMPLATES[0]);
 let editCount = 0;
-let savedSnapshot = null;     // Snapshot packaged into draggable .xlsx
-let renderedSnapshot = null;  // Snapshot currently rendered on right canvas
-let resultViewMode = 'single'; // 'single' or 'panorama'
+let savedSnapshot = null;
+let renderedSnapshot = null;
+let resultViewMode = 'single';
 let resultSingleCenterIdx = 0;
 let processingTimer = null;
 
@@ -2510,7 +2535,7 @@ function renderCenterSwitcher() {
   const divTotal = workingData.centers.reduce((acc, c) => acc + sumCenter(c), 0);
   el.centerSwitcher.innerHTML = workingData.centers.map((c, i) =>
     `<button type="button" class="center-tab ${i === curCenterIdx ? 'active' : ''}" data-cidx="${i}">${c.name}</button>`
-  ).join('') + `<span class="div-total-chip">事业群合计：${divTotal} 人</span>`;
+  ).join('') + `<span class="div-total-chip">Group Total: ${divTotal}</span>`;
   el.centerSwitcher.querySelectorAll('.center-tab').forEach(btn => {
     btn.addEventListener('click', () => {
       curCenterIdx = Number(btn.dataset.cidx);
@@ -2520,12 +2545,12 @@ function renderCenterSwitcher() {
 }
 
 function updateDirtyBadge() {
-  el.xlFilename.textContent = workingData.fileBase + (editCount > 0 ? '_已编辑.xlsx' : '.xlsx');
+  el.xlFilename.textContent = workingData.fileBase + (editCount > 0 ? '_Edited.xlsx' : '.xlsx');
   if (editCount > 0) {
-    el.xlDirtyBadge.textContent = `已修改 ${editCount} 处 · 待保存`;
+    el.xlDirtyBadge.textContent = `${editCount} edit${editCount > 1 ? 's' : ''} · Unsaved`;
     el.xlDirtyBadge.classList.add('dirty');
   } else {
-    el.xlDirtyBadge.textContent = '可点击任意单元格修改';
+    el.xlDirtyBadge.textContent = 'Click any cell to edit';
     el.xlDirtyBadge.classList.remove('dirty');
   }
 }
@@ -2533,7 +2558,7 @@ function updateDirtyBadge() {
 function refreshAutoTotal(animate) {
   const c = workingData.centers[curCenterIdx];
   const tot = sumCenter(c);
-  el.outTotal.textContent = `${tot} 人`;
+  el.outTotal.textContent = `${tot}`;
   if (animate) {
     el.outTotal.classList.remove('pop');
     void el.outTotal.offsetWidth;
@@ -2561,7 +2586,7 @@ function renderExcelEditor() {
       <td class="row-idx">${i + 1}</td>
       <td><input type="text" data-field="n" data-row="${i}" value="${escapeAttr(d.n)}"></td>
       <td><input type="text" data-field="l" data-row="${i}" value="${escapeAttr(d.l)}"></td>
-      <td style="text-align:center;"><button type="button" class="xl-del" data-del="${i}" title="删除该部门">✕</button></td>
+      <td style="text-align:center;"><button type="button" class="xl-del" data-del="${i}" title="Remove team">✕</button></td>
     </tr>
   `).join('');
 
@@ -2577,7 +2602,7 @@ function renderExcelEditor() {
     btn.addEventListener('click', () => {
       const r = Number(btn.dataset.del);
       if (workingData.centers[curCenterIdx].depts.length <= 1) {
-        showToast('至少保留 1 个下级部门以便展示架构树');
+        showToast('Keep at least 1 sub-team to render the org tree.');
         return;
       }
       workingData.centers[curCenterIdx].depts.splice(r, 1);
@@ -2599,9 +2624,8 @@ function markEdited() {
   updateDirtyBadge();
 }
 
-// Bind header inputs
 [
-  [el.inDeptName, v => { workingData.centers[curCenterIdx].name = v.trim() || '未命名部门'; renderCenterSwitcher(); }],
+  [el.inDeptName, v => { workingData.centers[curCenterIdx].name = v.trim() || 'Untitled Hub'; renderCenterSwitcher(); }],
   [el.inTenure, v => { workingData.centers[curCenterIdx].tenure = Math.max(0, parseFloat(v) || 0); }],
   [el.inMgmtMain, v => { workingData.centers[curCenterIdx].mgmtMain = v.trim(); }],
   [el.inMgmtDeps, v => { workingData.centers[curCenterIdx].mgmtDeps = v.trim(); }],
@@ -2615,7 +2639,7 @@ function markEdited() {
 
 document.getElementById('btn-add-row').addEventListener('click', () => {
   const c = workingData.centers[curCenterIdx];
-  c.depts.push({ n: `新设业务部 ${c.depts.length + 1}`, l: '待定负责人' });
+  c.depts.push({ n: `New Team ${c.depts.length + 1}`, l: 'TBD Lead' });
   markEdited();
   renderExcelEditor();
   el.xlTbody.parentElement.parentElement.scrollTop = 9999;
@@ -2623,7 +2647,7 @@ document.getElementById('btn-add-row').addEventListener('click', () => {
 
 document.getElementById('btn-reset-preset').addEventListener('click', () => {
   loadPreset(curPresetIdx);
-  showToast('已恢复当前预设案例的初始数据');
+  showToast('Preset restored to its default sample data.');
 });
 
 el.presetTabs.addEventListener('click', (e) => {
@@ -2636,35 +2660,34 @@ el.presetTabs.addEventListener('click', (e) => {
    3. SAVE -> MORPH INTO DRAGGABLE VIRTUAL .XLSX FILE CARD
 ============================================================================ */
 function resetVirtualDock() {
-  el.xlsxDock.innerHTML = `<div class="xlsx-placeholder">👆 修改上方任意单元格（或直接用默认数据），点击「保存表格」将在此生成可拖拽的虚拟 .xlsx 文件卡</div>`;
+  el.xlsxDock.innerHTML = `<div class="xlsx-placeholder">👆 Edit any cell above (or use the preset as-is), then click "Save Sheet" to create a draggable virtual .xlsx file</div>`;
 }
 
 document.getElementById('btn-save-xl').addEventListener('click', () => {
   savedSnapshot = deepClone(workingData);
   const totalP = savedSnapshot.centers.reduce((a, c) => a + sumCenter(c), 0);
   const totalD = savedSnapshot.centers.reduce((a, c) => a + c.depts.length, 0);
-  const fname = savedSnapshot.fileBase + (editCount > 0 ? '_已编辑.xlsx' : '.xlsx');
+  const fname = savedSnapshot.fileBase + (editCount > 0 ? '_Edited.xlsx' : '.xlsx');
   savedSnapshot._fileName = fname;
   savedSnapshot._editCount = editCount;
 
-  // Pulse workbook panel
   el.excelPanel.classList.remove('saving-pulse');
   void el.excelPanel.offsetWidth;
   el.excelPanel.classList.add('saving-pulse');
 
-  el.xlDirtyBadge.textContent = '已打包 · 可拖拽';
+  el.xlDirtyBadge.textContent = 'Packaged · Ready to Drag';
   el.xlDirtyBadge.classList.remove('dirty');
 
   el.xlsxDock.innerHTML = `
-    <div class="virtual-file" id="virtual-file-card" draggable="true" title="按住拖入右侧在线生成器">
+    <div class="virtual-file" id="virtual-file-card" draggable="true" title="Drag into the online generator on the right">
       <div class="vf-left">
         <div class="vf-icon">XLSX</div>
         <div class="vf-meta">
           <div class="vf-name">⋮⋮ ${escapeHtml(fname)}</div>
-          <div class="vf-sub">${savedSnapshot.centers.length} 个一级中心 · ${totalD} 个下级部门 · 合计 ${totalP} 人${editCount > 0 ? ` · 含 ${editCount} 处修改` : ''}</div>
+          <div class="vf-sub">${savedSnapshot.centers.length} hub${savedSnapshot.centers.length > 1 ? 's' : ''} · ${totalD} teams · ${totalP} total${editCount > 0 ? ` · ${editCount} edit${editCount > 1 ? 's' : ''}` : ''}</div>
         </div>
       </div>
-      <button type="button" class="quick-drop-btn" id="btn-quick-feed">⚡ 一键投喂 →</button>
+      <button type="button" class="quick-drop-btn" id="btn-quick-feed">⚡ Instant Feed →</button>
     </div>
   `;
 
@@ -2681,7 +2704,7 @@ document.getElementById('btn-save-xl').addEventListener('click', () => {
     triggerGeneration();
   });
 
-  showToast(`已生成虚拟文件 ${fname}，请拖入右侧生成器或点「一键投喂」`);
+  showToast(`Packaged ${fname} — drag it right or click "Instant Feed".`);
 });
 
 /* ============================================================================
@@ -2708,13 +2731,12 @@ function resetGeneratorToIdle() {
 el.dropzone.addEventListener('drop', (e) => {
   e.preventDefault();
   if (!savedSnapshot) {
-    showToast('请先点击左侧「保存表格」生成虚拟 .xlsx 文件卡');
+    showToast('Click "Save Sheet" on the left first to package your .xlsx card.');
     return;
   }
   triggerGeneration();
 });
 
-// Also allow dropping directly onto gen-panel when already showing a previous result!
 const genPanel = document.getElementById('gen-panel');
 genPanel.addEventListener('dragover', (e) => { e.preventDefault(); });
 genPanel.addEventListener('drop', (e) => {
@@ -2739,7 +2761,7 @@ function triggerGeneration() {
   el.genToolbar.style.display = 'none';
   el.procView.classList.add('show');
   el.genTitle.textContent = 'ENGINE RUNNING // 3.0S LAYOUT PIPELINE';
-  el.procFileLabel.textContent = `正在处理 ${snap._fileName}`;
+  el.procFileLabel.textContent = `Processing ${snap._fileName}`;
 
   const steps = [
     document.getElementById('ps-1'),
@@ -2748,9 +2770,9 @@ function triggerGeneration() {
     document.getElementById('ps-4')
   ];
   const logs = [
-    `> SheetJS read ok: "${firstCenter.name}" (${totalD} sub-depts detected)`,
-    `> Reconciled headcount = ${totalP} pax · 0-count categories auto-hidden`,
-    `> Layout: ${firstCenter.depts.length > 12 ? 'n>12 → 2-row balanced wrap + dynamic font scale' : 'balanced single/grid alignment'} + SVG orthogonal lines`,
+    `> Sheet parser ok: "${firstCenter.name}" (${totalD} sub-teams detected)`,
+    `> Reconciled headcount = ${totalP} · zero-count worker types auto-hidden`,
+    `> Layout: ${firstCenter.depts.length > 12 ? 'n>12 → 2-row balanced wrap + dynamic type scale' : 'balanced single/grid alignment'} + SVG orthogonal lines`,
     `> Ready: 16:9 executive stage + native vector PPTX object tree compiled`
   ];
 
@@ -2800,13 +2822,13 @@ function triggerGeneration() {
 function buildSummaryLineText(c) {
   const total = sumCenter(c);
   const parts = [];
-  if (c.cats.formal > 0) parts.push(`正式在职：${c.cats.formal}人`);
-  if (c.cats.outsource > 0) parts.push(`岗位外包：${c.cats.outsource}人`);
-  if (c.cats.intern > 0) parts.push(`实习生：${c.cats.intern}人`);
-  if (c.cats.advisor > 0) parts.push(`专家顾问：${c.cats.advisor}人`);
+  if (c.cats.formal > 0) parts.push(`Full-Time: ${c.cats.formal}`);
+  if (c.cats.outsource > 0) parts.push(`Contractors: ${c.cats.outsource}`);
+  if (c.cats.intern > 0) parts.push(`Interns: ${c.cats.intern}`);
+  if (c.cats.advisor > 0) parts.push(`Advisors: ${c.cats.advisor}`);
   return {
-    line1: `总人数：${total}人` + (c.tenure > 0 ? ` · 平均司龄：${c.tenure}年` : ''),
-    line2: parts.join('，')
+    line1: `Total Headcount: ${total}` + (c.tenure > 0 ? ` · Avg Tenure: ${c.tenure} yrs` : ''),
+    line2: parts.join('  |  ')
   };
 }
 
@@ -2820,31 +2842,31 @@ function renderCorporateSlideInto(container, snap, viewMode, singleIdx, isZoomed
     container.innerHTML = `
       <div class="c-hdr">
         <div class="c-tri"></div>
-        <div class="c-title" style="font-size:${isZoomed ? '22px' : '15px'};">${escapeHtml(snap.divisionName)}</div>
+        <div class="c-title" style="font-size:${isZoomed ? '21px' : '14.5px'};">${escapeHtml(snap.divisionName)}</div>
       </div>
       <div class="c-sep"></div>
-      <div class="c-sum" style="font-size:${isZoomed ? '13px' : '9.5px'};">
-        共 ${snap.centers.length} 个一级中心 · ${totalD} 个下级部门 · 合计 ${totalP} 人（点击任意中心卡片可切入单中心详图）
+      <div class="c-sum" style="font-size:${isZoomed ? '12.5px' : '9px'};">
+        ${snap.centers.length} Tier-1 Hubs · ${totalD} Sub-Teams · ${totalP} Total Headcount (Click any hub card to drill into its detail tree)
       </div>
       <div class="c-body" style="padding:4px 3.5% 18px;">
         <div class="pano-grid">
           ${snap.centers.map((c, ci) => {
             const tot = sumCenter(c);
             const mg = c.mgmtMain || c.mgmtDeps
-              ? `主：${c.mgmtMain || '—'}${c.mgmtDeps ? ' / 副：' + c.mgmtDeps : ''}`
-              : '（未配置管理团队）';
+              ? `Lead: ${c.mgmtMain || '—'}${c.mgmtDeps ? ' / Dep: ' + c.mgmtDeps : ''}`
+              : '(Leadership hidden)';
             return `
               <div class="pano-card" data-jump-center="${ci}">
                 <div>
                   <div class="pano-top">
-                    <span class="pano-name" style="font-size:${isZoomed ? '14px' : '10.5px'};">${escapeHtml(c.name)}</span>
-                    <span class="pano-cnt" style="font-size:${isZoomed ? '12px' : '9px'};">${tot} 人 · ${c.tenure}年</span>
+                    <span class="pano-name" style="font-size:${isZoomed ? '13.5px' : '10px'};">${escapeHtml(c.name)}</span>
+                    <span class="pano-cnt" style="font-size:${isZoomed ? '11.5px' : '8.5px'};">${tot} pax · ${c.tenure}y</span>
                   </div>
-                  <div class="pano-mgmt" style="font-size:${isZoomed ? '11px' : '8.5px'};">${escapeHtml(mg)}</div>
+                  <div class="pano-mgmt" style="font-size:${isZoomed ? '10.5px' : '8px'};">${escapeHtml(mg)}</div>
                 </div>
                 <div class="pano-depts">
                   ${c.depts.slice(0, 6).map(d => `
-                    <div class="pano-chip" style="font-size:${isZoomed ? '10.5px' : '7.8px'};">
+                    <div class="pano-chip" style="font-size:${isZoomed ? '10px' : '7.4px'};">
                       <div class="pn">${escapeHtml(d.n)}</div>
                       <div class="pl">${escapeHtml(d.l || '—')}</div>
                     </div>
@@ -2855,7 +2877,7 @@ function renderCorporateSlideInto(container, snap, viewMode, singleIdx, isZoomed
           }).join('')}
         </div>
       </div>
-      <div class="c-foot">Pepe's Company · ${dateTag}</div>
+      <div class="c-foot">Pepe's Company · As of ${dateTag}</div>
     `;
     container.querySelectorAll('.pano-card').forEach(card => {
       card.addEventListener('click', () => {
@@ -2871,7 +2893,6 @@ function renderCorporateSlideInto(container, snap, viewMode, singleIdx, isZoomed
     return;
   }
 
-  // SINGLE CENTER TREE (Faithful to production layout engine: n>12 auto 2-row + 4-tier font + equal heights + SVG orthogonal lines)
   const c = snap.centers[singleIdx] || snap.centers[0];
   const sum = buildSummaryLineText(c);
   const n = c.depts.length;
@@ -2879,34 +2900,33 @@ function renderCorporateSlideInto(container, snap, viewMode, singleIdx, isZoomed
   const row1 = c.depts.slice(0, Math.min(n, colsPerRow));
   const row2 = c.depts.slice(row1.length);
 
-  // 4-tier dynamic font scale
   const scaleMul = isZoomed ? 1.48 : 1;
-  const dFont = (n > 20 ? 7.5 : (n > 12 ? 8.5 : (n > 6 ? 9.5 : 10.5))) * scaleMul;
-  const pFont = (dFont - 0.8 * scaleMul);
+  const dFont = (n > 20 ? 7.0 : (n > 12 ? 7.8 : (n > 6 ? 8.8 : 9.6))) * scaleMul;
+  const pFont = (dFont - 0.6 * scaleMul);
   const hasMgmt = Boolean((c.mgmtMain && c.mgmtMain.trim()) || (c.mgmtDeps && c.mgmtDeps.trim()));
 
   container.innerHTML = `
     <div class="c-hdr">
       <div class="c-tri"></div>
-      <div class="c-title" style="font-size:${isZoomed ? '22px' : '15px'};">${escapeHtml(c.name)}</div>
+      <div class="c-title" style="font-size:${isZoomed ? '21px' : '14.5px'};">${escapeHtml(c.name)}</div>
     </div>
     <div class="c-sep"></div>
-    <div class="c-sum" style="font-size:${isZoomed ? '13px' : '9.5px'};">
+    <div class="c-sum" style="font-size:${isZoomed ? '12.5px' : '9px'};">
       <div>${escapeHtml(sum.line1)}</div>
       ${sum.line2 ? `<div>${escapeHtml(sum.line2)}</div>` : ''}
     </div>
     <div class="c-body" data-tree-body="1">
       <div class="c-top-row" data-top-row="1">
-        <div class="c-rbox" style="font-size:${isZoomed ? '16px' : '11px'};">${escapeHtml(c.name)}</div>
+        <div class="c-rbox" style="font-size:${isZoomed ? '15px' : '10.5px'};">${escapeHtml(c.name)}</div>
         ${hasMgmt ? `
-          <div class="c-mbox" style="font-size:${isZoomed ? '13px' : '9px'};">
-            <span class="lbl">【管理团队】</span>
-            <span class="main">主：${escapeHtml(c.mgmtMain || '—')}</span>
-            ${c.mgmtDeps ? `<span class="dep">副：${escapeHtml(c.mgmtDeps)}</span>` : ''}
+          <div class="c-mbox" style="font-size:${isZoomed ? '12.5px' : '8.6px'};">
+            <span class="lbl">Leadership</span>
+            <span class="main">Lead: ${escapeHtml(c.mgmtMain || '—')}</span>
+            ${c.mgmtDeps ? `<span class="dep">Deputies: ${escapeHtml(c.mgmtDeps)}</span>` : ''}
           </div>
         ` : ''}
       </div>
-      <div class="c-spacer" style="height:${isZoomed ? '34px' : '22px'};"></div>
+      <div class="c-spacer" style="height:${isZoomed ? '32px' : '20px'};"></div>
       <div class="c-grid">
         ${[row1, row2].filter(r => r.length > 0).map((row, ri) => `
           <div class="c-row" data-ri="${ri}">
@@ -2915,7 +2935,7 @@ function renderCorporateSlideInto(container, snap, viewMode, singleIdx, isZoomed
                 <div class="c-dbox" style="font-size:${dFont.toFixed(1)}px;">${escapeHtml(d.n)}</div>
                 <div class="c-vstem"></div>
                 <div class="c-pbox" style="font-size:${pFont.toFixed(1)}px;">
-                  <span class="plbl">【负责人】</span>
+                  <span class="plbl">Lead</span>
                   <span>${escapeHtml(d.l || '—')}</span>
                 </div>
               </div>
@@ -2924,10 +2944,9 @@ function renderCorporateSlideInto(container, snap, viewMode, singleIdx, isZoomed
         `).join('')}
       </div>
     </div>
-    <div class="c-foot" style="font-size:${isZoomed ? '11px' : '8.5px'};">Pepe's Company · ${dateTag}</div>
+    <div class="c-foot" style="font-size:${isZoomed ? '10.5px' : '8px'};">Pepe's Company · As of ${dateTag}</div>
   `;
 
-  // Equalize heights + draw pixel-accurate orthogonal SVG lines after DOM paints
   requestAnimationFrame(() => {
     const body = container.querySelector('[data-tree-body]');
     if (!body) return;
@@ -2990,12 +3009,12 @@ function showLiveResult() {
 
   const activeC = renderedSnapshot.centers[resultSingleCenterIdx] || renderedSnapshot.centers[0];
   if (resultViewMode === 'panorama') {
-    el.genTitle.textContent = `READY // ${renderedSnapshot.centers.length}-CENTER PANORAMA`;
-    el.resultNote.textContent = `全景合并模式 · 导出 PPTX 将自动包含「封面 + 4 宫格全景 + 4 个中心独立详页」`;
+    el.genTitle.textContent = `READY // ${renderedSnapshot.centers.length}-HUB PANORAMA`;
+    el.resultNote.textContent = `Merged panorama · PPTX export includes Cover + 4-Hub Panorama + 4 Detail Slides`;
   } else {
-    const wrapFlag = activeC.depts.length > 12 ? '已触发 >12 部门自动双排折行与动态缩字' : `标准 ${activeC.depts.length} 部门正交树`;
+    const wrapFlag = activeC.depts.length > 12 ? 'Auto 2-row wrap (>12) + dynamic type scale active' : `Balanced ${activeC.depts.length}-team orthogonal tree`;
     el.genTitle.textContent = `READY // 16:9 EXECUTIVE SLIDE`;
-    el.resultNote.textContent = `${activeC.name}（${sumCenter(activeC)} 人）· ${wrapFlag}`;
+    el.resultNote.textContent = `${activeC.name} (${sumCenter(activeC)} pax) · ${wrapFlag}`;
   }
 
   renderCorporateSlideInto(el.corpStage, renderedSnapshot, resultViewMode, resultSingleCenterIdx, false);
@@ -3007,7 +3026,7 @@ el.btnViewSingle.addEventListener('click', () => { resultViewMode = 'single'; sh
 document.getElementById('btn-zoom').addEventListener('click', () => {
   if (!renderedSnapshot) return;
   el.zoomModal.classList.add('open');
-  el.zoomTitle.textContent = `16:9 高管汇报画布 · ${renderedSnapshot.divisionName}`;
+  el.zoomTitle.textContent = `16:9 Executive Canvas · ${renderedSnapshot.divisionName}`;
   renderCorporateSlideInto(el.zoomStage, renderedSnapshot, resultViewMode, resultSingleCenterIdx, true);
 });
 document.getElementById('btn-close-zoom').addEventListener('click', () => el.zoomModal.classList.remove('open'));
@@ -3027,7 +3046,7 @@ function buildVectorPptxDeck(PptxCtor, snap) {
   pptx.layout = 'LAYOUT_WIDE'; // 13.333 x 7.5 in
   pptx.author = 'Pepe Yeung';
   pptx.company = "Pepe's Company";
-  pptx.title = `${snap.divisionName} 组织架构概览`;
+  pptx.title = `${snap.divisionName} — Org Structure Overview`;
 
   const BLUE = '4874CB';
   const DARK_BLUE = '2D4FA0';
@@ -3035,7 +3054,7 @@ function buildVectorPptxDeck(PptxCtor, snap) {
   const INK = '0F1423';
   const GREY = '76879B';
   const WHITE = 'FFFFFF';
-  const FONT = 'Microsoft YaHei';
+  const FONT = 'Calibri';
   const dateTag = getTodayTag();
 
   // --- SLIDE 1: EXECUTIVE COVER ---
@@ -3044,57 +3063,53 @@ function buildVectorPptxDeck(PptxCtor, snap) {
   sCover.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 0.14, h: 7.5, fill: { color: ORANGE }, line: { color: ORANGE, width: 0 } });
   sCover.addShape(pptx.ShapeType.ellipse, { x: 9.2, y: -1.4, w: 5.4, h: 5.4, fill: { color: BLUE, transparency: 45 }, line: { transparency: 100 } });
   sCover.addShape(pptx.ShapeType.ellipse, { x: 10.6, y: 4.5, w: 3.4, h: 3.4, fill: { color: '6B93E0', transparency: 55 }, line: { transparency: 100 } });
-  sCover.addText("PEPE'S COMPANY · ORGANIZATIONAL STRUCTURE", { x: 1.0, y: 1.7, w: 10, h: 0.4, fontSize: 13, color: 'C7D6F5', charSpacing: 3, fontFace: FONT });
-  sCover.addText(`Pepe's Company\n${snap.divisionName}组织情况概览`, { x: 1.0, y: 2.3, w: 10.5, h: 2.0, fontSize: 38, bold: true, color: WHITE, fontFace: FONT, lineSpacingMultiple: 1.18 });
-  sCover.addText('自动化全景看板与原生矢量 PPTX 引擎生成（所有文本框与连线均可双击编辑）', { x: 1.0, y: 4.65, w: 10, h: 0.5, fontSize: 15, color: 'DCE6FA', fontFace: FONT });
-  sCover.addText(`Pepe Yeung · ${dateTag}`, { x: 8.6, y: 6.75, w: 4.2, h: 0.35, align: 'right', fontSize: 11, color: 'B4C7EB', fontFace: FONT });
+  sCover.addText("PEPE'S COMPANY · ORGANIZATIONAL STRUCTURE", { x: 1.0, y: 1.7, w: 10.5, h: 0.4, fontSize: 13, color: 'C7D6F5', charSpacing: 3, fontFace: FONT });
+  sCover.addText(`Pepe's Company\n${snap.divisionName}`, { x: 1.0, y: 2.3, w: 10.8, h: 2.0, fontSize: 38, bold: true, color: WHITE, fontFace: FONT, lineSpacingMultiple: 1.15 });
+  sCover.addText('Generated via Multi-Tier Org Panorama Engine (100% native editable vector boxes & connectors)', { x: 1.0, y: 4.65, w: 10.5, h: 0.5, fontSize: 15, color: 'DCE6FA', fontFace: FONT });
+  sCover.addText(`Pepe Yeung · As of ${dateTag}`, { x: 8.6, y: 6.75, w: 4.2, h: 0.35, align: 'right', fontSize: 11, color: 'B4C7EB', fontFace: FONT });
 
   // Helper: Draw a single editable vector org slide
   function addOrgVectorSlide(c) {
     const s = pptx.addSlide();
     s.background = { color: WHITE };
-    // Header accent + title
     s.addShape(pptx.ShapeType.rtTriangle, { x: 0.55, y: 0.34, w: 0.18, h: 0.24, fill: { color: BLUE }, line: { color: BLUE, width: 0 } });
     s.addText(c.name, { x: 0.82, y: 0.26, w: 10.5, h: 0.42, fontSize: 22, bold: true, color: INK, fontFace: FONT });
     s.addShape(pptx.ShapeType.rect, { x: 0.55, y: 0.74, w: 3.4, h: 0.035, fill: { color: ORANGE }, line: { transparency: 100 } });
     s.addShape(pptx.ShapeType.rect, { x: 3.95, y: 0.74, w: 8.83, h: 0.035, fill: { color: 'F6D4C8' }, line: { transparency: 100 } });
 
-    // Summary lines
     const sum = buildSummaryLineText(c);
     s.addText(sum.line2 ? `${sum.line1}\n${sum.line2}` : sum.line1, {
-      x: 0.55, y: 0.84, w: 12.2, h: 0.62, fontSize: 10.5, color: GREY, fontFace: FONT, lineSpacingMultiple: 1.3
+      x: 0.55, y: 0.84, w: 12.2, h: 0.62, fontSize: 10.5, color: GREY, fontFace: FONT, lineSpacingMultiple: 1.25
     });
 
-    // Top Root + Management Box
     const hasMgmt = Boolean((c.mgmtMain && c.mgmtMain.trim()) || (c.mgmtDeps && c.mgmtDeps.trim()));
-    const rootW = 2.6, mgmtW = hasMgmt ? 3.2 : 0;
+    const rootW = 2.9, mgmtW = hasMgmt ? 3.5 : 0;
     const topTotalW = rootW + mgmtW;
     const topX = (13.333 - topTotalW) / 2;
-    const topY = 1.65, topH = 0.74;
+    const topY = 1.65, topH = 0.76;
 
     s.addShape(pptx.ShapeType.rect, {
       x: topX, y: topY, w: rootW, h: topH,
       fill: { color: BLUE }, line: { color: BLUE, width: 1 }
     });
     s.addText(c.name, {
-      x: topX, y: topY, w: rootW, h: topH,
-      align: 'center', valign: 'middle', fontSize: 14, bold: true, color: WHITE, fontFace: FONT
+      x: topX + 0.08, y: topY, w: rootW - 0.16, h: topH,
+      align: 'center', valign: 'middle', fontSize: 13.5, bold: true, color: WHITE, fontFace: FONT
     });
 
     if (hasMgmt) {
-      const mgLines = ['【管理团队】', `主：${c.mgmtMain || '—'}`];
-      if (c.mgmtDeps) mgLines.push(`副：${c.mgmtDeps}`);
+      const mgLines = ['LEADERSHIP', `Lead: ${c.mgmtMain || '—'}`];
+      if (c.mgmtDeps) mgLines.push(`Deputies: ${c.mgmtDeps}`);
       s.addShape(pptx.ShapeType.rect, {
         x: topX + rootW, y: topY, w: mgmtW, h: topH,
         fill: { color: WHITE }, line: { color: BLUE, width: 1.5 }
       });
       s.addText(mgLines.join('\n'), {
-        x: topX + rootW + 0.1, y: topY + 0.03, w: mgmtW - 0.16, h: topH - 0.06,
-        align: 'left', valign: 'middle', fontSize: 10, color: INK, fontFace: FONT, lineSpacingMultiple: 1.15
+        x: topX + rootW + 0.12, y: topY + 0.03, w: mgmtW - 0.2, h: topH - 0.06,
+        align: 'left', valign: 'middle', fontSize: 9.5, color: INK, fontFace: FONT, lineSpacingMultiple: 1.12
       });
     }
 
-    // Sub-Departments Grid
     const depts = c.depts || [];
     const n = depts.length;
     if (n > 0) {
@@ -3105,18 +3120,17 @@ function buildVectorPptxDeck(PptxCtor, snap) {
       const usableW = 12.23;
       const gapX = n > 12 ? 0.1 : 0.16;
       const maxCols = Math.max(row1.length, row2.length);
-      const colW = Math.min(1.85, (usableW - (maxCols - 1) * gapX) / maxCols);
-      const dH = row2.length ? 0.62 : 0.72;
-      const pH = row2.length ? 0.62 : 0.72;
+      const colW = Math.min(1.9, (usableW - (maxCols - 1) * gapX) / maxCols);
+      const dH = row2.length ? 0.64 : 0.74;
+      const pH = row2.length ? 0.64 : 0.74;
       const stemH = 0.1;
-      const fDept = n > 20 ? 8.5 : (n > 12 ? 9.5 : (n > 6 ? 10.5 : 11.5));
-      const fLead = Math.max(8, fDept - 1);
+      const fDept = n > 20 ? 8.5 : (n > 12 ? 9.5 : (n > 6 ? 10.5 : 11));
+      const fLead = Math.max(8, fDept - 0.5);
 
-      const row1Y = topY + topH + 0.62;
-      const midY = topY + topH + 0.31;
+      const row1Y = topY + topH + 0.6;
+      const midY = topY + topH + 0.3;
       const topCx = 13.333 / 2;
 
-      // Orthogonal connector from Top Row to Row 1
       const r1TotalW = row1.length * colW + (row1.length - 1) * gapX;
       const r1X0 = (13.333 - r1TotalW) / 2;
       const firstCx = r1X0 + colW / 2;
@@ -3139,34 +3153,31 @@ function buildVectorPptxDeck(PptxCtor, snap) {
           if (ri === 0) {
             s.addShape(pptx.ShapeType.line, { x: cx, y: midY, w: 0, h: ry - midY, line: { color: BLUE, width: 1.5 } });
           }
-          // Blue dept box
           s.addShape(pptx.ShapeType.rect, {
             x: bx, y: ry, w: colW, h: dH,
             fill: { color: BLUE }, line: { color: BLUE, width: 0.75 }
           });
           s.addText(d.n || '—', {
-            x: bx + 0.03, y: ry + 0.02, w: colW - 0.06, h: dH - 0.04,
+            x: bx + 0.04, y: ry + 0.02, w: colW - 0.08, h: dH - 0.04,
             align: 'center', valign: 'middle', fontSize: fDept, bold: true, color: WHITE, fontFace: FONT
           });
-          // Vertical stem between dept and leader
           s.addShape(pptx.ShapeType.line, { x: cx, y: ry + dH, w: 0, h: stemH, line: { color: BLUE, width: 1.25 } });
-          // White leader box
           s.addShape(pptx.ShapeType.rect, {
             x: bx, y: ry + dH + stemH, w: colW, h: pH,
             fill: { color: WHITE }, line: { color: BLUE, width: 1.25 }
           });
           s.addText([
-            { text: '【负责人】\n', options: { fontSize: Math.max(7.5, fLead - 1), color: GREY } },
+            { text: 'LEAD\n', options: { fontSize: Math.max(7, fLead - 1.5), color: GREY } },
             { text: d.l || '—', options: { fontSize: fLead, bold: true, color: INK } }
           ], {
-            x: bx + 0.03, y: ry + dH + stemH + 0.02, w: colW - 0.06, h: pH - 0.04,
+            x: bx + 0.04, y: ry + dH + stemH + 0.02, w: colW - 0.08, h: pH - 0.04,
             align: 'center', valign: 'middle', fontFace: FONT
           });
         });
       });
     }
 
-    s.addText(`Pepe's Company · ${dateTag}`, { x: 9.2, y: 7.05, w: 3.6, h: 0.28, align: 'right', fontSize: 9, color: 'AEB8C6', fontFace: FONT });
+    s.addText(`Pepe's Company · As of ${dateTag}`, { x: 9.2, y: 7.05, w: 3.6, h: 0.28, align: 'right', fontSize: 9, color: 'AEB8C6', fontFace: FONT });
   }
 
   // --- OPTIONAL PANORAMA MERGED SLIDE (Preset 3) ---
@@ -3179,7 +3190,7 @@ function buildVectorPptxDeck(PptxCtor, snap) {
     sp.addText(`${snap.divisionName}`, { x: 0.82, y: 0.22, w: 10.5, h: 0.4, fontSize: 21, bold: true, color: INK, fontFace: FONT });
     sp.addShape(pptx.ShapeType.rect, { x: 0.55, y: 0.68, w: 3.4, h: 0.035, fill: { color: ORANGE }, line: { transparency: 100 } });
     sp.addShape(pptx.ShapeType.rect, { x: 3.95, y: 0.68, w: 8.83, h: 0.035, fill: { color: 'F6D4C8' }, line: { transparency: 100 } });
-    sp.addText(`共 ${snap.centers.length} 个一级中心 · ${totalD} 个下级部门 · 合计 ${totalP} 人`, { x: 0.55, y: 0.76, w: 12, h: 0.3, fontSize: 11, color: GREY, fontFace: FONT });
+    sp.addText(`${snap.centers.length} Tier-1 Hubs · ${totalD} Sub-Teams · ${totalP} Total Headcount`, { x: 0.55, y: 0.76, w: 12, h: 0.3, fontSize: 11, color: GREY, fontFace: FONT });
 
     const cols = 2, gapX = 0.28, gapY = 0.24;
     const cardW = (12.23 - gapX) / 2;
@@ -3190,11 +3201,11 @@ function buildVectorPptxDeck(PptxCtor, snap) {
       const cy = 1.18 + r * (cardH + gapY);
       sp.addShape(pptx.ShapeType.rect, { x: cx, y: cy, w: cardW, h: cardH, fill: { color: 'FAFBFD' }, line: { color: 'C6D4EA', width: 1 } });
       sp.addShape(pptx.ShapeType.rect, { x: cx, y: cy, w: cardW, h: 0.42, fill: { color: BLUE }, line: { color: BLUE, width: 0 } });
-      sp.addText(`${c.name}  ·  ${sumCenter(c)}人（均龄 ${c.tenure}年）`, {
-        x: cx + 0.12, y: cy + 0.04, w: cardW - 0.24, h: 0.34, fontSize: 12, bold: true, color: WHITE, fontFace: FONT, valign: 'middle'
+      sp.addText(`${c.name}  ·  ${sumCenter(c)} pax (Avg ${c.tenure}y)`, {
+        x: cx + 0.12, y: cy + 0.04, w: cardW - 0.24, h: 0.34, fontSize: 11.5, bold: true, color: WHITE, fontFace: FONT, valign: 'middle'
       });
-      const mg = c.mgmtMain || c.mgmtDeps ? `管理团队：主 ${c.mgmtMain || '—'}${c.mgmtDeps ? ' / 副 ' + c.mgmtDeps : ''}` : '管理团队：—';
-      sp.addText(mg, { x: cx + 0.12, y: cy + 0.48, w: cardW - 0.24, h: 0.28, fontSize: 9.5, color: GREY, fontFace: FONT });
+      const mg = c.mgmtMain || c.mgmtDeps ? `Leadership: Lead ${c.mgmtMain || '—'}${c.mgmtDeps ? ' / Dep ' + c.mgmtDeps : ''}` : 'Leadership: —';
+      sp.addText(mg, { x: cx + 0.12, y: cy + 0.48, w: cardW - 0.24, h: 0.28, fontSize: 9.2, color: GREY, fontFace: FONT });
 
       const subCols = 3, subGap = 0.12;
       const subW = (cardW - 0.24 - (subCols - 1) * subGap) / subCols;
@@ -3204,15 +3215,14 @@ function buildVectorPptxDeck(PptxCtor, snap) {
         const sx = cx + 0.12 + sc * (subW + subGap);
         const sy = cy + 0.84 + sr * (subH + 0.12);
         sp.addShape(pptx.ShapeType.rect, { x: sx, y: sy, w: subW, h: 0.4, fill: { color: BLUE }, line: { color: BLUE, width: 0.5 } });
-        sp.addText(d.n || '—', { x: sx + 0.02, y: sy, w: subW - 0.04, h: 0.4, align: 'center', valign: 'middle', fontSize: 9, bold: true, color: WHITE, fontFace: FONT });
+        sp.addText(d.n || '—', { x: sx + 0.03, y: sy, w: subW - 0.06, h: 0.4, align: 'center', valign: 'middle', fontSize: 8.5, bold: true, color: WHITE, fontFace: FONT });
         sp.addShape(pptx.ShapeType.rect, { x: sx, y: sy + 0.4, w: subW, h: 0.42, fill: { color: WHITE }, line: { color: BLUE, width: 0.8 } });
-        sp.addText(d.l || '—', { x: sx + 0.02, y: sy + 0.4, w: subW - 0.04, h: 0.42, align: 'center', valign: 'middle', fontSize: 8.5, color: INK, fontFace: FONT });
+        sp.addText(d.l || '—', { x: sx + 0.03, y: sy + 0.4, w: subW - 0.06, h: 0.42, align: 'center', valign: 'middle', fontSize: 8.5, color: INK, fontFace: FONT });
       });
     });
-    sp.addText(`Pepe's Company · ${dateTag}`, { x: 9.2, y: 7.05, w: 3.6, h: 0.28, align: 'right', fontSize: 9, color: 'AEB8C6', fontFace: FONT });
+    sp.addText(`Pepe's Company · As of ${dateTag}`, { x: 9.2, y: 7.05, w: 3.6, h: 0.28, align: 'right', fontSize: 9, color: 'AEB8C6', fontFace: FONT });
   }
 
-  // Add detailed vector slide for every center
   snap.centers.forEach(c => addOrgVectorSlide(c));
   return pptx;
 }
@@ -3220,21 +3230,21 @@ function buildVectorPptxDeck(PptxCtor, snap) {
 el.btnExportPptx.addEventListener('click', async () => {
   if (!renderedSnapshot) return;
   if (typeof window.PptxGenJS === 'undefined') {
-    showToast('⚠️ 矢量引擎脚本正在加载或处于离线环境，请稍候 2 秒重试');
+    showToast('⚠️ Vector PPTX library is still loading or offline — please retry in 2 seconds.');
     return;
   }
   el.btnExportPptx.disabled = true;
-  el.btnExportPptx.textContent = '正在封装矢量 PPTX…';
+  el.btnExportPptx.textContent = 'Building PPTX…';
   try {
     const pptx = buildVectorPptxDeck(window.PptxGenJS, renderedSnapshot);
-    const fname = `${renderedSnapshot.fileBase}_原生矢量版_${getTodayTag()}.pptx`;
+    const fname = `${renderedSnapshot.fileBase}_Vector_${getTodayTag()}.pptx`;
     await pptx.writeFile({ fileName: fname });
-    showToast(`✅ 已导出原生矢量 PPTX：${fname}（PowerPoint 中可双击改字！）`);
+    showToast(`✅ Exported native vector PPTX: ${fname} (fully editable in PowerPoint!)`);
   } catch (err) {
-    showToast('导出失败：' + (err && err.message ? err.message : String(err)));
+    showToast('Export failed: ' + (err && err.message ? err.message : String(err)));
   } finally {
     el.btnExportPptx.disabled = false;
-    el.btnExportPptx.textContent = '📥 矢量 PPTX';
+    el.btnExportPptx.textContent = '📥 Vector PPTX';
   }
 });
 
@@ -3272,7 +3282,6 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: [0.52] });
 slides.forEach(s => observer.observe(s));
 
-// Desktop one-wheel-per-page with safe pass-through inside scrollable sandbox tables
 let wheelLocked = false;
 let wheelReleaseTimer = null;
 window.addEventListener('wheel', (e) => {
@@ -3280,7 +3289,6 @@ window.addEventListener('wheel', (e) => {
   if (document.body.hasAttribute('data-only')) return;
   if (el.zoomModal.classList.contains('open')) return;
 
-  // Let inner scrollable Excel table scroll naturally until edge
   const scrollBox = e.target.closest('[data-allow-scroll="true"]');
   if (scrollBox) {
     const atTop = scrollBox.scrollTop <= 0;
@@ -3300,7 +3308,6 @@ window.addEventListener('wheel', (e) => {
   }
 }, { passive: false });
 
-// Keyboard navigation (strictly ignores form inputs)
 window.addEventListener('keydown', (e) => {
   const tag = (e.target && e.target.tagName || '').toLowerCase();
   if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
@@ -3319,22 +3326,21 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// Query param support for single-screen screenshot verification (?only=1..7 & ?demo=1)
 const qs = new URLSearchParams(location.search);
 if (qs.get('only')) {
   document.body.setAttribute('data-only', qs.get('only'));
 }
 
-// Initialize Sandbox
 loadPreset(0);
 if (location.protocol === 'file:') {
   const bh = document.getElementById('link-back-hub');
-  if (bh) bh.href = '../../AI作品集目录/index.html';
+  if (bh) bh.href = '../../../AI作品集目录/en/index.html';
   const oc = document.getElementById('link-other-case');
-  if (oc) oc.href = '../../入职材料扫描/股份AI大赛参赛/脱敏版/index.html';
+  if (oc) oc.href = '../../../入职材料扫描/股份AI大赛参赛/脱敏版/en/index.html';
+  const zc = document.getElementById('link-zh-case');
+  if (zc) zc.href = '../index.html';
 }
 if (qs.get('demo') === '1') {
-  // Optional instant demo preview state for visual audit of Screen 4
   if (qs.get('preset')) loadPreset(Number(qs.get('preset')));
   document.getElementById('btn-save-xl').click();
   renderedSnapshot = deepClone(savedSnapshot);

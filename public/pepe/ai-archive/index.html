@@ -1,19 +1,18 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>Pepe Yeung | 入职材料智能识别与电子档案归档助手 — AI 作品集</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Pepe Yeung | AI Onboarding Document Archive Assistant — Portfolio Case 01</title>
 
-<!-- === GOOGLE FONTS (Creative Mode + CJK Noto Serif SC Heavy Pairing) === -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+SC:wght@400;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 
 <style>
 /* ===========================================
-   CREATIVE MODE DESIGN TOKENS (NEO-BRUTALIST)
+   DESIGN TOKENS (NEO-BRUTALIST EDITORIAL)
    =========================================== */
 :root {
     --cream: #EFE9D9;
@@ -27,8 +26,8 @@
     --orange: #E85A1F;
     --yellow: #F5C518;
 
-    --font-display: "Archivo Black", "Noto Serif SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-    --font-body: "Space Grotesk", "Noto Serif SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-display: "Archivo Black", "Space Grotesk", system-ui, sans-serif;
+    --font-body: "Space Grotesk", system-ui, -apple-system, sans-serif;
     --font-mono: "JetBrains Mono", Consolas, monospace;
 
     --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
@@ -139,7 +138,7 @@ svg {
     border: 2px solid var(--ink);
     font-family: var(--font-body);
     font-size: 12px;
-    font-weight: 900;
+    font-weight: 700;
     white-space: nowrap;
     padding: 4px 10px;
     opacity: 0;
@@ -176,6 +175,22 @@ body.export-mode .reveal {
     transform: none !important;
     transition: none !important;
 }
+
+body[data-only] .scene { display: none !important; }
+body[data-only] .scroll-progress,
+body[data-only] .side-dots { display: none !important; }
+body[data-only="1"] #sec-1,
+body[data-only="2"] #sec-2,
+body[data-only="3"] #sec-3,
+body[data-only="4"] #sec-4,
+body[data-only="5"] #sec-5,
+body[data-only="6"] #sec-6,
+body[data-only="7"] #sec-7,
+body[data-only="8"] #sec-8,
+body[data-only="9"] #sec-9,
+body[data-only="10"] #sec-10,
+body[data-only="11"] #sec-11,
+body[data-only="12"] #sec-12 { display: flex !important; }
 
 html.export-mode {
     scroll-snap-type: none !important;
@@ -215,7 +230,7 @@ html.export-mode {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: clamp(22px, 2.8vh, 38px) clamp(24px, 4.5vw, 80px);
+    padding: clamp(20px, 2.5vh, 34px) clamp(24px, 4.4vw, 76px);
     border-bottom: 3px solid rgba(15, 15, 15, 0.14);
     overflow-x: clip;
 }
@@ -238,11 +253,11 @@ html.export-mode {
     flex-direction: column;
     justify-content: space-between;
     flex: 1;
-    gap: clamp(16px, 2.4vh, 28px);
+    gap: clamp(14px, 2vh, 24px);
 }
 
 /* ===========================================
-   SHARED ALL-CHINESE CHROME (NORMAL FLEX FLOW)
+   SHARED CHROME
    =========================================== */
 .topbar {
     width: 100%;
@@ -259,14 +274,14 @@ html.export-mode {
     align-items: center;
     gap: 12px;
     font-family: var(--font-body);
-    font-size: clamp(16px, 1.25vw, 20px);
-    font-weight: 900;
-    letter-spacing: 0.04em;
+    font-size: clamp(14.5px, 1.15vw, 18.5px);
+    font-weight: 700;
+    letter-spacing: 0.02em;
 }
 
 .topbar-num {
     font-family: var(--font-mono);
-    font-size: clamp(15px, 1.15vw, 19px);
+    font-size: clamp(14px, 1.05vw, 17px);
     font-weight: 700;
     background: var(--ink);
     color: var(--cream);
@@ -275,12 +290,12 @@ html.export-mode {
 
 .brand-pill {
     font-family: var(--font-mono);
-    font-size: clamp(15px, 1.15vw, 19px);
+    font-size: clamp(14px, 1.05vw, 17px);
     font-weight: 700;
     letter-spacing: 0.08em;
     background: var(--ink);
     color: var(--yellow);
-    padding: 4px 13px;
+    padding: 4px 12px;
     border: 3px solid var(--ink);
 }
 
@@ -293,11 +308,11 @@ html.export-mode {
 .topbar-pill {
     border: 3px solid var(--ink);
     border-radius: 999px;
-    padding: 4px 18px;
+    padding: 4px 16px;
     font-family: var(--font-body);
-    font-size: clamp(14px, 1.05vw, 18px);
-    font-weight: 900;
-    letter-spacing: 0.06em;
+    font-size: clamp(13px, 0.98vw, 16px);
+    font-weight: 700;
+    letter-spacing: 0.04em;
     background: var(--cream);
     color: var(--ink);
     white-space: nowrap;
@@ -319,17 +334,17 @@ html.export-mode {
     justify-content: space-between;
     gap: 16px;
     font-family: var(--font-mono);
-    font-size: clamp(14px, 1.05vw, 18px);
+    font-size: clamp(13px, 0.98vw, 16px);
     font-weight: 500;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     color: var(--ink);
     flex-shrink: 0;
-    padding-top: 6px;
+    padding-top: 4px;
 }
 
 .meta-cn {
     font-family: var(--font-body);
-    font-size: clamp(14px, 1.05vw, 18px);
+    font-size: clamp(13px, 0.98vw, 16px);
     font-weight: 700;
     letter-spacing: 0;
 }
@@ -364,10 +379,10 @@ html.export-mode {
 }
 
 /* ===========================================
-   STYLE 2 HEADER SYSTEM (FLUID)
+   STYLE 2 HEADER SYSTEM (FLUID FOR ENGLISH)
    =========================================== */
 .slide-head {
-    margin-bottom: clamp(14px, 2.2vh, 24px);
+    margin-bottom: clamp(12px, 1.8vh, 20px);
     flex-shrink: 0;
 }
 
@@ -375,24 +390,25 @@ html.export-mode {
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px 14px;
+    gap: 8px 12px;
     background: var(--ink);
     color: var(--cream);
     border: 4px solid var(--ink);
     box-shadow: 7px 7px 0 var(--yellow);
-    padding: clamp(6px, 0.9vh, 9px) clamp(14px, 1.5vw, 22px);
-    margin-bottom: clamp(10px, 1.6vh, 16px);
+    padding: clamp(6px, 0.85vh, 9px) clamp(13px, 1.4vw, 20px);
+    margin-bottom: clamp(10px, 1.4vh, 14px);
     font-family: var(--font-body);
-    font-size: clamp(15px, 1.28vw, 22px);
-    font-weight: 900;
-    line-height: 1.28;
+    font-size: clamp(14px, 1.15vw, 19px);
+    font-weight: 700;
+    line-height: 1.25;
 }
 
 .kicker-label {
     color: var(--yellow);
-    font-weight: 900;
+    font-weight: 700;
     letter-spacing: 0.04em;
     white-space: nowrap;
+    text-transform: uppercase;
 }
 
 .kicker-sep {
@@ -402,34 +418,34 @@ html.export-mode {
 
 .kicker-q {
     color: var(--cream);
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .h1-slide {
     font-family: var(--font-display);
-    font-weight: 900;
-    font-size: clamp(26px, 2.68vw, 46px);
-    line-height: 1.16;
-    letter-spacing: -0.01em;
+    font-weight: 400;
+    font-size: clamp(23px, 2.3vw, 39px);
+    line-height: 1.14;
+    letter-spacing: -0.02em;
     color: var(--ink);
 }
 
 .h1-slide.sm {
-    font-size: clamp(24px, 2.42vw, 42px);
+    font-size: clamp(21px, 2.08vw, 35px);
 }
 
 .dashed-rule {
     border-top: 3px dashed var(--ink);
-    margin: 0 0 clamp(14px, 2vh, 22px) 0;
+    margin: 0 0 clamp(14px, 1.8vh, 20px) 0;
     flex-shrink: 0;
 }
 
 /* Signature Neo-Brutalist Surfaces */
 .shadow-24-orange {
-    box-shadow: 16px 16px 0 var(--orange), 16px 16px 0 4px var(--ink);
+    box-shadow: 14px 14px 0 var(--orange), 14px 14px 0 4px var(--ink);
 }
 .shadow-24-green {
-    box-shadow: 16px 16px 0 var(--green), 16px 16px 0 4px var(--ink);
+    box-shadow: 14px 14px 0 var(--green), 14px 14px 0 4px var(--ink);
 }
 .shadow-18-ink {
     box-shadow: 12px 12px 0 var(--ink);
@@ -449,9 +465,9 @@ html.export-mode {
     color: var(--ink);
     border: 4px solid var(--ink);
     font-family: var(--font-display);
-    font-weight: 900;
-    font-size: clamp(16px, 1.3vw, 22px);
-    padding: 7px 16px;
+    font-weight: 400;
+    font-size: clamp(14px, 1.15vw, 19px);
+    padding: 7px 14px;
     transform: rotate(-4deg);
     box-shadow: 5px 5px 0 var(--ink);
 }
@@ -462,18 +478,19 @@ html.export-mode {
 .cover-grid {
     display: grid;
     grid-template-columns: 1.35fr 0.85fr;
-    gap: clamp(32px, 4vw, 64px);
+    gap: clamp(28px, 3.8vw, 60px);
     align-items: center;
-    padding: clamp(16px, 2.5vh, 32px) 0;
+    padding: clamp(14px, 2vh, 28px) 0;
 }
 
 .cover-title {
     font-family: var(--font-display);
-    font-weight: 900;
-    font-size: clamp(40px, 4.55vw, 76px);
-    line-height: 1.12;
+    font-weight: 400;
+    font-size: clamp(34px, 3.85vw, 64px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
     color: var(--ink);
-    margin: clamp(12px, 2vh, 22px) 0 clamp(16px, 2.4vh, 26px) 0;
+    margin: clamp(10px, 1.8vh, 20px) 0 clamp(14px, 2vh, 22px) 0;
 }
 
 .cover-title .hl-green {
@@ -486,29 +503,29 @@ html.export-mode {
 
 .cover-slogan {
     font-family: var(--font-display);
-    font-size: clamp(22px, 2.1vw, 34px);
-    font-weight: 900;
+    font-size: clamp(19px, 1.75vw, 28px);
+    font-weight: 400;
     color: var(--ink);
-    line-height: 1.35;
-    margin-bottom: 12px;
+    line-height: 1.28;
+    margin-bottom: 10px;
 }
 
 .cover-sub {
-    font-size: clamp(16px, 1.4vw, 23px);
+    font-size: clamp(15.5px, 1.28vw, 21px);
     font-weight: 500;
     color: var(--ink-2);
-    line-height: 1.5;
-    margin-bottom: clamp(20px, 3vh, 34px);
+    line-height: 1.48;
+    margin-bottom: clamp(18px, 2.6vh, 30px);
 }
 
 .cover-author-row {
     display: flex;
     align-items: center;
     gap: 14px;
-    padding-top: 20px;
+    padding-top: 18px;
     border-top: 4px solid var(--ink);
-    font-size: clamp(16px, 1.25vw, 21px);
-    font-weight: 900;
+    font-size: clamp(14.5px, 1.15vw, 19px);
+    font-weight: 700;
     color: var(--ink);
 }
 
@@ -529,12 +546,12 @@ html.export-mode {
 }
 
 .switch-box {
-    width: min(100%, 400px);
+    width: min(100%, 390px);
     aspect-ratio: 470 / 510;
     background: var(--pink);
     border: 4px solid var(--ink);
     box-shadow: 18px 18px 0 var(--orange), 18px 18px 0 4px var(--ink);
-    padding: clamp(20px, 2.2vw, 30px);
+    padding: clamp(18px, 2vw, 28px);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -544,17 +561,17 @@ html.export-mode {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: clamp(15px, 1.15vw, 20px);
-    font-weight: 900;
+    font-size: clamp(13.5px, 1.05vw, 17px);
+    font-weight: 700;
     color: var(--ink);
     border-bottom: 3px solid var(--ink);
-    padding-bottom: 10px;
+    padding-bottom: 9px;
 }
 
 .switch-plate {
     width: 58%;
     flex: 1;
-    max-height: 250px;
+    max-height: 240px;
     margin: 14px auto;
     background: var(--cream);
     border: 4px solid var(--ink);
@@ -567,19 +584,19 @@ html.export-mode {
 
 .switch-state {
     font-family: "Archivo Black", sans-serif;
-    font-size: clamp(20px, 1.6vw, 26px);
+    font-size: clamp(19px, 1.5vw, 25px);
     letter-spacing: 0.04em;
     color: var(--green);
 }
 .switch-state.off {
     color: #9A9382;
-    font-size: clamp(15px, 1.2vw, 20px);
+    font-size: clamp(14px, 1.1vw, 18px);
 }
 
 .switch-lever-base {
     width: 52%;
     aspect-ratio: 1 / 1.05;
-    max-width: 104px;
+    max-width: 100px;
     background: var(--green);
     border: 4px solid var(--ink);
     box-shadow: 0 14px 0 var(--green-dark), 0 18px 0 var(--ink);
@@ -596,14 +613,14 @@ html.export-mode {
 
 .switch-caption {
     font-family: var(--font-display);
-    font-size: clamp(16px, 1.25vw, 22px);
-    font-weight: 900;
+    font-size: clamp(13.5px, 1.05vw, 17.5px);
+    font-weight: 400;
     line-height: 1.32;
     color: var(--ink);
     text-align: center;
     background: var(--cream);
     border: 3px solid var(--ink);
-    padding: 9px 12px;
+    padding: 9px 10px;
 }
 
 /* Animated Mouse-Scroll Guide */
@@ -663,7 +680,7 @@ html.export-mode {
 
 .scroll-cue-label {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
     letter-spacing: 0.08em;
     color: var(--ink);
@@ -696,29 +713,29 @@ html.export-mode {
 .s2-grid {
     display: grid;
     grid-template-columns: 1.08fr 1fr;
-    gap: clamp(28px, 3.4vw, 52px);
+    gap: clamp(24px, 3vw, 48px);
     align-items: center;
 }
 
 .s2-left {
     display: flex;
     flex-direction: column;
-    gap: clamp(10px, 1.4vh, 16px);
+    gap: clamp(9px, 1.2vh, 14px);
 }
 
 .s2-intro {
     background: var(--cream-2);
     border: 4px solid var(--ink);
-    padding: clamp(11px, 1.4vh, 16px) clamp(14px, 1.4vw, 22px);
-    font-size: clamp(15px, 1.12vw, 19px);
-    line-height: 1.48;
+    padding: clamp(10px, 1.3vh, 14px) clamp(14px, 1.4vw, 20px);
+    font-size: clamp(14px, 1.04vw, 17.5px);
+    line-height: 1.44;
     font-weight: 500;
 }
 
 .s2-steps {
     display: flex;
     flex-direction: column;
-    gap: clamp(8px, 1vh, 11px);
+    gap: clamp(7px, 0.9vh, 10px);
 }
 
 .s2-step {
@@ -729,12 +746,12 @@ html.export-mode {
 }
 
 .s2-num {
-    width: clamp(46px, 3.6vw, 60px);
-    min-height: clamp(42px, 5.2vh, 52px);
+    width: clamp(44px, 3.4vw, 56px);
+    min-height: clamp(40px, 4.8vh, 48px);
     background: var(--ink);
     color: var(--yellow);
     font-family: "Archivo Black", sans-serif;
-    font-size: clamp(17px, 1.35vw, 22px);
+    font-size: clamp(16px, 1.25vw, 20px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -747,9 +764,9 @@ html.export-mode {
 }
 
 .s2-txt {
-    padding: clamp(7px, 0.9vh, 10px) clamp(12px, 1.2vw, 18px);
-    font-size: clamp(15px, 1.1vw, 19px);
-    line-height: 1.36;
+    padding: clamp(7px, 0.85vh, 9px) clamp(12px, 1.15vw, 16px);
+    font-size: clamp(14px, 1.02vw, 17.5px);
+    line-height: 1.34;
     font-weight: 700;
     color: var(--ink);
     display: flex;
@@ -761,10 +778,10 @@ html.export-mode {
     color: var(--cream);
     border: 4px solid var(--ink);
     box-shadow: 9px 9px 0 var(--ink);
-    padding: clamp(11px, 1.4vh, 16px) clamp(14px, 1.4vw, 22px);
-    font-size: clamp(15px, 1.12vw, 19px);
-    font-weight: 900;
-    line-height: 1.44;
+    padding: clamp(10px, 1.3vh, 14px) clamp(14px, 1.4vw, 20px);
+    font-size: clamp(14px, 1.05vw, 17.5px);
+    font-weight: 700;
+    line-height: 1.4;
     margin-bottom: 6px;
 }
 
@@ -788,15 +805,15 @@ html.export-mode {
     display: block;
     width: auto;
     max-width: 100%;
-    max-height: clamp(320px, 56vh, 560px);
+    max-height: clamp(320px, 54vh, 540px);
     margin: 0 auto;
     object-fit: contain;
 }
 
 .img-caption {
-    margin-top: 18px;
+    margin-top: 16px;
     font-family: var(--font-body);
-    font-size: clamp(14px, 1.0vw, 17px);
+    font-size: clamp(13px, 0.95vw, 16px);
     font-weight: 700;
     color: var(--ink-2);
     width: 100%;
@@ -808,56 +825,56 @@ html.export-mode {
 .s3-cards {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: clamp(16px, 1.8vw, 26px);
+    gap: clamp(14px, 1.6vw, 24px);
     align-items: stretch;
 }
 
 .step-card {
     border: 4px solid var(--ink);
-    padding: clamp(20px, 2vw, 28px);
-    min-height: clamp(340px, 50vh, 480px);
+    padding: clamp(18px, 1.8vw, 26px);
+    min-height: clamp(330px, 48vh, 460px);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 18px;
+    gap: 16px;
 }
 
 .step-num {
     font-family: "Archivo Black", sans-serif;
-    font-size: clamp(54px, 5.2vw, 88px);
+    font-size: clamp(48px, 4.6vw, 76px);
     line-height: 0.92;
     margin-bottom: 12px;
 }
 
 .step-title {
     font-family: var(--font-display);
-    font-weight: 900;
-    font-size: clamp(20px, 1.7vw, 28px);
-    line-height: 1.24;
-    margin-bottom: 12px;
+    font-weight: 400;
+    font-size: clamp(17.5px, 1.48vw, 24px);
+    line-height: 1.2;
+    margin-bottom: 10px;
 }
 
 .step-desc {
-    font-size: clamp(15px, 1.12vw, 19px);
-    line-height: 1.56;
+    font-size: clamp(14px, 1.04vw, 17.5px);
+    line-height: 1.5;
     font-weight: 500;
 }
 
 .step-foot {
     border-top: 3px solid currentColor;
-    padding-top: 12px;
+    padding-top: 11px;
     font-family: var(--font-body);
-    font-size: clamp(14px, 1.05vw, 18px);
-    font-weight: 900;
+    font-size: clamp(13.5px, 0.98vw, 16.5px);
+    font-weight: 700;
 }
 
 /* ===========================================
-   SECTION 4: TWO SCHEDULED ALARMS
+   SECTION 4: TWO SCHEDULED RUNS
    =========================================== */
 .s4-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: clamp(22px, 2.8vw, 42px);
+    gap: clamp(20px, 2.5vw, 38px);
     padding-right: 12px;
 }
 
@@ -871,7 +888,7 @@ html.export-mode {
 }
 
 .alarm-head {
-    padding: clamp(14px, 2vh, 22px) clamp(18px, 2vw, 28px);
+    padding: clamp(13px, 1.8vh, 20px) clamp(16px, 1.8vw, 24px);
     border-bottom: 4px solid var(--ink);
     display: flex;
     align-items: center;
@@ -882,47 +899,47 @@ html.export-mode {
 
 .alarm-time {
     font-family: "Archivo Black", sans-serif;
-    font-size: clamp(32px, 3vw, 52px);
+    font-size: clamp(28px, 2.7vw, 46px);
     line-height: 0.98;
 }
 
 .alarm-tag {
-    font-size: clamp(15px, 1.2vw, 20px);
-    font-weight: 900;
-    padding: 5px 14px;
+    font-size: clamp(13.5px, 1.05vw, 17px);
+    font-weight: 700;
+    padding: 5px 12px;
     border: 3px solid var(--ink);
     background: var(--cream);
     color: var(--ink);
 }
 
 .alarm-body {
-    padding: clamp(18px, 2.6vh, 28px) clamp(18px, 2vw, 28px);
+    padding: clamp(16px, 2.2vh, 24px) clamp(16px, 1.8vw, 24px);
     display: flex;
     flex-direction: column;
-    gap: clamp(14px, 2.2vh, 22px);
+    gap: clamp(12px, 1.8vh, 18px);
     flex: 1;
     justify-content: center;
 }
 
 .alarm-row {
     border-left: 6px solid var(--ink);
-    padding-left: 16px;
-    font-size: clamp(15px, 1.18vw, 20px);
-    line-height: 1.5;
+    padding-left: 14px;
+    font-size: clamp(14px, 1.08vw, 18px);
+    line-height: 1.46;
 }
 
 .alarm-row strong {
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .s4-strip {
-    margin-top: clamp(16px, 2.6vh, 28px);
+    margin-top: clamp(14px, 2.2vh, 24px);
     background: var(--ink);
     color: var(--yellow);
     border: 4px solid var(--ink);
-    padding: clamp(12px, 1.6vh, 16px) 20px;
-    font-size: clamp(15px, 1.2vw, 20px);
-    font-weight: 900;
+    padding: clamp(11px, 1.4vh, 15px) 18px;
+    font-size: clamp(13.5px, 1.08vw, 18px);
+    font-weight: 700;
     text-align: center;
     letter-spacing: 0.02em;
 }
@@ -933,46 +950,47 @@ html.export-mode {
 .s5-grid {
     display: grid;
     grid-template-columns: 0.95fr 1.1fr;
-    gap: clamp(26px, 3.2vw, 48px);
+    gap: clamp(24px, 3vw, 44px);
     align-items: center;
 }
 
 .s5-stack {
     display: flex;
     flex-direction: column;
-    gap: clamp(12px, 1.8vh, 20px);
+    gap: clamp(11px, 1.6vh, 18px);
 }
 
 .s5-card {
     border: 4px solid var(--ink);
-    padding: clamp(14px, 2vh, 22px) clamp(18px, 1.8vw, 26px);
+    padding: clamp(13px, 1.8vh, 20px) clamp(16px, 1.6vw, 24px);
 }
 
 .s5-card-top {
     display: flex;
     align-items: center;
-    gap: 14px;
-    margin-bottom: 8px;
+    gap: 12px;
+    margin-bottom: 7px;
 }
 
 .s5-badge {
     font-family: "Archivo Black", sans-serif;
-    font-size: clamp(18px, 1.5vw, 24px);
+    font-size: clamp(16px, 1.35vw, 22px);
     background: var(--ink);
     color: var(--cream);
-    padding: 3px 12px;
+    padding: 3px 11px;
     flex-shrink: 0;
 }
 
 .s5-title {
     font-family: var(--font-display);
-    font-size: clamp(19px, 1.55vw, 26px);
-    font-weight: 900;
+    font-size: clamp(16.5px, 1.35vw, 22px);
+    font-weight: 400;
+    line-height: 1.18;
 }
 
 .s5-desc {
-    font-size: clamp(15px, 1.12vw, 19px);
-    line-height: 1.5;
+    font-size: clamp(13.8px, 1.03vw, 17.5px);
+    line-height: 1.46;
     font-weight: 500;
 }
 
@@ -982,7 +1000,7 @@ html.export-mode {
 .s6-grid {
     display: grid;
     grid-template-columns: 1.05fr 1fr;
-    gap: clamp(28px, 3.4vw, 50px);
+    gap: clamp(24px, 3vw, 46px);
     align-items: stretch;
     padding-bottom: 16px;
 }
@@ -991,7 +1009,7 @@ html.export-mode {
     background: var(--pink);
     border: 4px solid var(--ink);
     box-shadow: 16px 16px 0 var(--orange), 16px 16px 0 4px var(--ink);
-    padding: clamp(24px, 2.8vw, 38px);
+    padding: clamp(22px, 2.5vw, 34px);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1001,36 +1019,37 @@ html.export-mode {
     display: inline-block;
     background: var(--ink);
     color: var(--yellow);
-    font-family: var(--font-body);
-    font-size: clamp(14px, 1.1vw, 19px);
-    font-weight: 900;
-    padding: 5px 14px;
+    font-family: var(--font-mono);
+    font-size: clamp(12px, 0.95vw, 15px);
+    font-weight: 700;
+    padding: 5px 12px;
     align-self: flex-start;
+    letter-spacing: 0.04em;
 }
 
 .s6-hero-title {
     font-family: var(--font-display);
-    font-size: clamp(30px, 2.8vw, 46px);
-    font-weight: 900;
-    line-height: 1.18;
+    font-size: clamp(24px, 2.35vw, 39px);
+    font-weight: 400;
+    line-height: 1.14;
     color: var(--ink);
-    margin: 14px 0;
+    margin: 13px 0;
 }
 
 .s6-story-box {
     background: var(--cream);
     border: 4px solid var(--ink);
-    padding: 14px 18px;
-    font-size: clamp(15px, 1.15vw, 19px);
+    padding: 13px 16px;
+    font-size: clamp(14px, 1.05vw, 17.5px);
     font-weight: 700;
-    line-height: 1.48;
+    line-height: 1.44;
     color: var(--ink);
-    margin-bottom: 14px;
+    margin-bottom: 13px;
 }
 
 .s6-hero-body {
-    font-size: clamp(15px, 1.2vw, 20px);
-    line-height: 1.56;
+    font-size: clamp(14px, 1.08vw, 18px);
+    line-height: 1.5;
     font-weight: 700;
     color: var(--ink);
 }
@@ -1038,13 +1057,13 @@ html.export-mode {
 .s6-right {
     display: flex;
     flex-direction: column;
-    gap: clamp(16px, 2.4vh, 26px);
+    gap: clamp(14px, 2vh, 22px);
 }
 
 .s6-subcard {
     flex: 1;
     border: 4px solid var(--ink);
-    padding: clamp(20px, 2.2vw, 30px);
+    padding: clamp(18px, 2vw, 28px);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1052,15 +1071,15 @@ html.export-mode {
 
 .s6-sub-title {
     font-family: var(--font-display);
-    font-size: clamp(21px, 1.8vw, 30px);
-    font-weight: 900;
-    line-height: 1.24;
-    margin-bottom: 10px;
+    font-size: clamp(18px, 1.52vw, 25px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 9px;
 }
 
 .s6-sub-desc {
-    font-size: clamp(15px, 1.15vw, 19px);
-    line-height: 1.54;
+    font-size: clamp(14px, 1.05vw, 17.5px);
+    line-height: 1.48;
     font-weight: 500;
 }
 
@@ -1069,8 +1088,8 @@ html.export-mode {
    =========================================== */
 .s7-grid {
     display: grid;
-    grid-template-columns: 1.22fr 0.92fr;
-    gap: clamp(24px, 3vw, 44px);
+    grid-template-columns: 1.2fr 0.94fr;
+    gap: clamp(22px, 2.8vw, 40px);
     align-items: center;
 }
 
@@ -1084,26 +1103,26 @@ html.export-mode {
 .s7-right {
     display: flex;
     flex-direction: column;
-    gap: clamp(14px, 2vh, 22px);
+    gap: clamp(12px, 1.8vh, 18px);
 }
 
 .s7-why {
     background: var(--green);
     color: var(--cream);
     border: 4px solid var(--ink);
-    padding: clamp(14px, 1.8vh, 20px) clamp(16px, 1.6vw, 24px);
+    padding: clamp(13px, 1.6vh, 18px) clamp(15px, 1.5vw, 22px);
 }
 
 .s7-why-title {
     font-family: var(--font-display);
-    font-size: clamp(19px, 1.5vw, 25px);
-    font-weight: 900;
+    font-size: clamp(17px, 1.35vw, 22px);
+    font-weight: 400;
     margin-bottom: 6px;
 }
 
 .s7-why-desc {
-    font-size: clamp(14px, 1.08vw, 18px);
-    line-height: 1.48;
+    font-size: clamp(13.5px, 1vw, 16.5px);
+    line-height: 1.45;
 }
 
 .qa-table {
@@ -1116,18 +1135,18 @@ html.export-mode {
 .qa-table th {
     background: var(--ink);
     color: var(--yellow);
-    padding: 11px 16px;
-    font-size: clamp(15px, 1.12vw, 19px);
-    font-weight: 900;
+    padding: 10px 14px;
+    font-size: clamp(13.5px, 1vw, 16.5px);
+    font-weight: 700;
     text-align: left;
     border-bottom: 3px solid var(--ink);
 }
 
 .qa-table td {
-    padding: clamp(11px, 1.4vh, 15px) 16px;
+    padding: clamp(10px, 1.3vh, 14px) 14px;
     border-bottom: 3px solid var(--ink);
-    font-size: clamp(14px, 1.06vw, 18px);
-    line-height: 1.44;
+    font-size: clamp(13.5px, 0.98vw, 16.5px);
+    line-height: 1.4;
     vertical-align: top;
 }
 
@@ -1136,11 +1155,11 @@ html.export-mode {
 }
 
 .qa-type {
-    font-weight: 900;
+    font-weight: 700;
     color: var(--ink);
     background: var(--yellow);
     border-right: 3px solid var(--ink);
-    width: 144px;
+    width: 152px;
     white-space: nowrap;
 }
 
@@ -1159,10 +1178,10 @@ html.export-mode {
     background: var(--yellow);
     color: var(--ink);
     border: 4px solid var(--ink);
-    padding: 8px 18px;
+    padding: 8px 16px;
     font-family: var(--font-display);
-    font-size: clamp(16px, 1.2vw, 20px);
-    font-weight: 900;
+    font-size: clamp(14px, 1.05vw, 17.5px);
+    font-weight: 400;
     transform: rotate(-3deg);
     box-shadow: 6px 6px 0 var(--ink);
 }
@@ -1183,8 +1202,8 @@ html.export-mode {
 }
 
 .s8-cell {
-    padding: clamp(24px, 3vw, 40px);
-    min-height: clamp(190px, 27vh, 270px);
+    padding: clamp(20px, 2.6vw, 34px);
+    min-height: clamp(185px, 26vh, 255px);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1197,30 +1216,30 @@ html.export-mode {
 
 .s8-num {
     font-family: "Archivo Black", sans-serif;
-    font-size: clamp(28px, 2.3vw, 38px);
+    font-size: clamp(26px, 2.1vw, 35px);
     line-height: 1;
-    margin-bottom: 10px;
+    margin-bottom: 9px;
 }
 
 .s8-title {
     font-family: var(--font-display);
-    font-size: clamp(20px, 1.7vw, 28px);
-    font-weight: 900;
-    line-height: 1.26;
-    margin-bottom: 10px;
+    font-size: clamp(17.5px, 1.45vw, 24px);
+    font-weight: 400;
+    line-height: 1.22;
+    margin-bottom: 9px;
 }
 
 .s8-desc {
-    font-size: clamp(15px, 1.12vw, 19px);
-    line-height: 1.54;
+    font-size: clamp(14px, 1.04vw, 17.5px);
+    line-height: 1.48;
 }
 
 .safety-stamp {
     position: absolute;
     top: -48px;
     right: -10px;
-    width: clamp(120px, 9.5vw, 168px);
-    height: clamp(120px, 9.5vw, 168px);
+    width: clamp(118px, 9.2vw, 162px);
+    height: clamp(118px, 9.2vw, 162px);
     background: var(--pink);
     border: 4px solid var(--ink);
     border-radius: 50%;
@@ -1247,16 +1266,16 @@ html.export-mode {
 
 .safety-stamp-big {
     font-family: "Archivo Black", sans-serif;
-    font-size: clamp(22px, 1.9vw, 32px);
+    font-size: clamp(20px, 1.75vw, 29px);
     line-height: 1;
 }
 
 .safety-stamp-sub {
     font-family: var(--font-body);
-    font-size: clamp(12px, 0.92vw, 15px);
-    font-weight: 900;
+    font-size: clamp(11px, 0.84vw, 13.5px);
+    font-weight: 700;
     margin-top: 4px;
-    line-height: 1.2;
+    line-height: 1.18;
 }
 
 /* ===========================================
@@ -1265,10 +1284,10 @@ html.export-mode {
 .s9-scope {
     background: var(--ink);
     color: var(--cream);
-    padding: clamp(10px, 1.4vh, 14px) clamp(16px, 1.8vw, 24px);
-    font-size: clamp(14px, 1.15vw, 20px);
+    padding: clamp(10px, 1.3vh, 14px) clamp(16px, 1.7vw, 22px);
+    font-size: clamp(13.5px, 1.05vw, 18px);
     font-weight: 700;
-    margin-bottom: clamp(18px, 2.6vh, 26px);
+    margin-bottom: clamp(16px, 2.2vh, 24px);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -1285,39 +1304,39 @@ html.export-mode {
 .s9-stats {
     display: grid;
     grid-template-columns: 1fr 1.12fr 1fr;
-    gap: clamp(18px, 2.2vw, 32px);
-    margin-bottom: clamp(26px, 3.6vh, 42px);
+    gap: clamp(18px, 2.1vw, 30px);
+    margin-bottom: clamp(22px, 3vh, 36px);
 }
 
 .stat-cell {
     border: 4px solid var(--ink);
-    padding: clamp(22px, 2.4vw, 30px);
-    min-height: clamp(260px, 38vh, 360px);
+    padding: clamp(20px, 2.2vw, 28px);
+    min-height: clamp(250px, 36vh, 340px);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 20px;
+    gap: 18px;
 }
 
 .stat-big {
-    font-family: "Archivo Black", "Noto Serif SC", sans-serif;
-    font-size: clamp(48px, 5.4vw, 88px);
-    font-weight: 900;
+    font-family: "Archivo Black", sans-serif;
+    font-size: clamp(42px, 4.6vw, 76px);
+    font-weight: 400;
     line-height: 0.98;
 }
 
 .stat-label {
     font-family: var(--font-display);
-    font-size: clamp(20px, 1.75vw, 28px);
-    font-weight: 900;
+    font-size: clamp(17.5px, 1.48vw, 24px);
+    font-weight: 400;
     margin-top: 10px;
 }
 
 .stat-desc {
-    font-size: clamp(15px, 1.12vw, 19px);
-    line-height: 1.5;
+    font-size: clamp(14px, 1.05vw, 17.5px);
+    line-height: 1.46;
     font-weight: 500;
-    padding-top: 14px;
+    padding-top: 13px;
     border-top: 3px solid currentColor;
 }
 
@@ -1329,9 +1348,9 @@ html.export-mode {
 }
 
 .s9-bitem {
-    padding: clamp(12px, 1.6vh, 16px) 16px;
-    font-size: clamp(14px, 1.15vw, 19px);
-    font-weight: 900;
+    padding: clamp(11px, 1.5vh, 15px) 14px;
+    font-size: clamp(13.5px, 1.05vw, 17px);
+    font-weight: 700;
     text-align: center;
     border-right: 3px solid var(--ink);
 }
@@ -1345,14 +1364,14 @@ html.export-mode {
     border-collapse: collapse;
     border: 4px solid var(--ink);
     background: var(--cream-2);
-    margin-bottom: clamp(18px, 2.6vh, 28px);
+    margin-bottom: clamp(16px, 2.2vh, 24px);
 }
 
 .cmp-table th {
-    padding: clamp(12px, 1.6vh, 16px) clamp(16px, 1.8vw, 24px);
+    padding: clamp(11px, 1.4vh, 15px) clamp(15px, 1.6vw, 22px);
     font-family: var(--font-display);
-    font-size: clamp(18px, 1.5vw, 25px);
-    font-weight: 900;
+    font-size: clamp(16px, 1.3vw, 21px);
+    font-weight: 400;
     text-align: left;
     border-bottom: 4px solid var(--ink);
     border-right: 3px solid var(--ink);
@@ -1360,9 +1379,9 @@ html.export-mode {
 .cmp-table th:last-child { border-right: none; }
 
 .cmp-table td {
-    padding: clamp(14px, 2vh, 20px) clamp(16px, 1.8vw, 24px);
-    font-size: clamp(15px, 1.15vw, 19px);
-    line-height: 1.5;
+    padding: clamp(13px, 1.8vh, 18px) clamp(15px, 1.6vw, 22px);
+    font-size: clamp(14px, 1.06vw, 17.5px);
+    line-height: 1.46;
     border-bottom: 3px solid var(--ink);
     border-right: 3px solid var(--ink);
     vertical-align: top;
@@ -1371,44 +1390,44 @@ html.export-mode {
 .cmp-table tr:last-child td { border-bottom: none; }
 
 .cmp-dim {
-    width: 190px;
+    width: 185px;
     font-family: var(--font-display);
-    font-weight: 900;
-    font-size: clamp(17px, 1.35vw, 22px);
+    font-weight: 400;
+    font-size: clamp(15px, 1.2vw, 19px);
     background: var(--yellow);
 }
 
 .bar-panel {
     border: 4px solid var(--ink);
     background: var(--cream);
-    padding: clamp(18px, 2.4vh, 26px) clamp(18px, 2.2vw, 30px);
+    padding: clamp(16px, 2vh, 24px) clamp(18px, 2vw, 28px);
 }
 
 .bar-title {
     font-family: var(--font-display);
-    font-size: clamp(18px, 1.4vw, 23px);
-    font-weight: 900;
-    margin-bottom: 14px;
+    font-size: clamp(16px, 1.28vw, 21px);
+    font-weight: 400;
+    margin-bottom: 13px;
 }
 
 .bar-row {
     display: flex;
     align-items: center;
-    gap: 16px;
-    margin-bottom: 12px;
+    gap: 14px;
+    margin-bottom: 11px;
 }
 .bar-row:last-child { margin-bottom: 0; }
 
 .bar-lbl {
     width: 78px;
-    font-size: clamp(16px, 1.2vw, 20px);
-    font-weight: 900;
+    font-size: clamp(15px, 1.15vw, 18.5px);
+    font-weight: 700;
     flex-shrink: 0;
 }
 
 .bar-track {
     flex: 1;
-    min-height: 48px;
+    min-height: 46px;
     display: flex;
     border: 3px solid var(--ink);
 }
@@ -1416,9 +1435,9 @@ html.export-mode {
 .bar-seg {
     display: flex;
     align-items: center;
-    padding: 8px 14px;
-    font-size: clamp(13px, 1.05vw, 18px);
-    font-weight: 900;
+    padding: 8px 13px;
+    font-size: clamp(13px, 1vw, 16.5px);
+    font-weight: 700;
     line-height: 1.25;
 }
 
@@ -1428,85 +1447,85 @@ html.export-mode {
 .s11-grid {
     display: grid;
     grid-template-columns: 0.96fr 1.08fr;
-    gap: clamp(24px, 3.2vw, 48px);
+    gap: clamp(22px, 3vw, 44px);
     align-items: stretch;
 }
 
 .s11-left {
     border: 4px solid var(--ink);
     background: var(--cream-2);
-    padding: clamp(20px, 2.2vw, 30px);
+    padding: clamp(18px, 2vw, 28px);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 18px;
+    gap: 16px;
 }
 
 .s11-col-head {
     display: inline-block;
     border: 3px solid var(--ink);
-    padding: 6px 16px;
+    padding: 6px 14px;
     font-family: var(--font-display);
-    font-size: clamp(17px, 1.35vw, 22px);
-    font-weight: 900;
+    font-size: clamp(15px, 1.18vw, 19.5px);
+    font-weight: 400;
     align-self: flex-start;
 }
 
 .stacked-list {
     display: flex;
     flex-direction: column;
-    gap: clamp(16px, 2.2vh, 24px);
+    gap: clamp(14px, 2vh, 22px);
     padding-right: 12px;
 }
 
 .stack-block {
     border: 4px solid var(--ink);
     box-shadow: 11px 11px 0 var(--ink);
-    padding: clamp(16px, 2vh, 22px) clamp(18px, 1.8vw, 24px);
+    padding: clamp(14px, 1.8vh, 20px) clamp(16px, 1.6vw, 22px);
     width: 93%;
 }
 .stack-block.shift-1 { margin-left: 0; }
-.stack-block.shift-2 { margin-left: 24px; }
+.stack-block.shift-2 { margin-left: 22px; }
 
 .sb-title {
     font-family: var(--font-display);
-    font-size: clamp(18px, 1.5vw, 24px);
-    font-weight: 900;
-    margin-bottom: 8px;
+    font-size: clamp(16px, 1.32vw, 21px);
+    font-weight: 400;
+    margin-bottom: 7px;
 }
 
 .sb-desc {
-    font-size: clamp(14px, 1.1vw, 18px);
-    line-height: 1.5;
+    font-size: clamp(13.5px, 1.02vw, 16.8px);
+    line-height: 1.46;
     font-weight: 500;
 }
 
 .s11-toolkit {
     background: var(--cream);
     border: 3px solid var(--ink);
-    padding: 13px 16px;
-    font-size: clamp(14px, 1.05vw, 17px);
-    line-height: 1.48;
+    padding: 12px 15px;
+    font-size: clamp(13.5px, 0.98vw, 16px);
+    line-height: 1.44;
     font-weight: 700;
 }
 
 .s11-right {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 13px;
 }
 
 .dept-card {
     border: 4px solid var(--ink);
     background: var(--cream);
     display: grid;
-    grid-template-columns: clamp(132px, 11vw, 176px) 1fr;
+    grid-template-columns: clamp(132px, 11vw, 174px) 1fr;
     flex: 1;
 }
 
 .dept-tag {
     border-right: 4px solid var(--ink);
-    padding: 14px 12px;
+    padding: 12px 10px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1516,20 +1535,20 @@ html.export-mode {
 
 .dept-code {
     font-family: var(--font-display);
-    font-size: clamp(19px, 1.6vw, 26px);
-    font-weight: 900;
-    line-height: 1.15;
+    font-size: clamp(16.5px, 1.35vw, 22px);
+    font-weight: 400;
+    line-height: 1.12;
 }
 
 .dept-sub {
-    font-size: clamp(13px, 0.95vw, 15px);
-    font-weight: 900;
+    font-size: clamp(12px, 0.88vw, 14px);
+    font-weight: 700;
     margin-top: 5px;
     opacity: 0.9;
 }
 
 .dept-body {
-    padding: 14px 20px;
+    padding: 13px 18px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1537,27 +1556,26 @@ html.export-mode {
 
 .dept-name {
     font-family: var(--font-display);
-    font-size: clamp(17px, 1.38vw, 22px);
-    font-weight: 900;
-    margin-bottom: 6px;
+    font-size: clamp(15.5px, 1.22vw, 19.5px);
+    font-weight: 400;
+    margin-bottom: 5px;
 }
 
 .dept-desc {
-    font-size: clamp(14px, 1.06vw, 18px);
-    line-height: 1.48;
+    font-size: clamp(13.5px, 1vw, 16.5px);
+    line-height: 1.44;
     color: var(--ink-2);
 }
 
 /* ===========================================
    SECTION 12: CLOSING + DOWNLOAD CTA + STAMP
-   (FLEX/GRID SO STAMP NEVER COLLIDES!)
    =========================================== */
 .closing-wrap {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
-    gap: clamp(28px, 4vw, 60px);
-    padding: clamp(20px, 3vh, 36px) 0;
+    gap: clamp(28px, 4vw, 56px);
+    padding: clamp(18px, 2.8vh, 32px) 0;
 }
 
 .closing-left {
@@ -1572,40 +1590,40 @@ html.export-mode {
     background: var(--ink);
     color: var(--yellow);
     border: 4px solid var(--cream);
-    padding: clamp(11px, 1.6vh, 15px) clamp(18px, 2vw, 28px);
+    padding: clamp(11px, 1.5vh, 15px) clamp(16px, 1.8vw, 26px);
     font-family: var(--font-display);
-    font-size: clamp(18px, 1.65vw, 28px);
-    font-weight: 900;
-    margin-bottom: clamp(18px, 3vh, 32px);
-    max-width: 960px;
-    line-height: 1.35;
+    font-size: clamp(16px, 1.42vw, 24px);
+    font-weight: 400;
+    margin-bottom: clamp(16px, 2.6vh, 28px);
+    max-width: 920px;
+    line-height: 1.32;
 }
 
 .closing-hero {
     font-family: var(--font-display);
-    font-weight: 900;
-    font-size: clamp(56px, 7.2vw, 132px);
+    font-weight: 400;
+    font-size: clamp(50px, 6.4vw, 112px);
     line-height: 0.98;
     color: var(--cream);
-    margin-bottom: clamp(16px, 2.6vh, 26px);
+    margin-bottom: clamp(14px, 2.2vh, 22px);
 }
 
 .closing-sub {
     width: 100%;
-    max-width: 920px;
-    font-size: clamp(19px, 1.7vw, 28px);
+    max-width: 880px;
+    font-size: clamp(17px, 1.5vw, 24px);
     font-weight: 700;
     color: var(--cream);
     border-top: 4px solid var(--cream);
-    padding-top: 18px;
-    line-height: 1.5;
+    padding-top: 16px;
+    line-height: 1.48;
 }
 
 .closing-actions {
     display: flex;
     align-items: center;
-    gap: 16px;
-    margin-top: clamp(22px, 3.2vh, 34px);
+    gap: 14px;
+    margin-top: clamp(20px, 2.8vh, 30px);
     flex-wrap: wrap;
 }
 
@@ -1617,10 +1635,10 @@ html.export-mode {
     color: var(--ink);
     border: 4px solid var(--ink);
     box-shadow: 8px 8px 0 var(--ink);
-    padding: clamp(13px, 1.7vh, 16px) clamp(20px, 2vw, 30px);
+    padding: clamp(12px, 1.5vh, 15px) clamp(18px, 1.8vw, 26px);
     font-family: var(--font-display);
-    font-size: clamp(16px, 1.35vw, 22px);
-    font-weight: 900;
+    font-size: clamp(14.5px, 1.2vw, 19.5px);
+    font-weight: 400;
     cursor: pointer;
     transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
@@ -1640,10 +1658,10 @@ html.export-mode {
     background: transparent;
     color: var(--cream);
     border: 3px solid var(--cream);
-    padding: clamp(13px, 1.7vh, 16px) clamp(18px, 1.8vw, 26px);
+    padding: clamp(12px, 1.5vh, 15px) clamp(16px, 1.6vw, 24px);
     font-family: var(--font-body);
-    font-size: clamp(15px, 1.22vw, 20px);
-    font-weight: 900;
+    font-size: clamp(14px, 1.12vw, 18px);
+    font-weight: 700;
     text-decoration: none;
     cursor: pointer;
     transition: background 0.15s ease, color 0.15s ease;
@@ -1658,7 +1676,7 @@ html.export-mode {
 }
 
 .closing-stamp {
-    width: clamp(210px, 17vw, 296px);
+    width: clamp(210px, 17vw, 290px);
     aspect-ratio: 1 / 1;
     background: var(--pink);
     border: 4px solid var(--cream);
@@ -1685,27 +1703,28 @@ html.export-mode {
 
 .closing-stamp-num {
     font-family: "Archivo Black", sans-serif;
-    font-size: clamp(36px, 3.3vw, 56px);
+    font-size: clamp(34px, 3.1vw, 52px);
     line-height: 0.95;
 }
 
 .closing-stamp-txt {
     font-family: var(--font-display);
-    font-size: clamp(16px, 1.32vw, 22px);
-    font-weight: 900;
-    margin-top: 10px;
+    font-size: clamp(14px, 1.15vw, 19px);
+    font-weight: 400;
+    margin-top: 9px;
+    line-height: 1.15;
 }
 
 .closing-stamp-sub {
     font-family: var(--font-mono);
-    font-size: clamp(12px, 0.96vw, 16px);
+    font-size: clamp(11.5px, 0.92vw, 15px);
     font-weight: 700;
     margin-top: 8px;
     letter-spacing: 0.04em;
 }
 
 /* ===========================================
-   PASSWORD-GATED DOWNLOAD MODAL (NEO-BRUTALIST)
+   PASSWORD-GATED DOWNLOAD MODAL
    =========================================== */
 .modal-backdrop {
     position: fixed;
@@ -1723,7 +1742,7 @@ html.export-mode {
 
 .modal-card {
     width: 100%;
-    max-width: 620px;
+    max-width: 630px;
     background: var(--cream);
     color: var(--ink);
     border: 4px solid var(--ink);
@@ -1734,13 +1753,13 @@ html.export-mode {
 .modal-head {
     background: var(--ink);
     color: var(--yellow);
-    padding: 18px 24px;
+    padding: 16px 22px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     font-family: var(--font-display);
-    font-size: 22px;
-    font-weight: 900;
+    font-size: 20px;
+    font-weight: 400;
 }
 
 .modal-close {
@@ -1750,7 +1769,7 @@ html.export-mode {
     width: 34px;
     height: 34px;
     font-size: 18px;
-    font-weight: 900;
+    font-weight: 700;
     cursor: pointer;
     line-height: 1;
 }
@@ -1760,24 +1779,34 @@ html.export-mode {
 }
 
 .modal-body {
-    padding: 26px 26px 28px 26px;
+    padding: 24px 24px 26px 24px;
 }
 
 .modal-desc {
-    font-size: 16px;
-    line-height: 1.65;
+    font-size: 15px;
+    line-height: 1.62;
     font-weight: 500;
     color: var(--ink-2);
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 }
 .modal-desc code {
     font-family: var(--font-mono);
     background: var(--cream-2);
     border: 1px solid var(--ink);
     padding: 1px 6px;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 700;
     white-space: nowrap;
+}
+
+.modal-lang-note {
+    background: var(--cream-2);
+    border-left: 4px solid var(--ink);
+    padding: 9px 12px;
+    font-size: 13px;
+    line-height: 1.48;
+    color: var(--ink);
+    margin-bottom: 16px;
 }
 
 .modal-input-row {
@@ -1790,9 +1819,9 @@ html.export-mode {
     border: 3px solid var(--ink);
     background: #FFFFFF;
     color: var(--ink);
-    padding: 12px 14px;
+    padding: 11px 14px;
     font-family: var(--font-mono);
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
     outline: none;
 }
@@ -1805,10 +1834,10 @@ html.export-mode {
     color: var(--cream);
     border: 3px solid var(--ink);
     box-shadow: 5px 5px 0 var(--ink);
-    padding: 12px 22px;
+    padding: 11px 20px;
     font-family: var(--font-display);
-    font-size: 16px;
-    font-weight: 900;
+    font-size: 15px;
+    font-weight: 400;
     cursor: pointer;
     white-space: nowrap;
 }
@@ -1821,21 +1850,21 @@ html.export-mode {
 }
 
 .modal-msg {
-    margin-top: 14px;
-    min-height: 22px;
-    font-size: 14px;
+    margin-top: 13px;
+    min-height: 20px;
+    font-size: 13.5px;
     font-weight: 700;
 }
 .modal-msg.err { color: #B91C1C; }
 .modal-msg.ok { color: #136636; }
 
 .modal-footnote {
-    margin-top: 16px;
-    padding-top: 12px;
+    margin-top: 15px;
+    padding-top: 11px;
     border-top: 2px dashed rgba(15, 15, 15, 0.25);
-    font-size: 13px;
+    font-size: 12.5px;
     color: #525252;
-    line-height: 1.5;
+    line-height: 1.48;
 }
 
 /* ===========================================
@@ -1885,9 +1914,7 @@ html.export-mode {
 }
 
 @media (max-width: 960px) {
-    .side-dots {
-        display: none;
-    }
+    .side-dots { display: none; }
     .scroll-cue {
         position: static;
         transform: none;
@@ -1900,40 +1927,20 @@ html.export-mode {
 }
 
 @media (max-width: 640px) {
-    .s3-cards {
-        grid-template-columns: 1fr;
-    }
-    .dept-card {
-        grid-template-columns: 1fr;
-    }
+    .s3-cards { grid-template-columns: 1fr; }
+    .dept-card { grid-template-columns: 1fr; }
     .dept-tag {
         border-right: none;
         border-bottom: 4px solid var(--ink);
     }
-    .modal-input-row {
-        flex-direction: column;
-    }
-    .stack-block.shift-2 {
-        margin-left: 0;
-    }
-    .stack-block {
-        width: 100%;
-    }
+    .modal-input-row { flex-direction: column; }
+    .stack-block.shift-2 { margin-left: 0; }
+    .stack-block { width: 100%; }
 }
 
-/* ===========================================
-   PRINT MODE
-   =========================================== */
 @media print {
-    html {
-        scroll-snap-type: none !important;
-    }
-    .scroll-progress,
-    .side-dots,
-    .scroll-cue,
-    .modal-backdrop {
-        display: none !important;
-    }
+    html { scroll-snap-type: none !important; }
+    .scroll-progress, .side-dots, .scroll-cue, .modal-backdrop { display: none !important; }
     .scene {
         min-height: 0;
         scroll-snap-align: none !important;
@@ -1944,10 +1951,7 @@ html.export-mode {
         break-after: auto;
         page-break-after: auto;
     }
-    .reveal {
-        opacity: 1 !important;
-        transform: none !important;
-    }
+    .reveal { opacity: 1 !important; transform: none !important; }
 }
 </style>
 </head>
@@ -1957,19 +1961,19 @@ html.export-mode {
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <!-- === RIGHT-EDGE CHAPTER NAVIGATION DOTS === -->
-<nav class="side-dots" id="sideDots" aria-label="章节滚动导航">
-  <button type="button" class="side-dot-btn active" data-target="sec-1" data-label="01 封面总览"></button>
-  <button type="button" class="side-dot-btn" data-target="sec-2" data-label="02 场景痛点"></button>
-  <button type="button" class="side-dot-btn" data-target="sec-3" data-label="03 四道拦路虎"></button>
-  <button type="button" class="side-dot-btn" data-target="sec-4" data-label="04 两班交付"></button>
-  <button type="button" class="side-dot-btn" data-target="sec-5" data-label="05 极简验收"></button>
-  <button type="button" class="side-dot-btn" data-target="sec-6" data-label="06 破案纠偏"></button>
-  <button type="button" class="side-dot-btn" data-target="sec-7" data-label="07 两轮质检"></button>
-  <button type="button" class="side-dot-btn" data-target="sec-8" data-label="08 安全合规"></button>
-  <button type="button" class="side-dot-btn" data-target="sec-9" data-label="09 组织价值"></button>
-  <button type="button" class="side-dot-btn" data-target="sec-10" data-label="10 个人价值"></button>
-  <button type="button" class="side-dot-btn" data-target="sec-11" data-label="11 推广复用"></button>
-  <button type="button" class="side-dot-btn" data-target="sec-12" data-label="12 下载体验"></button>
+<nav class="side-dots" id="sideDots" aria-label="Chapter navigation">
+  <button type="button" class="side-dot-btn active" data-target="sec-1" data-label="01 Overview"></button>
+  <button type="button" class="side-dot-btn" data-target="sec-2" data-label="02 Pain Point"></button>
+  <button type="button" class="side-dot-btn" data-target="sec-3" data-label="03 Four Barriers"></button>
+  <button type="button" class="side-dot-btn" data-target="sec-4" data-label="04 Two Runs"></button>
+  <button type="button" class="side-dot-btn" data-target="sec-5" data-label="05 Easy Review"></button>
+  <button type="button" class="side-dot-btn" data-target="sec-6" data-label="06 Smart Rescue"></button>
+  <button type="button" class="side-dot-btn" data-target="sec-7" data-label="07 2-Round QA"></button>
+  <button type="button" class="side-dot-btn" data-target="sec-8" data-label="08 Privacy"></button>
+  <button type="button" class="side-dot-btn" data-target="sec-9" data-label="09 Org ROI"></button>
+  <button type="button" class="side-dot-btn" data-target="sec-10" data-label="10 Human Impact"></button>
+  <button type="button" class="side-dot-btn" data-target="sec-11" data-label="11 Scalability"></button>
+  <button type="button" class="side-dot-btn" data-target="sec-12" data-label="12 Download"></button>
 </nav>
 
 <main id="portfolioMain">
@@ -1982,40 +1986,40 @@ html.export-mode {
       <header class="topbar">
         <div class="topbar-left">
           <span class="brand-pill">PEPE YEUNG</span>
-          <span>HR 数字化与 AI 自动化作品集</span>
+          <span>HR Digitalization &amp; AI Automation Portfolio</span>
         </div>
-        <div class="topbar-pill">AI 优秀案例作品集</div>
+        <div class="topbar-pill">Award-Winning AI Case</div>
       </header>
 
       <div class="scene-inner">
         <div class="cover-grid">
           <div>
-            <div class="kicker-bar reveal d1" style="margin-bottom:20px;">
-              <span class="kicker-label">◆ 个人 AI 实战作品</span>
+            <div class="kicker-bar reveal d1" style="margin-bottom:18px; font-size:clamp(13px, 1.05vw, 17px);">
+              <span class="kicker-label">◆ FEATURED AI BUILD</span>
               <span class="kicker-sep">|</span>
-              <span class="kicker-q">集团级全员 AI 创新案例大赛 · AI 应用优秀案例（157 个案例 Top 5）</span>
+              <span class="kicker-q">2026 AI Innovation Awards · Outstanding AI Case (Top 5 of 157)</span>
             </div>
-            <h1 class="cover-title reveal d2">入职材料智能识别<br>与 <span class="hl-green">电子档案归档助手</span></h1>
-            <div class="cover-slogan reveal d3">让 AI 接手繁琐档案，把时间留给“人”</div>
-            <p class="cover-sub reveal d3">每周两班准点交付，让一线 HR 彻底告别机械改名与手工填表</p>
+            <h1 class="cover-title reveal d2">AI Onboarding Document<br><span class="hl-green">Archive Assistant</span></h1>
+            <div class="cover-slogan reveal d3">Let AI handle the tedious filing. Give HR back to people.</div>
+            <p class="cover-sub reveal d3">Two scheduled runs every week — ending manual PDF renaming and spreadsheet data entry for frontline HR.</p>
             <div class="cover-author-row reveal d4">
               <span class="cover-author-dot"></span>
-              <span>产品设计与工程落地：Pepe Yeung（杨天沛） · HR Automation Architect</span>
+              <span>Product Design &amp; Engineering: Pepe Yeung · HR Automation Architect</span>
             </div>
           </div>
 
           <div class="switch-wrap reveal d3">
             <div class="switch-box">
               <div class="switch-top-meta">
-                <span>智能归档引擎</span>
-                <span>自动值守模式</span>
+                <span>Smart Archive Engine</span>
+                <span>Autopilot</span>
               </div>
               <div class="switch-plate">
                 <div class="switch-state">ON</div>
                 <div class="switch-lever-base"><div class="switch-lever-line"></div></div>
                 <div class="switch-state off">OFF</div>
               </div>
-              <div class="switch-caption">周三 10:00 · 周五 16:00<br>两班准点交付</div>
+              <div class="switch-caption">WED 10:00 AM · FRI 4:00 PM<br>Two Scheduled Runs</div>
             </div>
           </div>
         </div>
@@ -2023,72 +2027,72 @@ html.export-mode {
 
       <div class="hero-bottom-bar">
         <footer class="slide-meta">
-          <span class="meta-cn">Pepe Yeung · 入职材料智能识别与电子档案归档助手</span>
+          <span class="meta-cn">Pepe Yeung · AI Onboarding Document Archive Assistant</span>
           <div class="meta-page"><span>01</span><span class="meta-dot"></span><span>12</span></div>
         </footer>
 
-        <a href="#sec-2" class="scroll-cue" id="scrollCue" aria-label="向下滚动浏览">
+        <a href="#sec-2" class="scroll-cue" id="scrollCue" aria-label="Scroll down to explore">
           <span class="mouse-icon"><span class="mouse-wheel"></span></span>
-          <span class="scroll-cue-label">向下滚动探索 · SCROLL <span class="scroll-cue-arrow">↓</span></span>
+          <span class="scroll-cue-label">SCROLL TO EXPLORE <span class="scroll-cue-arrow">↓</span></span>
         </a>
       </div>
     </div>
   </section>
 
   <!-- =================================================================
-       SECTION 02 · BEFORE: AN ARCHIVE SPECIALIST'S WEDNESDAY
+       SECTION 02 · BEFORE: AN ARCHIVE COORDINATOR'S WEDNESDAY
        ================================================================= -->
   <section class="scene alt-tone" id="sec-2" data-idx="2">
     <div class="scene-frame">
       <header class="topbar">
         <div class="topbar-left">
           <span class="topbar-num">01</span>
-          <span>场景代入</span>
+          <span>The Reality</span>
         </div>
-        <div class="topbar-pill">痛点篇</div>
+        <div class="topbar-pill">Pain Points</div>
       </header>
 
       <div class="scene-inner">
         <div class="slide-head reveal d1">
           <div class="kicker-bar">
-            <span class="kicker-label">◆ 场景代入</span>
+            <span class="kicker-label">◆ STEP INTO HR'S SHOES</span>
             <span class="kicker-sep">|</span>
-            <span class="kicker-q">如果你是一位入职档案专员，每周三打开电脑会看到什么？</span>
+            <span class="kicker-q">What does an onboarding records specialist see every Wednesday morning?</span>
           </div>
-          <h1 class="h1-slide">每周三的窒息 6.5 小时：面对 130 份无名乱码，从早忙到晚</h1>
+          <h1 class="h1-slide">6.5 Grueling Hours Every Wednesday: 130 Unnamed Timestamp PDFs</h1>
         </div>
 
         <div class="s2-grid">
           <div class="s2-left">
             <div class="s2-intro reveal d2">
-              <strong>刚扫完的桌面全是天书：</strong>周二收齐新员工纸质材料，扫描进电脑是一整屏纯数字 PDF；周中还有人零星往邮箱发补交的图片和文档。
+              <strong>A wall of cryptic codes:</strong> New-hire paperwork collected Tuesday hits the desktop as a sea of raw scanner timestamp PDFs — while late submissions trickle into email all week.
             </div>
             <div class="s2-steps reveal d3">
-              <div class="s2-step"><div class="s2-num">01</div><div class="s2-txt">双击打开，费眼辨认潦草手写姓名和各种海归英文学位证</div></div>
-              <div class="s2-step"><div class="s2-num">02</div><div class="s2-txt">切回全员花名册，手敲姓名一个个查对应工号</div></div>
-              <div class="s2-step"><div class="s2-num">03</div><div class="s2-txt">翻开每一份文件数清有几页、抄下身份证正反面有效期</div></div>
-              <div class="s2-step"><div class="s2-num">04</div><div class="s2-txt">对照电子档案系统近 60 种类型，一字不差录入配套 Excel 导入表</div></div>
-              <div class="s2-step accent-step"><div class="s2-num">05</div><div class="s2-txt">照导入表把文件逐个手工改成「员工工号 档案类型 档案名称」</div></div>
+              <div class="s2-step"><div class="s2-num">01</div><div class="s2-txt">Open every file by hand to decipher cursive names &amp; overseas English diplomas</div></div>
+              <div class="s2-step"><div class="s2-num">02</div><div class="s2-txt">Switch to the HR master roster and search names one by one for Employee IDs</div></div>
+              <div class="s2-step"><div class="s2-num">03</div><div class="s2-txt">Flip through each PDF to count pages and transcribe front/back ID validity dates</div></div>
+              <div class="s2-step"><div class="s2-num">04</div><div class="s2-txt">Match against ~60 archive categories and type every field into the bulk-import Excel</div></div>
+              <div class="s2-step accent-step"><div class="s2-num">05</div><div class="s2-txt">Rename each PDF by hand into "EmpID Category DocumentName" from the sheet</div></div>
             </div>
             <div class="s2-pain reveal d4">
-              算一笔扎心账：处理 1 份至少 3 分钟 × 千人级上市公司典型高频入职约 130 份/周 ＝ 每周硬耗 6.5 小时（将近一整天）！
+              The real cost: ≥3 min per scan × ~130 weekly new-hire files at a 1,000+ employee enterprise = 6.5 hours burned every single week!
             </div>
           </div>
 
           <div class="s2-right reveal d3">
             <div style="position:relative; width:100%;">
               <div class="img-frame shadow-18-ink">
-                <img src="assets/before-chaos.png" alt="原始扫描目录130份纯数字乱码文件">
+                <img src="assets/before-chaos.png" alt="Raw high-speed scanner folder containing 130 unnamed timestamp PDFs">
               </div>
-              <div class="badge-rot" style="position:absolute; top:-16px; right:-8px;">130 份乱码！</div>
+              <div class="badge-rot" style="position:absolute; top:-16px; right:-8px;">130 Raw Codes!</div>
             </div>
-            <div class="img-caption">脱敏仿真还原：高速扫描仪接收目录，不逐个点开根本不知是谁、是什么材料</div>
+            <div class="img-caption">Desensitized view: High-speed scanner inbox — impossible to tell who or what without opening every file</div>
           </div>
         </div>
       </div>
 
       <footer class="slide-meta">
-        <span class="meta-cn">痛点代入 · 每周 6.5 小时机械手工</span>
+        <span class="meta-cn">The Pain · 6.5 Hours of Repetitive Manual Filing Weekly</span>
         <div class="meta-page"><span>02</span><span class="meta-dot"></span><span>12</span></div>
       </footer>
     </div>
@@ -2102,62 +2106,62 @@ html.export-mode {
       <header class="topbar">
         <div class="topbar-left">
           <span class="topbar-num">01</span>
-          <span>痛点深挖</span>
+          <span>Root Cause</span>
         </div>
-        <div class="topbar-pill">痛点篇</div>
+        <div class="topbar-pill">Pain Points</div>
       </header>
 
       <div class="scene-inner">
         <div class="slide-head reveal d1" style="margin-bottom:12px;">
           <div class="kicker-bar">
-            <span class="kicker-label">◆ 痛点深挖</span>
+            <span class="kicker-label">◆ WHY NOT BEFORE</span>
             <span class="kicker-sep">|</span>
-            <span class="kicker-q">为什么这么累的活，以前一直没法自动化？</span>
+            <span class="kicker-q">If this chore is so exhausting, why wasn't it automated years ago?</span>
           </div>
-          <h1 class="h1-slide">四道现实拦路虎，让传统软件一直束手无策</h1>
+          <h1 class="h1-slide">Four Real-World Barriers That Broke Traditional Automation</h1>
         </div>
         <div class="dashed-rule"></div>
         <div class="s3-cards">
           <div class="step-card bg-cream reveal d1">
             <div>
               <div class="step-num">01</div>
-              <div class="step-title">手写字像<br>“医生处方”</div>
-              <div class="step-desc">新员工手写姓名龙飞凤舞（“刚”写成“明”、“丽”写成“莉”），传统文字识别一看就错，认不准就匹不对工号。</div>
+              <div class="step-title">Doctor-Level<br>Handwriting</div>
+              <div class="step-desc">Cursive signatures like "Daniel Brooks" misread as "David Brookes" trip up standard OCR — one wrong letter kills the Employee ID lookup.</div>
             </div>
-            <div class="step-foot">传统 OCR 极易误读</div>
+            <div class="step-foot">Legacy OCR fails immediately</div>
           </div>
 
           <div class="step-card bg-pink reveal d2">
             <div>
               <div class="step-num">02</div>
-              <div class="step-title">材料五花八门<br>近 60 种</div>
-              <div class="step-desc">从身份证、银行卡、劳动合同，到 QS Top 100 全英文海外高校学位证与留服认证，版式根本不固定。</div>
+              <div class="step-title">~60 Document<br>Categories</div>
+              <div class="step-desc">From national IDs, bank forms, and contracts to overseas QS Top 100 degrees and credential evaluations — layouts never match one template.</div>
             </div>
-            <div class="step-foot">固定模板完全失灵</div>
+            <div class="step-foot">Fixed templates break down</div>
           </div>
 
           <div class="step-card bg-yellow reveal d3">
             <div>
               <div class="step-num">03</div>
-              <div class="step-title">一张纸里常印着<br>两样东西</div>
-              <div class="step-desc">员工常把身份证和银行卡复印在同一张纸上，到底按哪类归档？传统程序根本分不清公司规矩。</div>
+              <div class="step-title">Two Documents<br>on One Page</div>
+              <div class="step-desc">New hires frequently copy an ID card and bank card onto the same page. Which archive category wins? Rigid scripts lack policy judgment.</div>
             </div>
-            <div class="step-foot">规则裁决无能为力</div>
+            <div class="step-foot">Zero rule-based reasoning</div>
           </div>
 
           <div class="step-card bg-orange reveal d4">
             <div>
               <div class="step-num">04</div>
-              <div class="step-title">扫描目录和邮箱<br>杂事太多</div>
-              <div class="step-desc">扫描目录里平时还会扫其他合同，邮箱里混着大量日常通知与财务邮件，稍微混进一份归档就会乱套。</div>
+              <div class="step-title">Noisy Folders<br>&amp; Inboxes</div>
+              <div class="step-desc">Shared scanner folders accumulate unrelated contracts; inboxes mix daily notices and finance emails. Pulling in one stray file ruins the batch.</div>
             </div>
-            <div class="step-foot">缺乏语义筛选能力</div>
+            <div class="step-foot">No semantic filtering</div>
           </div>
         </div>
       </div>
 
       <footer class="slide-meta">
-        <span class="meta-cn">痛点深挖 · 传统工具搞不定的非标难题</span>
+        <span class="meta-cn">Root Cause · Non-Standard Edge Cases Traditional Scripts Couldn't Solve</span>
         <div class="meta-page"><span>03</span><span class="meta-dot"></span><span>12</span></div>
       </footer>
     </div>
@@ -2171,54 +2175,54 @@ html.export-mode {
       <header class="topbar">
         <div class="topbar-left">
           <span class="topbar-num">02</span>
-          <span>产品体验</span>
+          <span>Product Experience</span>
         </div>
-        <div class="topbar-pill">方案篇</div>
+        <div class="topbar-pill">Solution</div>
       </header>
 
       <div class="scene-inner">
         <div class="slide-head reveal d1">
           <div class="kicker-bar">
-            <span class="kicker-label">◆ 产品亮相</span>
+            <span class="kicker-label">◆ MEET THE ASSISTANT</span>
             <span class="kicker-sep">|</span>
-            <span class="kicker-q">现在，这位档案专员的新一周长什么样？</span>
+            <span class="kicker-q">What does that coordinator's week look like now?</span>
           </div>
-          <h1 class="h1-slide">周三上午 10 点收扫描成品，周五下午 4 点扫清邮箱补交</h1>
+          <h1 class="h1-slide">Wed 10 AM Clears Scans. Fri 4 PM Sweeps Email Stragglers.</h1>
         </div>
 
         <div class="s4-grid">
           <div class="alarm-card reveal d2">
             <div class="alarm-head bg-green">
               <div class="alarm-time">WED 10:00</div>
-              <div class="alarm-tag">第一班 · 纸质扫描</div>
+              <div class="alarm-tag">Run 1 · Paper Scans</div>
             </div>
             <div class="alarm-body">
-              <div class="alarm-row"><strong>周二一扫就不管：</strong>收齐新员工纸质材料，往办公室高速扫描仪里一放，扫进电脑就可以离开。</div>
-              <div class="alarm-row"><strong>10:00 前后台干完：</strong>AI 静默完成重命名，顺着文件填好 Excel 导入表，顺带做完一轮质量自查。</div>
-              <div class="alarm-row"><strong>10:00 准点弹出提醒：</strong>桌面 AI Agent 准时提示“本周档案已整理完毕，请检查！”核对完直接上传档案系统。</div>
+              <div class="alarm-row"><strong>Scan Tuesday, Walk Away:</strong> Feed Tuesday's collected onboarding packets into the high-speed copier and get straight back to higher-value work.</div>
+              <div class="alarm-row"><strong>Completed Silently Before 10 AM:</strong> AI renames every file, populates the bulk-import Excel straight from the scans, and completes its self-audit.</div>
+              <div class="alarm-row"><strong>10:00 AM Prompt Notification:</strong> Desktop AI Agent alerts: "This week's archive is ready for review!" Spot-check, confirm, and upload.</div>
             </div>
           </div>
 
           <div class="alarm-card reveal d3">
             <div class="alarm-head bg-orange">
               <div class="alarm-time">FRI 16:00</div>
-              <div class="alarm-tag">第二班 · 邮箱兜底</div>
+              <div class="alarm-tag">Run 2 · Email Sweep</div>
             </div>
             <div class="alarm-body">
-              <div class="alarm-row"><strong>告别邮箱大海捞针：</strong>个别周二没交齐材料的新员工，限时本周内发邮箱补交，专员不用翻几十封邮件。</div>
-              <div class="alarm-row"><strong>16:00 前自动扫完：</strong>AI 自动把本周邮箱快速巡检一遍，识别员工材料附件并准点汇报情况。</div>
-              <div class="alarm-row"><strong>有件归档、无件下班：</strong>没收到新档案就报“本周无新增，放心下班”；有附件已自动转 PDF 改名入表！</div>
+              <div class="alarm-row"><strong>No More Inbox Digging:</strong> New hires missing a document on Tuesday email it by Friday — no more hunting through dozens of mail threads.</div>
+              <div class="alarm-row"><strong>Auto-Sweep Before 4 PM:</strong> AI scans the week's inbox, isolates employee document attachments, and reports status right on schedule.</div>
+              <div class="alarm-row"><strong>Ready to Upload or Clean Sign-Off:</strong> Nothing new? "Zero pending docs — enjoy your weekend." New attachments? Converted to PDF, renamed, and logged!</div>
             </div>
           </div>
         </div>
 
         <div class="s4-strip reveal d4">
-          不用背复杂指令 &nbsp;&nbsp;•&nbsp;&nbsp; 后台静默跑不占用工作时间 &nbsp;&nbsp;•&nbsp;&nbsp; 一周两班准点清零 &nbsp;&nbsp;•&nbsp;&nbsp; 人工仅需最后核对 ~10 分钟
+          Zero Complex Prompts &nbsp;&nbsp;•&nbsp;&nbsp; Runs Silently in Background &nbsp;&nbsp;•&nbsp;&nbsp; Cleared Twice Weekly &nbsp;&nbsp;•&nbsp;&nbsp; ~10-Min Human Sign-Off
         </div>
       </div>
 
       <footer class="slide-meta">
-        <span class="meta-cn">产品体验 · 每周准点来敲门的贴心 AI 搭档</span>
+        <span class="meta-cn">Product Experience · A Reliable AI Teammate That Knocks Right on Schedule</span>
         <div class="meta-page"><span>04</span><span class="meta-dot"></span><span>12</span></div>
       </footer>
     </div>
@@ -2232,50 +2236,50 @@ html.export-mode {
       <header class="topbar">
         <div class="topbar-left">
           <span class="topbar-num">02</span>
-          <span>怎么用</span>
+          <span>How It Works</span>
         </div>
-        <div class="topbar-pill">方案篇</div>
+        <div class="topbar-pill">Solution</div>
       </header>
 
       <div class="scene-inner">
         <div class="slide-head reveal d1">
           <div class="kicker-bar">
-            <span class="kicker-label">◆ 极简验收</span>
+            <span class="kicker-label">◆ EFFORTLESS REVIEW</span>
             <span class="kicker-sep">|</span>
-            <span class="kicker-q">打开电脑后，档案专员只需要做哪一步？</span>
+            <span class="kicker-q">Once the desktop notification pops up, what is left for HR?</span>
           </div>
-          <h1 class="h1-slide">把 6.5 小时繁重录入，变成“看清单、核份数、点确认”</h1>
+          <h1 class="h1-slide">Turn 6.5 Hours of Filing Into "Scan List, Verify Count, Click Confirm"</h1>
         </div>
 
         <div class="s5-grid">
           <div class="s5-stack">
             <div class="s5-card bg-yellow reveal d1">
-              <div class="s5-card-top"><span class="s5-badge">01</span><span class="s5-title">收到提醒看一眼清单</span></div>
-              <div class="s5-desc">AI 先列出完整预览清单（原文件名 → 新文件名、总份数、异常备注），哪里存疑标得清清楚楚。</div>
+              <div class="s5-card-top"><span class="s5-badge">01</span><span class="s5-title">Glance at the Preview Manifest</span></div>
+              <div class="s5-desc">AI surfaces a complete side-by-side summary (original scan → new 3-part name, total count, exception flags) so any doubtful file jumps off the page.</div>
             </div>
 
             <div class="s5-card bg-pink reveal d2">
-              <div class="s5-card-top"><span class="s5-badge">02</span><span class="s5-title">按每周日期整齐归档</span></div>
-              <div class="s5-desc">专员只需抽查少量存疑项、核对总份数无误，规范文件统一放进当周日期文件夹（如 2026.12.17重命名新员工材料）。</div>
+              <div class="s5-card-top"><span class="s5-badge">02</span><span class="s5-title">Filed Into Weekly Dated Folders</span></div>
+              <div class="s5-desc">Spot-check only the handful of flagged items and confirm the file count. Standardized PDFs land in one clean flat folder (e.g., 2026.12.17_NewHire_Archive).</div>
             </div>
 
             <div class="s5-card bg-green reveal d3">
-              <div class="s5-card-top"><span class="s5-badge">03</span><span class="s5-title">重命名多少、精准删多少</span></div>
-              <div class="s5-desc">只从原扫描目录删掉本次已处理的那几份旧文件，目录里其他无关文件纹丝不动！换电脑换工具也绝不重扫、绝不重传。</div>
+              <div class="s5-card-top"><span class="s5-badge">03</span><span class="s5-title">Surgical Cleanup — Zero Collateral</span></div>
+              <div class="s5-desc">Deletes ONLY the raw scans processed in this run from the scanner folder; unrelated files stay untouched. Switch PCs or AI tools with zero re-scanning or duplicate uploads.</div>
             </div>
           </div>
 
           <div class="reveal d3" style="padding: 0 16px 16px 0;">
             <div class="img-frame shadow-24-green">
-              <img src="assets/agent-review.png" alt="周三10点提醒卡片与按周整齐归档文件夹">
+              <img src="assets/agent-review.png" alt="Wednesday 10 AM desktop review card and weekly dated archive folders">
             </div>
-            <div class="img-caption" style="margin-top:24px;">脱敏效果还原：周三 10:00 预览确认提醒 + 按周整齐归档目录</div>
+            <div class="img-caption" style="margin-top:22px;">Desensitized UI: Wednesday 10:00 AM preview &amp; confirmation card + dated weekly flat archive folders</div>
           </div>
         </div>
       </div>
 
       <footer class="slide-meta">
-        <span class="meta-cn">极简验收 · 干完活还顺手把已处理旧件清干净</span>
+        <span class="meta-cn">Effortless Review · Finishes the Job and Leaves the Inbox Spotless</span>
         <div class="meta-page"><span>05</span><span class="meta-dot"></span><span>12</span></div>
       </footer>
     </div>
@@ -2289,44 +2293,44 @@ html.export-mode {
       <header class="topbar">
         <div class="topbar-left">
           <span class="topbar-num">03</span>
-          <span>核心能力</span>
+          <span>Core Capabilities</span>
         </div>
-        <div class="topbar-pill">能力篇</div>
+        <div class="topbar-pill">Intelligence</div>
       </header>
 
       <div class="scene-inner">
         <div class="slide-head reveal d1">
           <div class="kicker-bar">
-            <span class="kicker-label">◆ 防错绝招</span>
+            <span class="kicker-label">◆ BUILT-IN JUDGMENT</span>
             <span class="kicker-sep">|</span>
-            <span class="kicker-q">AI 凭什么能搞定手写潦草、重名与杂件干扰？</span>
+            <span class="kicker-q">How does AI beat illegible handwriting, duplicate names, and noisy folders?</span>
           </div>
-          <h1 class="h1-slide">不只是干得快，更像一位干了十年的资深老档案员</h1>
+          <h1 class="h1-slide">Not Just Fast — It Thinks Like a 10-Year HR Records Veteran</h1>
         </div>
 
         <div class="s6-grid">
           <div class="s6-hero reveal d2">
-            <div class="s6-hero-kicker">示例场景 · 多重交叉救回</div>
-            <h2 class="s6-hero-title">字写歪了？<br>翻材料、查手机<br>一起救回来！</h2>
-            <div class="s6-story-box">真实场景还原：新员工手写“陈刚伟”潦草得像“陈明伟”，花名册里查无此人。</div>
-            <p class="s6-hero-body">AI 绝不瞎猜——先往后翻找打印体姓名，结合同一人一起扫进去的多份其他档案交叉比对，再顺手抓同页手机号反查花名册，稳稳救回“陈刚伟”并匹配对工号！</p>
+            <div class="s6-hero-kicker">REAL-WORLD RESCUE · CROSS-SOURCE VERIFICATION</div>
+            <h2 class="s6-hero-title">Messy Signature?<br>Cross-Check Docs &amp;<br>Phone Lookup!</h2>
+            <div class="s6-story-box">Real edge case: A new hire's cursive "Daniel Brooks" looked like "David Brookes" — returning zero hits in the employee roster.</div>
+            <p class="s6-hero-body">Instead of guessing blindly, the AI flips ahead to typed offer pages, cross-checks sibling scans from the same intake batch, and reverse-looks up the phone number on the form — reliably recovering "Daniel Brooks" and matching the exact Employee ID!</p>
           </div>
 
           <div class="s6-right">
             <div class="s6-subcard bg-cream reveal d3">
-              <div class="s6-sub-title">遇到重名员工？认准“最新入职日期”！</div>
-              <div class="s6-sub-desc">哪怕是实习生离职后再转正式入职补交材料（工号依然沿用旧工号），AI 不机械看工号大小，直接按<strong>最新入职日期</strong>锁定归属；身份证银行卡同页混扫、海归外文学位证全按规矩归类。</div>
+              <div class="s6-sub-title">Duplicate Names? Follow the "Latest Hire Date"!</div>
+              <div class="s6-sub-desc">Even when a returning intern converts to full-time and keeps an older Employee ID, the AI never guesses by ID sequence — it locks onto the <strong>latest hire date</strong>, while applying company taxonomy rules to combined ID/bank pages and overseas diplomas.</div>
             </div>
             <div class="s6-subcard bg-green reveal d4">
-              <div class="s6-sub-title">混进无关文件？精准剔除不误碰！</div>
-              <div class="s6-sub-desc">扫描目录里的其他合同、邮箱里的财务与日常通知邮件，AI 结合花名册与内容自动跳过、原封不动，绝不误收、绝不误删、绝不误标邮件已读！</div>
+              <div class="s6-sub-title">Stray Files Mixed In? Skipped Cleanly!</div>
+              <div class="s6-sub-desc">Unrelated contracts sitting in the scanner inbox or routine finance notices in email are automatically filtered against the active roster — never ingested, never deleted, and never wrongly marked read.</div>
             </div>
           </div>
         </div>
       </div>
 
       <footer class="slide-meta">
-        <span class="meta-cn">核心亮点 · 把资深档案员的破案经验装进 AI</span>
+        <span class="meta-cn">Intelligence · Encoding a Veteran Coordinator's Detective Instincts Into AI</span>
         <div class="meta-page"><span>06</span><span class="meta-dot"></span><span>12</span></div>
       </footer>
     </div>
@@ -2340,62 +2344,62 @@ html.export-mode {
       <header class="topbar">
         <div class="topbar-left">
           <span class="topbar-num">03</span>
-          <span>两轮质检</span>
+          <span>Two-Round QA</span>
         </div>
-        <div class="topbar-pill">能力篇</div>
+        <div class="topbar-pill">Intelligence</div>
       </header>
 
       <div class="scene-inner">
         <div class="slide-head reveal d1">
           <div class="kicker-bar">
-            <span class="kicker-label">◆ 双重把关</span>
+            <span class="kicker-label">◆ DOUBLE SAFETY NET</span>
             <span class="kicker-sep">|</span>
-            <span class="kicker-q">AI 会不会看走眼？人集中扫错纸了怎么拦？</span>
+            <span class="kicker-q">What if AI misreads a page — or a human mis-feeds the scanner?</span>
           </div>
-          <h1 class="h1-slide sm">先重命名、再填表顺带二轮质检：改名填表一步到位，更拦错扫！</h1>
+          <h1 class="h1-slide sm">Rename First, Audit Again While Filling Excel — Stopping Bad Scans Early</h1>
         </div>
 
         <div class="s7-grid">
           <div class="s7-left reveal d2">
             <div class="img-frame shadow-18-ink">
-              <img src="assets/archive-deliverables.png" alt="周规范文件夹与自动填好的电子档案导入表">
+              <img src="assets/archive-deliverables.png" alt="Standardized weekly folder and auto-filled bulk archive Excel with QA flags">
             </div>
-            <div class="img-caption">脱敏交付实景：周规范三段式文件夹 + 自动算页、提有效期、标红拦错的导入表</div>
+            <div class="img-caption">Desensitized deliverables: 3-part weekly folder + auto-filled Excel with page counts, ID dates &amp; red QA flags</div>
           </div>
 
           <div class="s7-right reveal d3">
             <div class="s7-why">
-              <div class="s7-why-title">为什么做“两轮交叉质检”？</div>
-              <div class="s7-why-desc">AI 一轮偶尔会看走眼，人集中扫纸也难免手误；先重命名、再顺着文件填导入表，填表过程自然再核验一遍，隐藏问题统统筛出来！</div>
+              <div class="s7-why-title">Why Run "Two-Round Cross-QA"?</div>
+              <div class="s7-why-desc">AI can occasionally slip on a first pass, and humans inevitably mis-stack sheets during bulk scanning. Building the Excel import table directly from the renamed PDFs triggers a second verification pass that surfaces hidden errors.</div>
             </div>
 
             <table class="qa-table">
               <thead>
-                <tr><th colspan="2">两轮质检真实拦截的三类高发异常（自动标红进备注）</th></tr>
+                <tr><th colspan="2">3 High-Frequency Exceptions Caught Automatically (Flagged Red)</th></tr>
               </thead>
               <tbody>
                 <tr>
-                  <td class="qa-type">揪出文题不符</td>
-                  <td>名为身份证，实际命名成了体检报告或录用审批表，直接拦截待复核。</td>
+                  <td class="qa-type">Label Mismatch</td>
+                  <td>A file named as a Medical Report actually holds a National ID scan — intercepted for review.</td>
                 </tr>
                 <tr>
-                  <td class="qa-type t-orange">揪出多人混扫</td>
-                  <td>人工放纸没分清，把两位员工的档案混扫进了同一个文件，精准标出待拆分。</td>
+                  <td class="qa-type t-orange">Multi-Person Scan</td>
+                  <td>Two new hires' packets accidentally fed into one PDF — flagged clearly for manual splitting.</td>
                 </tr>
                 <tr>
-                  <td class="qa-type t-pink">揪出多类混扫</td>
-                  <td>把几种不同类别的档案误扫成了同一个文件，在上传系统前提前拦下。</td>
+                  <td class="qa-type t-pink">Multi-Type Scan</td>
+                  <td>Multiple document categories merged into one file — caught before bulk archive upload.</td>
                 </tr>
               </tbody>
             </table>
 
-            <div class="s7-rot-badge">人会扫错，两轮全筛出！</div>
+            <div class="s7-rot-badge">Humans Mis-Scan — 2 Rounds Catch It!</div>
           </div>
         </div>
       </div>
 
       <footer class="slide-meta">
-        <span class="meta-cn">直通规范 · 成品文件夹 + 导入表 + 异常拦截</span>
+        <span class="meta-cn">Ready to Upload · Standardized Folder + Bulk Import Sheet + Error Interception</span>
         <div class="meta-page"><span>07</span><span class="meta-dot"></span><span>12</span></div>
       </footer>
     </div>
@@ -2409,56 +2413,56 @@ html.export-mode {
       <header class="topbar">
         <div class="topbar-left">
           <span class="topbar-num">04</span>
-          <span>安全合规</span>
+          <span>Security &amp; Privacy</span>
         </div>
-        <div class="topbar-pill">安全篇</div>
+        <div class="topbar-pill">Compliance</div>
       </header>
 
       <div class="scene-inner">
         <div class="slide-head reveal d1">
           <div class="kicker-bar">
-            <span class="kicker-label">◆ 安全底线</span>
+            <span class="kicker-label">◆ PRIVACY GUARDRAILS</span>
             <span class="kicker-sep">|</span>
-            <span class="kicker-q">身份证、银行卡等高度敏感档案，安全怎么保证？</span>
+            <span class="kicker-q">How do we protect sensitive IDs, bank details, and employment contracts?</span>
           </div>
-          <h1 class="h1-slide">数据不出公司内网，关键一步始终由人把关</h1>
+          <h1 class="h1-slide">Data Never Leaves the Intranet — Humans Always Own the Final Call</h1>
         </div>
 
         <div class="s8-wrap reveal d2">
           <div class="safety-stamp">
             <div class="safety-stamp-inner">
               <div class="safety-stamp-big">100%</div>
-              <div class="safety-stamp-sub">本地算力<br>数据不出内网</div>
+              <div class="safety-stamp-sub">Local Compute<br>Zero Cloud Leak</div>
             </div>
           </div>
 
           <div class="s8-matrix">
             <div class="s8-cell bg-green">
               <div class="s8-num">01</div>
-              <div class="s8-title">用企业自己的本地算力，数据不出内网</div>
-              <div class="s8-desc">身份证、银行卡、劳动合同等高度敏感信息全程在企业私有化内网本地模型处理，绝不上传任何未经批准的外部公网。</div>
+              <div class="s8-title">Private Local Models — Zero External Upload</div>
+              <div class="s8-desc">Highly sensitive ID cards, bank forms, and contracts run exclusively on private enterprise intranet models — never sent to unauthorized public clouds.</div>
             </div>
             <div class="s8-cell bg-cream">
               <div class="s8-num">02</div>
-              <div class="s8-title">先看清单核份数，杜绝黑盒盲改</div>
-              <div class="s8-desc">AI 先整理并输出完整预览清单，最后必须由档案专员核对总份数与存疑备注后才确认归档，全程透明可控。</div>
+              <div class="s8-title">Review Before Commit — Zero Black-Box Edits</div>
+              <div class="s8-desc">AI stages every change in a transparent preview list first; an HR coordinator confirms the count and flagged notes before finalizing archive cleanup.</div>
             </div>
             <div class="s8-cell bg-cream2">
               <div class="s8-num">03</div>
-              <div class="s8-title">认不准就老实标红，绝不胡乱猜</div>
-              <div class="s8-desc">遇到字迹严重模糊、残缺或异常混扫的文件，绝不强行猜测乱命名，直接保留原名并标红交给人工定夺。</div>
+              <div class="s8-title">Flag Doubtful Scans Red — Never Guess Blindly</div>
+              <div class="s8-desc">When handwriting is blurred, cropped, or ambiguously merged, AI preserves the original filename and highlights it red for human judgment.</div>
             </div>
             <div class="s8-cell bg-yellow">
               <div class="s8-num">04</div>
-              <div class="s8-title">邮箱凭据锁在自己电脑里，绝不外泄</div>
-              <div class="s8-desc">协作邮箱授权信息仅保存在专员自己电脑本地，绝不写进任何共享技能包、群聊或公共文档里，权限边界清晰。</div>
+              <div class="s8-title">Email Credentials Stay Strictly on Device</div>
+              <div class="s8-desc">Mailbox tokens live solely on the specialist's local machine — never written into shared Skill bundles, team chats, or public docs.</div>
             </div>
           </div>
         </div>
       </div>
 
       <footer class="slide-meta">
-        <span class="meta-cn">安全兜底 · 企业级人事隐私合规防线</span>
+        <span class="meta-cn">Compliance · Enterprise-Grade HR Data Privacy Defense</span>
         <div class="meta-page"><span>08</span><span class="meta-dot"></span><span>12</span></div>
       </footer>
     </div>
@@ -2472,61 +2476,61 @@ html.export-mode {
       <header class="topbar">
         <div class="topbar-left">
           <span class="topbar-num">05</span>
-          <span>组织价值</span>
+          <span>Org Value</span>
         </div>
-        <div class="topbar-pill">价值篇</div>
+        <div class="topbar-pill">Impact</div>
       </header>
 
       <div class="scene-inner">
         <div class="slide-head reveal d1">
           <div class="kicker-bar">
-            <span class="kicker-label">◆ 组织价值</span>
+            <span class="kicker-label">◆ THE BUSINESS CASE</span>
             <span class="kicker-sep">|</span>
-            <span class="kicker-q">算一笔清清楚楚的数字化提效经营账</span>
+            <span class="kicker-q">What does the hard annual ROI math look like?</span>
           </div>
-          <h1 class="h1-slide sm">花百元级本地算力，每年为 HR 团队省出 40+ 个工作日！</h1>
+          <h1 class="h1-slide sm">~$15 in Local Compute Reclaims 40+ Full HR Workdays Every Year</h1>
         </div>
 
         <div class="s9-scope reveal d2">
-          <span>典型千人级上市公司测算口径：高峰期平均约 <strong>130 份</strong>材料/周，手工保守 <strong>3 分钟/份</strong></span>
-          <span class="hl">约 6,500+ 份 / 年</span>
+          <span>Typical 1,000+ employee enterprise baseline: ~<strong>130 scans/week</strong> × conservative <strong>3 min/doc</strong> manual processing</span>
+          <span class="hl">~6,500+ Docs / Year</span>
         </div>
 
         <div class="s9-stats">
           <div class="stat-cell bg-green reveal d2">
             <div>
               <div class="stat-big">&gt;95%</div>
-              <div class="stat-label">纯人工工时压缩</div>
+              <div class="stat-label">Manual Effort Cut</div>
             </div>
-            <div class="stat-desc">每周 6.5 小时繁重手工录入<br>→ 人工仅需约 10 分钟复核确认</div>
+            <div class="stat-desc">6.5 hours of weekly mechanical entry<br>→ ~10 minutes of human sign-off</div>
           </div>
 
           <div class="stat-cell bg-pink shadow-24-orange reveal d3">
             <div>
-              <div class="stat-big">42 天</div>
-              <div class="stat-label">全年释放纯工作日</div>
+              <div class="stat-big">42 Days</div>
+              <div class="stat-label">Workdays Freed / Yr</div>
             </div>
-            <div class="stat-desc">每周省 6.5h × 52 周 ＝ 338 小时<br>相当于近 2 个月全职人天</div>
+            <div class="stat-desc">6.5 hrs/wk × 52 weeks = 338 hours<br>Nearly 2 full-time months saved per year</div>
           </div>
 
           <div class="stat-cell bg-yellow reveal d4">
             <div>
-              <div class="stat-big">~100元</div>
-              <div class="stat-label">全年本地算力成本</div>
+              <div class="stat-big">~$15</div>
+              <div class="stat-label">Annual Local Compute</div>
             </div>
-            <div class="stat-desc">百元级本地私有算力支出<br>撬动近两个月人天，极致投入产出比</div>
+            <div class="stat-desc">~¥100 ($15) private inference spend<br>Unlocking 2 months of HR capacity</div>
           </div>
         </div>
 
         <div class="s9-bottom reveal d5">
-          <div class="s9-bitem">✓ 每周准点清零不积压</div>
-          <div class="s9-bitem">✓ 文件夹与导入表 100% 符合规范</div>
-          <div class="s9-bitem">✓ 两轮质检提前拦住错扫风险</div>
+          <div class="s9-bitem">✓ Cleared On Schedule — Zero Backlog</div>
+          <div class="s9-bitem">✓ 100% Compliant Folders &amp; Import Sheet</div>
+          <div class="s9-bitem">✓ 2-Round QA Stops Mis-Scans Upfront</div>
         </div>
       </div>
 
       <footer class="slide-meta">
-        <span class="meta-cn">组织层面价值 · 降本增效与合规风控双赢</span>
+        <span class="meta-cn">Org Impact · Simultaneous Efficiency Gain &amp; Compliance Upgrade</span>
         <div class="meta-page"><span>09</span><span class="meta-dot"></span><span>12</span></div>
       </footer>
     </div>
@@ -2540,63 +2544,63 @@ html.export-mode {
       <header class="topbar">
         <div class="topbar-left">
           <span class="topbar-num">06</span>
-          <span>个人价值</span>
+          <span>Personal Impact</span>
         </div>
-        <div class="topbar-pill">价值篇</div>
+        <div class="topbar-pill">Impact</div>
       </header>
 
       <div class="scene-inner">
         <div class="slide-head reveal d1">
           <div class="kicker-bar">
-            <span class="kicker-label">◆ 个人解放</span>
+            <span class="kicker-label">◆ FRONTLINE EMPOWERMENT</span>
             <span class="kicker-sep">|</span>
-            <span class="kicker-q">一线同事的真实改变：普通人不会代码也能用吗？</span>
+            <span class="kicker-q">Can non-technical HR teammates genuinely use this on Day 1?</span>
           </div>
-          <h1 class="h1-slide">告别“看瞎眼、按酸手”，把 HR 还给有温度的员工服务</h1>
+          <h1 class="h1-slide">End Eye Strain &amp; Click Fatigue — Put the "Human" Back in HR</h1>
         </div>
 
         <table class="cmp-table reveal d2">
           <thead>
             <tr>
-              <th class="bg-ink" style="color:var(--cream); width:190px;">变化维度</th>
-              <th class="bg-cream">过去 · 被繁琐事务绑架</th>
-              <th class="bg-green">现在 · 轻松驾驭 AI 搭档</th>
+              <th class="bg-ink" style="color:var(--cream); width:185px;">Dimension</th>
+              <th class="bg-cream">Before · Trapped in Busywork</th>
+              <th class="bg-green">Now · Leading an AI Teammate</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td class="cmp-dim">精力与体验</td>
-              <td>每周近一整天盯着屏幕点开 PDF、手敲查工号、数页数、录表、改名，极易眼疲劳；旺季还要熬夜补档。</td>
-              <td style="background:var(--cream); font-weight:700;">周三 10 点、周五 4 点准时收作业，AI 后台跑着人照常开会办公；省出的每周 6 小时真正投入新人关怀与员工服务。</td>
+              <td class="cmp-dim">Energy &amp; Flow</td>
+              <td>Nearly a full day every week squinting at PDFs, typing ID lookups, counting pages, and renaming files — plus late nights during peak hiring waves.</td>
+              <td style="background:var(--cream); font-weight:700;">Wed 10 AM &amp; Fri 4 PM batches run silently while HR focuses on real work — reinvesting 6+ hours/week into new-hire care and employee support.</td>
             </tr>
             <tr>
-              <td class="cmp-dim" style="background:var(--pink);">上手门槛</td>
-              <td>担心 AI 太复杂不会用、要学写代码或背一大堆提示词，普通行政与一线专员望而却步。</td>
-              <td style="background:var(--cream); font-weight:700;"><strong>零代码门槛！</strong>不用学编程、不用背复杂指令，依托<strong>主流桌面 AI Agent 平台</strong>（支持定时巡检与本地视觉模型），每位 HR 同事都能轻松用起来！</td>
+              <td class="cmp-dim" style="background:var(--pink);">Learning Curve</td>
+              <td>Frontline operations staff worried AI meant learning to code or memorizing brittle prompt templates.</td>
+              <td style="background:var(--cream); font-weight:700;"><strong>Zero coding required!</strong> Packaged on mainstream desktop AI Agent platforms (scheduled runs + local vision models) — anyone in HR can operate it effortlessly.</td>
             </tr>
           </tbody>
         </table>
 
         <div class="bar-panel reveal d3">
-          <div class="bar-title">每周 6.5 小时工时去向直观对比</div>
+          <div class="bar-title">Where 6.5 Weekly Hours Go — Before vs. After</div>
           <div class="bar-row">
-            <div class="bar-lbl">使用前</div>
+            <div class="bar-lbl">Before</div>
             <div class="bar-track">
-              <div class="bar-seg bg-orange" style="width:100%;">6.5 小时（100% 耗在点开看图、查号、数页、录表、手动改名）</div>
+              <div class="bar-seg bg-orange" style="width:100%;">6.5 Hours (100% spent opening PDFs, ID lookups, counting pages, Excel entry &amp; renaming)</div>
             </div>
           </div>
           <div class="bar-row">
-            <div class="bar-lbl" style="color:var(--green);">使用后</div>
+            <div class="bar-lbl" style="color:var(--green);">After</div>
             <div class="bar-track">
-              <div class="bar-seg bg-yellow" style="width:10%; justify-content:center; border-right:3px solid var(--ink);">10分</div>
-              <div class="bar-seg bg-green" style="width:90%;">超过 6.3 小时彻底释放 ➔ 投入新人入职关怀、员工答疑与人事服务升级！</div>
+              <div class="bar-seg bg-yellow" style="width:10%; justify-content:center; border-right:3px solid var(--ink);">10m</div>
+              <div class="bar-seg bg-green" style="width:90%;">6.3+ Hours Reclaimed ➔ New-hire onboarding care, employee Q&amp;A &amp; HR service upgrades!</div>
             </div>
           </div>
         </div>
       </div>
 
       <footer class="slide-meta">
-        <span class="meta-cn">个人层面价值 · 零代码门槛，普通同事人人可用</span>
+        <span class="meta-cn">Personal Impact · Zero-Code Usability Built for Everyday HR Staff</span>
         <div class="meta-page"><span>10</span><span class="meta-dot"></span><span>12</span></div>
       </footer>
     </div>
@@ -2610,74 +2614,74 @@ html.export-mode {
       <header class="topbar">
         <div class="topbar-left">
           <span class="topbar-num">07</span>
-          <span>推广复用</span>
+          <span>Scalability</span>
         </div>
-        <div class="topbar-pill">推广篇</div>
+        <div class="topbar-pill">Scale</div>
       </header>
 
       <div class="scene-inner">
         <div class="slide-head reveal d1">
           <div class="kicker-bar">
-            <span class="kicker-label">◆ 推广复用</span>
+            <span class="kicker-label">◆ BEYOND ONBOARDING</span>
             <span class="kicker-sep">|</span>
-            <span class="kicker-q">不止于入职档案，这套架构还能复制到哪里？</span>
+            <span class="kicker-q">Where else does this architecture scale with zero redesign?</span>
           </div>
-          <h1 class="h1-slide sm">一套可复用架构，纵向覆盖集团多板块 HR，横向赋能企业多职能</h1>
+          <h1 class="h1-slide sm">One Reusable Engine: Scale Vertically Across HR, Horizontally Across Functions</h1>
         </div>
 
         <div class="s11-grid">
           <div class="s11-left reveal d2">
-            <div class="s11-col-head bg-green">纵向一键平移 · 全集团 HR 通用</div>
+            <div class="s11-col-head bg-green">Vertical Rollout · Group-Wide HR</div>
 
             <div class="stacked-list">
               <div class="stack-block shift-1 bg-yellow">
-                <div class="sb-title">01 集团总部 &amp; 各大区域共享中心 SSC</div>
-                <div class="sb-desc">拉齐集团内各区域入职归档效率与命名规范，一键同步落地，彻底消除总部与分支操作差异。</div>
+                <div class="sb-title">01 Enterprise HQ &amp; Regional Shared Services (SSC)</div>
+                <div class="sb-desc">Aligns archiving speed and naming standards across every regional hub in one deployment, eliminating HQ-vs-branch drift.</div>
               </div>
               <div class="stack-block shift-2 bg-pink">
-                <div class="sb-title">02 集团旗下多业务板块 HR 团队</div>
-                <div class="sb-desc">共用同一套标准电子档案导入规范，零改造成本直接复用，让各板块 HR 档案工作整体提速。</div>
+                <div class="sb-title">02 Multi-Subsidiary HR Teams</div>
+                <div class="sb-desc">Adopts the exact same electronic archive specification with zero rework — lifting records efficiency across sister business units.</div>
               </div>
             </div>
 
             <div class="s11-toolkit">
-              ✓ 开箱即用资产包：自带标准 Skill 技能包 + 图解部署指南，5 分钟上手，零额外开发费用
+              ✓ Turnkey Asset Pack: Standardized Skill bundle + visual setup guide — 5-minute onboarding, $0 extra engineering cost
             </div>
           </div>
 
           <div class="s11-right reveal d3">
-            <div class="s11-col-head bg-orange">横向跨部门复制 · 换份材料清单就能用</div>
+            <div class="s11-col-head bg-orange">Horizontal Replication · Just Swap the Taxonomy</div>
 
             <div class="dept-card">
               <div class="dept-tag bg-yellow">
-                <div class="dept-code">财务共享</div>
-                <div class="dept-sub">票据与回单</div>
+                <div class="dept-code">FINANCE</div>
+                <div class="dept-sub">Invoices</div>
               </div>
               <div class="dept-body">
-                <div class="dept-name">财务共享中心 · 报账与凭证附件归档</div>
-                <div class="dept-desc">员工提交的命名五花八门的发票、银行回单、报销单据，一键自动分类命名并生成汇总台账。</div>
+                <div class="dept-name">Finance Shared Services · Expense &amp; Voucher Archiving</div>
+                <div class="dept-desc">Auto-classify and rename loosely titled invoices, bank receipts, and reimbursement packets into ready-to-audit summary ledgers.</div>
               </div>
             </div>
 
             <div class="dept-card">
               <div class="dept-tag bg-pink">
-                <div class="dept-code">法务 / 行政</div>
-                <div class="dept-sub">用印与合同</div>
+                <div class="dept-code">LEGAL</div>
+                <div class="dept-sub">Contracts</div>
               </div>
               <div class="dept-body">
-                <div class="dept-name">法务合规与综合行政 · 用印与合同归档</div>
-                <div class="dept-desc">大量用印盖章扫描件、纸质双签合同、行政审批单，自动提取签约主体与日期，按统一规则命名入库。</div>
+                <div class="dept-name">Legal &amp; Admin · Stamped Agreements &amp; Approvals</div>
+                <div class="dept-desc">Extract counterparties and execution dates from signed paper scans and file every contract cleanly under one naming standard.</div>
               </div>
             </div>
 
             <div class="dept-card">
               <div class="dept-tag bg-green">
-                <div class="dept-code">供应 / 质量</div>
-                <div class="dept-sub">资质与质检</div>
+                <div class="dept-code">OPS / QA</div>
+                <div class="dept-sub">Records</div>
               </div>
               <div class="dept-body">
-                <div class="dept-name">供应链与质量管理 · 资质与质检单据归档</div>
-                <div class="dept-desc">供应商资质证明、采购合同、质检报告与设备校准记录等非标扫描单据，一键数字化分类建档。</div>
+                <div class="dept-name">Supply Chain &amp; Quality · Credentials &amp; Inspection Logs</div>
+                <div class="dept-desc">Digitize supplier certificates, purchase orders, inspection reports, and calibration logs into structured archives in one automated pass.</div>
               </div>
             </div>
           </div>
@@ -2685,7 +2689,7 @@ html.export-mode {
       </div>
 
       <footer class="slide-meta">
-        <span class="meta-cn">推广复用 · 从 HR 场景走向企业级非标单据归档底座</span>
+        <span class="meta-cn">Scalability · From HR Onboarding to an Enterprise Document Archiving Backbone</span>
         <div class="meta-page"><span>11</span><span class="meta-dot"></span><span>12</span></div>
       </footer>
     </div>
@@ -2699,28 +2703,29 @@ html.export-mode {
       <header class="topbar">
         <div class="topbar-left">
           <span class="brand-pill inverted">PEPE YEUNG</span>
-          <span>HR 数字化与 AI 自动化作品集</span>
+          <span>HR Digitalization &amp; AI Automation Portfolio</span>
         </div>
-        <div class="topbar-pill">作品体验与交流</div>
+        <div class="topbar-pill">Try &amp; Connect</div>
       </header>
 
       <div class="scene-inner">
         <div class="closing-wrap">
           <div class="closing-left">
-            <div class="closing-quote reveal d1">“让技术干掉最枯燥的机械活，让 HR 去做更有创造力和温度的事！”</div>
-            <h1 class="closing-hero reveal d2">感谢浏览</h1>
+            <div class="closing-quote reveal d1">“Let automation kill the most repetitive busywork, so HR can focus on creativity and human connection.”</div>
+            <h1 class="closing-hero reveal d2">Thank You</h1>
             <div class="closing-sub reveal d3">
-              欢迎交流探讨 · HR 数字化与 AI 落地实践<br>
-              <span style="font-size:0.78em; font-weight:500; opacity:0.94;">作者：Pepe Yeung（杨天沛） · HR Automation Architect</span>
+              Always happy to connect · HR Digitalization &amp; Practical AI Automation<br>
+              <span style="font-size:0.78em; font-weight:500; opacity:0.94;">Created by Pepe Yeung · HR Automation Architect</span>
             </div>
 
             <div class="closing-actions reveal d4">
               <button type="button" class="btn-dl" id="openDownloadModal">
                 <span>↓</span>
-                <span>立即下载使用（脱敏版 Skill 技能包）</span>
+                <span>Download Desensitized Skill Bundle</span>
               </button>
-              <a class="btn-home" href="/pepe/projects/">← 返回作品集目录</a>
-              <a class="btn-home" href="#sec-1">↑ 回到顶部</a>
+              <a class="btn-home" id="linkBackHub" href="/pepe/projects/">← Back to Portfolio</a>
+              <a class="btn-home" id="linkZhCase" href="/pepe/ai-archive/cn/">中文版</a>
+              <a class="btn-home" href="#sec-1">↑ Back to Top</a>
             </div>
           </div>
 
@@ -2728,8 +2733,8 @@ html.export-mode {
             <div class="closing-stamp">
               <div class="closing-stamp-inner">
                 <div class="closing-stamp-num">2026</div>
-                <div class="closing-stamp-txt">AI 应用优秀案例</div>
-                <div class="closing-stamp-sub">157 个案例 · TOP 5</div>
+                <div class="closing-stamp-txt">Outstanding<br>AI Case</div>
+                <div class="closing-stamp-sub">TOP 5 OF 157</div>
               </div>
             </div>
           </div>
@@ -2737,7 +2742,7 @@ html.export-mode {
       </div>
 
       <footer class="slide-meta">
-        <span class="meta-cn">Pepe Yeung · 入职材料智能识别与电子档案归档助手</span>
+        <span class="meta-cn">Pepe Yeung · AI Onboarding Document Archive Assistant</span>
         <div class="meta-page"><span>12</span><span class="meta-dot"></span><span>12</span></div>
       </footer>
     </div>
@@ -2749,36 +2754,31 @@ html.export-mode {
 <div class="modal-backdrop" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-card">
     <div class="modal-head">
-      <span id="modalTitle">下载脱敏版 Skill 技能包</span>
-      <button type="button" class="modal-close" id="closeDownloadModal" aria-label="关闭弹窗">×</button>
+      <span id="modalTitle">Download Desensitized Skill Bundle</span>
+      <button type="button" class="modal-close" id="closeDownloadModal" aria-label="Close modal">×</button>
     </div>
     <div class="modal-body">
       <p class="modal-desc">
-        本技能包为 <strong>100% 个人原创脱敏公开版</strong>（<code>hr-archive-ai-assistant.zip</code>），内含完整 <code>SKILL.md</code>、36 类通用电子档案导入模板与 4 个可运行 Python 脚本。请输入提取密码下载：
+        This is the <strong>100% original, desensitized public package</strong> (<code>hr-archive-ai-assistant.zip</code>), including the full <code>SKILL.md</code>, a generic 36-category archive import template, and 4 runnable Python helper scripts. Enter the access password to download:
       </p>
+      <div class="modal-lang-note">
+        <strong>Language Note:</strong> The downloadable Skill package preserves the original Chinese operational prompts and taxonomy template — ready to run directly or adapt to English HR workflows.
+      </div>
       <form id="downloadForm" autocomplete="off">
         <div class="modal-input-row">
-          <input type="password" class="modal-input" id="dlPassword" placeholder="请输入提取密码" required>
-          <button type="submit" class="modal-submit" id="dlSubmit">验证并下载</button>
+          <input type="password" class="modal-input" id="dlPassword" placeholder="Enter access password" required>
+          <button type="submit" class="modal-submit" id="dlSubmit">Verify &amp; Download</button>
         </div>
       </form>
       <div class="modal-msg" id="dlMsg" role="status"></div>
       <div class="modal-footnote">
-        安全提示：线上部署时由服务端接口 <code>POST /api/pepe/ai-archive/download</code> 严格校验提取密码；不含任何公司内部数据、模板或账号凭据。
+        Security Note: When hosted online, passwords are strictly verified server-side via <code>POST /api/pepe/ai-archive/download</code>; zero confidential company records, templates, or credentials are included.
       </div>
     </div>
   </div>
 </div>
 
 <script>
-/* ===========================================
-   FULL-PAGE SCROLL SNAP PORTFOLIO CONTROLLER
-   - Desktop: CSS mandatory snap + one-wheel-per-page pager
-   - Trackpad inertia guard & overflow-safe tall-section edge check
-   - Top reading progress bar + animated hero scroll cue
-   - IntersectionObserver reveal & active dot tracking
-   - Keyboard: ArrowDown/Up, PageDown/Up, Space/Shift+Space, Home/End
-   =========================================== */
 function setupScrollExperience() {
     const scenes = Array.from(document.querySelectorAll('.scene'));
     const dots = Array.from(document.querySelectorAll('.side-dot-btn'));
@@ -2788,7 +2788,11 @@ function setupScrollExperience() {
     const backToTopLinks = Array.from(document.querySelectorAll('a[href="#sec-1"]'));
 
     const params = new URLSearchParams(window.location.search);
-    const isExport = params.get('export') === '1';
+    const onlySec = params.get('only');
+    const isExport = params.get('export') === '1' || Boolean(onlySec);
+    if (onlySec) {
+        document.body.setAttribute('data-only', onlySec);
+    }
     if (isExport) {
         document.documentElement.classList.add('export-mode');
         document.documentElement.style.scrollBehavior = 'auto';
@@ -2833,7 +2837,6 @@ function setupScrollExperience() {
         }
     };
 
-    // Observe scenes entering viewport for reveal animation
     if (!isExport && 'IntersectionObserver' in window) {
         const revealObs = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
@@ -2862,14 +2865,10 @@ function setupScrollExperience() {
         scenes.forEach((s) => s.classList.add('in-view'));
     }
 
-    // Side dot clicks -> unified pager
     dots.forEach((btn, i) => {
-        btn.addEventListener('click', () => {
-            goToSection(i);
-        });
+        btn.addEventListener('click', () => goToSection(i));
     });
 
-    // Hero scroll cue -> Section 2
     if (scrollCue) {
         scrollCue.addEventListener('click', (e) => {
             e.preventDefault();
@@ -2877,7 +2876,6 @@ function setupScrollExperience() {
         });
     }
 
-    // Back-to-top links -> Section 1
     backToTopLinks.forEach((link) => {
         link.addEventListener('click', (e) => {
             e.preventDefault();
@@ -2885,7 +2883,6 @@ function setupScrollExperience() {
         });
     });
 
-    // Desktop single-page wheel pager with trackpad inertia guard & overflow safety
     let wheelLocked = false;
     let minLockDone = false;
     let wheelIdle = true;
@@ -2929,7 +2926,6 @@ function setupScrollExperience() {
         goToSection(activeIdx + (e.deltaY > 0 ? 1 : -1));
     }, { passive: false });
 
-    // Keyboard chapter navigation
     document.addEventListener('keydown', (e) => {
         if (window.modalOpen || e.ctrlKey || e.metaKey || e.altKey) return;
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
@@ -2956,7 +2952,6 @@ function setupScrollExperience() {
     window.addEventListener('scroll', updateProgress, { passive: true });
     window.addEventListener('resize', updateProgress, { passive: true });
 
-    // Support direct #sec-N or #slide-N hash jumps (and ?sec=N for instant screenshot verification)
     const qSec = params.get('sec');
     const hm = window.location.hash.match(/^(?:#sec-|#slide-)(\d+)$/i);
     const secNum = qSec || (hm ? hm[1] : null);
@@ -2977,9 +2972,6 @@ function setupScrollExperience() {
     }
 }
 
-/* ===========================================
-   PASSWORD-GATED SKILL PACKAGE DOWNLOAD
-   =========================================== */
 function fnv1a32(str) {
     const bytes = new TextEncoder().encode(str);
     let h = 0x811c9dc5;
@@ -3033,27 +3025,27 @@ function setupDownloadModal() {
         e.preventDefault();
         const pwd = pwdInput.value.trim();
         if (!pwd) {
-            setMsg('请输入提取密码。', 'err');
+            setMsg('Please enter the access password.', 'err');
             return;
         }
 
         if (window.location.protocol === 'file:') {
             if (fnv1a32(pwd) === EXPECTED_LOCAL_HASH) {
                 const a = document.createElement('a');
-                a.href = './hr-archive-ai-assistant.zip';
+                a.href = '../hr-archive-ai-assistant.zip';
                 a.download = 'hr-archive-ai-assistant.zip';
                 document.body.appendChild(a);
                 a.click();
                 a.remove();
-                setMsg('验证通过！已开始下载本地脱敏技能包（部署上线后由服务端严格鉴权）。', 'ok');
+                setMsg('Verified! Downloading the local desensitized Skill bundle (verified server-side once published).', 'ok');
             } else {
-                setMsg('提取密码不正确，请核对后重试。', 'err');
+                setMsg('Incorrect password — please double-check and try again.', 'err');
             }
             return;
         }
 
         submitBtn.disabled = true;
-        setMsg('正在校验提取密码…', '');
+        setMsg('Verifying access password…', '');
         try {
             const resp = await fetch('/api/pepe/ai-archive/download', {
                 method: 'POST',
@@ -3061,11 +3053,11 @@ function setupDownloadModal() {
                 body: JSON.stringify({ password: pwd }),
             });
             if (resp.status === 403) {
-                setMsg('提取密码不正确，请核对后重试。', 'err');
+                setMsg('Incorrect password — please double-check and try again.', 'err');
                 return;
             }
             if (!resp.ok) {
-                setMsg('下载服务暂不可用，请稍后重试。', 'err');
+                setMsg('Download service is temporarily unavailable — please try again shortly.', 'err');
                 return;
             }
             const blob = await resp.blob();
@@ -3077,9 +3069,9 @@ function setupDownloadModal() {
             a.click();
             a.remove();
             setTimeout(() => URL.revokeObjectURL(url), 5000);
-            setMsg('验证通过！技能包下载已开始。', 'ok');
+            setMsg('Verified! Your Skill bundle download has started.', 'ok');
         } catch (err) {
-            setMsg('网络异常或下载接口尚未上线，请稍后重试。', 'err');
+            setMsg('Network error or download endpoint offline — please try again later.', 'err');
         } finally {
             submitBtn.disabled = false;
         }
@@ -3089,6 +3081,13 @@ function setupDownloadModal() {
     if (params.get('modal') === '1') {
         openModal();
     }
+}
+
+if (window.location.protocol === 'file:') {
+    const backHub = document.getElementById('linkBackHub');
+    if (backHub) backHub.href = '../../../../AI作品集目录/en/index.html';
+    const zhCase = document.getElementById('linkZhCase');
+    if (zhCase) zhCase.href = '../index.html';
 }
 
 setupScrollExperience();

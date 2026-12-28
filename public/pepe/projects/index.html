@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,16 +7,16 @@
 <title>Pepe Yeung — HR Automation &amp; AI Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,600&family=Noto+Sans+SC:wght@400;500;700&family=Young+Serif&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,600&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #F0C8A0;
     --bg-alt: #E8B88E;
     --light: #F7DEC6;
     --ink: #1A1A1A;
-    --font-display: 'Young Serif', 'ZCOOL KuaiLe', 'Noto Sans SC', Georgia, serif;
+    --font-display: 'Young Serif', Georgia, serif;
     --font-latin: 'Young Serif', Georgia, serif;
-    --font-body: 'Literata', 'Noto Sans SC', 'Microsoft YaHei', serif;
+    --font-body: 'Literata', Georgia, serif;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,7 +31,7 @@
     min-height: 100vh;
   }
 
-  /* Atmospheric Ghost Blobs (0.08 charcoal wallpaper) */
+  /* Atmospheric Ghost Blobs */
   .ghost-blob {
     position: fixed;
     background: var(--ink);
@@ -62,7 +62,7 @@
     padding: 0 clamp(22px, 4.5vw, 56px) 84px;
   }
 
-  /* ===== TOP BAR (No homepage link — clean standalone hub) ===== */
+  /* ===== TOP BAR (Standalone Hub — Zero Link to Homepage) ===== */
   .topbar {
     position: sticky;
     top: 0;
@@ -112,13 +112,13 @@
     font-family: var(--font-body);
     font-size: 11.5px;
     font-weight: 600;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
   }
 
   .nav-pills {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
   }
   .nav-link {
@@ -126,7 +126,7 @@
     color: var(--ink);
     font-size: 13.5px;
     font-weight: 600;
-    padding: 5px 12px;
+    padding: 5px 11px;
     border: 2px solid transparent;
     transition: all 0.15s ease;
   }
@@ -139,8 +139,17 @@
     color: var(--bg);
     border-color: var(--ink);
   }
+  .nav-link.lang-pill {
+    border: 2px solid var(--ink);
+    background: var(--light);
+    font-size: 12.5px;
+    padding: 4px 10px;
+  }
+  .nav-link.lang-pill:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
 
-  /* Hand-drawn full-width divider SVG */
   .hand-rule {
     width: 100%;
     height: 10px;
@@ -154,7 +163,7 @@
     margin: clamp(36px, 5.5vh, 58px) 0;
   }
 
-  /* ===== HERO SECTION (Zara Zhang Left-Text + Right-Illustration Ratio) ===== */
+  /* ===== HERO SECTION ===== */
   .hero {
     display: grid;
     grid-template-columns: 1.18fr 0.82fr;
@@ -165,7 +174,7 @@
   }
   .hero > *, .project-row > * { min-width: 0; }
   .hero-eyebrow {
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -188,27 +197,28 @@
     line-height: 0.98;
     letter-spacing: -0.02em;
   }
-  .hero-title-cn {
-    font-family: var(--font-display);
-    font-size: clamp(24px, 2.3vw, 32px);
+  .hero-title-sub {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: clamp(19px, 1.8vw, 25px);
     font-weight: 400;
-    line-height: 1.15;
+    line-height: 1.2;
+    opacity: 0.85;
   }
   .hero-sub {
-    font-size: clamp(15.5px, 1.25vw, 18.5px);
+    font-size: clamp(15.5px, 1.22vw, 18px);
     line-height: 1.72;
-    max-width: 560px;
+    max-width: 575px;
     margin-bottom: 22px;
   }
 
-  /* Inverted charcoal dual-award credential bar */
   .award-ribbon {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 13px;
     background: var(--ink);
     color: var(--bg);
-    padding: 11px 18px;
+    padding: 12px 18px;
     border: 3px solid var(--ink);
     position: relative;
     transform: rotate(-0.8deg);
@@ -236,16 +246,16 @@
     flex-shrink: 0;
   }
   .award-ribbon-text {
-    font-size: 13.5px;
-    line-height: 1.45;
+    font-size: 13px;
+    line-height: 1.48;
   }
   .award-ribbon-text strong {
-    font-weight: 700;
+    font-weight: 600;
     display: block;
-    font-size: 14.5px;
+    font-size: 14px;
+    margin-bottom: 2px;
   }
 
-  /* Right Custom Hand-Drawn Desk Illustration */
   .hero-illus-wrap {
     position: relative;
     display: flex;
@@ -270,7 +280,7 @@
     display: block;
   }
 
-  /* ===== PROJECT ROWS (Zara Zhang 2-Col Editorial Rhythm in Playful Style) ===== */
+  /* ===== PROJECT ROWS (2-Col Editorial Rhythm) ===== */
   .project-row {
     display: grid;
     grid-template-columns: 0.88fr 1.12fr;
@@ -286,7 +296,6 @@
     padding-top: 6px;
   }
 
-  /* Playful Step-Node Circle (Alternating Filled / Outlined) */
   .step-circle {
     width: 52px;
     height: 52px;
@@ -300,24 +309,17 @@
     font-weight: 400;
     margin-bottom: 18px;
   }
-  .step-circle.filled {
-    background: var(--ink);
-    color: var(--bg);
-  }
-  .step-circle.outlined {
-    background: var(--bg);
-    color: var(--ink);
-  }
+  .step-circle.filled { background: var(--ink); color: var(--bg); }
+  .step-circle.outlined { background: var(--bg); color: var(--ink); }
 
   .proj-title {
     font-family: var(--font-display);
-    font-size: clamp(25px, 2.55vw, 35px);
+    font-size: clamp(25px, 2.45vw, 34px);
     font-weight: 400;
-    line-height: 1.24;
+    line-height: 1.18;
     margin-bottom: 14px;
   }
 
-  /* Zara Star-Badge equivalent -> Playful Inverted Charcoal Award Tag */
   .proj-award-badge {
     display: inline-flex;
     align-items: center;
@@ -325,19 +327,20 @@
     background: var(--ink);
     color: var(--bg);
     padding: 7px 14px;
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 12.5px;
+    font-weight: 600;
     line-height: 1.3;
     margin-bottom: 18px;
+    flex-wrap: wrap;
   }
   .proj-award-badge .sub-rank {
     opacity: 0.82;
-    font-weight: 500;
+    font-weight: 400;
   }
 
   .proj-desc {
-    font-size: 15.5px;
-    line-height: 1.75;
+    font-size: 15px;
+    line-height: 1.72;
     margin-bottom: 18px;
   }
 
@@ -345,10 +348,10 @@
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 9px;
     margin-bottom: 24px;
-    font-size: 14px;
-    line-height: 1.62;
+    font-size: 13.8px;
+    line-height: 1.6;
   }
   .proj-highlights li {
     position: relative;
@@ -360,14 +363,13 @@
     left: 0;
     top: 0;
     font-family: var(--font-latin);
-    font-weight: 800;
+    font-weight: 400;
   }
 
-  /* Underlined Editorial Action CTA (echoing Zara's "see it on GitHub ↗") */
   .proj-cta-group {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
     flex-wrap: wrap;
   }
   .proj-cta {
@@ -379,8 +381,8 @@
     color: var(--bg);
     border: 2.5px solid var(--ink);
     padding: 10px 18px;
-    font-size: 14.5px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 600;
     position: relative;
     transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease;
   }
@@ -399,24 +401,22 @@
     color: var(--ink);
     transform: translate(-1px, -1px);
   }
-  .proj-cta:hover::before {
-    transform: translate(7px, 7px);
-  }
+  .proj-cta:hover::before { transform: translate(7px, 7px); }
   .proj-meta-note {
     font-size: 12.5px;
     font-weight: 600;
     opacity: 0.78;
   }
 
-  /* ===== RIGHT COLUMN: PLAYFUL ROUGH-BOX SHOWCASE CARD (Zara's Launch Card) ===== */
+  /* ===== RIGHT COLUMN: SHOWCASE CARD ===== */
   .proj-right {
     display: flex;
     flex-direction: column;
   }
   .card-eyebrow {
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     margin-bottom: 10px;
     display: flex;
@@ -473,8 +473,8 @@
     flex-shrink: 0;
   }
   .rc-author-name {
-    font-weight: 700;
-    font-size: 13.5px;
+    font-weight: 600;
+    font-size: 13px;
     line-height: 1.25;
   }
   .rc-author-sub {
@@ -486,17 +486,16 @@
     background: var(--bg);
     padding: 3px 9px;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     white-space: nowrap;
   }
 
   .rc-lead {
-    font-size: 14px;
+    font-size: 13.8px;
     line-height: 1.62;
     margin-bottom: 14px;
   }
 
-  /* Clickable 16:9 Live Preview Window */
   .preview-link {
     display: block;
     position: relative;
@@ -521,9 +520,9 @@
     background: var(--ink);
     color: var(--bg);
     padding: 5px 10px;
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
   }
   .preview-open-badge {
     position: absolute;
@@ -533,8 +532,8 @@
     color: var(--ink);
     border: 2px solid var(--ink);
     padding: 4px 10px;
-    font-size: 11.5px;
-    font-weight: 700;
+    font-size: 11px;
+    font-weight: 600;
     transition: background 0.15s ease, color 0.15s ease;
   }
   .preview-link:hover .preview-open-badge {
@@ -542,7 +541,6 @@
     color: var(--bg);
   }
 
-  /* Bottom Metric Strip inside Showcase Card */
   .rc-footer {
     display: flex;
     align-items: center;
@@ -567,7 +565,7 @@
   }
   .rc-foot-link {
     color: var(--ink);
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
     border-bottom: 2px solid var(--ink);
     padding-bottom: 1px;
@@ -599,8 +597,8 @@
     border: 2.5px solid var(--ink);
     background: var(--light);
     padding: 8px 14px;
-    font-size: 12px;
-    font-weight: 700;
+    font-size: 11.5px;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     white-space: nowrap;
@@ -608,9 +606,7 @@
 
   /* ===== RESPONSIVE ===== */
   @media (max-width: 860px) {
-    .hero, .project-row {
-      grid-template-columns: 1fr;
-    }
+    .hero, .project-row { grid-template-columns: 1fr; }
     .hero-illus-wrap {
       order: -1;
       max-width: 280px;
@@ -621,14 +617,14 @@
   @media (max-width: 640px) {
     .page-wrap { padding: 0 18px 64px; }
     .hero { padding: 24px 0 12px; }
-    .hero-title { font-size: 40px; }
-    .hero-title-cn { font-size: 22px; }
+    .hero-title { font-size: 42px; }
+    .hero-title-sub { font-size: 18px; }
     .award-ribbon { width: 100%; transform: none; padding: 10px 12px; }
     .award-ribbon::before { transform: translate(4px, 4px); }
     .rough-card { padding: 14px; }
     .rough-card::before { transform: translate(5px, 5px); }
-    .proj-award-badge { font-size: 12px; padding: 6px 10px; flex-wrap: wrap; }
-    .footer-status { white-space: normal; font-size: 11.5px; }
+    .proj-award-badge { font-size: 12px; padding: 6px 10px; }
+    .footer-status { white-space: normal; font-size: 11px; }
   }
 </style>
 </head>
@@ -639,7 +635,7 @@
 
   <div class="page-wrap">
 
-    <!-- MINIMAL STANDALONE TOPBAR (Zero link to homepage) -->
+    <!-- MINIMAL STANDALONE TOPBAR (Zero link to personal homepage) -->
     <header class="topbar">
       <div class="topbar-inner">
         <div class="brand">
@@ -647,10 +643,11 @@
           <span class="brand-name">Pepe Yeung</span>
           <span class="brand-tag">HR Automation &amp; AI Portfolio</span>
         </div>
-        <nav class="nav-pills" aria-label="作品目录导航">
+        <nav class="nav-pills" aria-label="Portfolio navigation">
           <a class="nav-link active-pill" href="#top">projects</a>
-          <a class="nav-link" href="#case-01">01 归档助手</a>
-          <a class="nav-link" href="#case-02">02 架构图引擎</a>
+          <a class="nav-link" href="#case-01">01 Archive AI</a>
+          <a class="nav-link" href="#case-02">02 Org Chart Engine</a>
+          <a class="nav-link lang-pill" id="link-zh-version" href="/pepe/projects/cn/" title="Switch to Chinese edition">中文</a>
         </nav>
       </div>
       <svg class="hand-rule" viewBox="0 0 1200 10" preserveAspectRatio="none" fill="none" aria-hidden="true">
@@ -670,33 +667,31 @@
 
         <div class="hero-title-row">
           <h1 class="hero-title">projects</h1>
-          <span class="hero-title-cn">HR 自动化与 AI 作品集</span>
+          <span class="hero-title-sub">built from real People Ops workflows</span>
         </div>
 
         <p class="hero-sub">
-          从真实业务一线长出来的 HR 自动化、RPA 与 AI 提效工具。不堆概念，专注把高频、繁琐、易出错的组织与人力工作流，做成零门槛、开箱即用的真实生产力产品。
+          Practical HR automation, RPA, and AI tools born on the frontline of enterprise People Operations. No buzzwords — just zero-code, production-ready products that eliminate high-frequency, error-prone busywork.
         </p>
 
         <div class="award-ribbon">
           <span class="award-star">★</span>
           <div class="award-ribbon-text">
-            <strong>华大基因（华大股份）2026「百川汇智 · 全员 AI 行动」全司唯一双奖得主</strong>
-            <span>全司 157 个提报案例 · 同时斩获「AI 应用优秀案例（Top 5）」与「最佳员工赋能奖（仅 2 席）」</span>
+            <strong>Sole Dual-Award Winner · BGI Genomics 2026 All-Hands AI Innovation Awards</strong>
+            <span>Out of 157 company-wide entries · Won both "Outstanding AI Case (Top 5)" &amp; "Best Employee Empowerment (2 of 157)"</span>
           </div>
         </div>
       </div>
 
-      <!-- Custom Playful Monochrome Hand-Drawn Desk Illustration -->
+      <!-- Custom Hand-Drawn Monochrome Desk Illustration -->
       <div class="hero-illus-wrap" aria-hidden="true">
         <div class="illus-halo"></div>
         <svg class="desk-svg" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Sparkles & doodle accents -->
           <path d="M52 54 L55 64 L65 67 L55 70 L52 80 L49 70 L39 67 L49 64 Z" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
           <path d="M336 42 L338 50 L346 52 L338 54 L336 62 L334 54 L326 52 L334 50 Z" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
           <circle cx="96" cy="40" r="4" stroke="#1A1A1A" stroke-width="2"/>
           <path d="M294 26 Q304 16 314 26 T334 24" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
 
-          <!-- Floating archived doc card (left-top) -->
           <g transform="rotate(-8 92 104)">
             <rect x="52" y="76" width="76" height="54" fill="#F0C8A0" stroke="#1A1A1A" stroke-width="2.5"/>
             <line x1="62" y1="92" x2="114" y2="92" stroke="#1A1A1A" stroke-width="2"/>
@@ -705,15 +700,12 @@
             <line x1="87" y1="117" x2="112" y2="117" stroke="#1A1A1A" stroke-width="2"/>
           </g>
 
-          <!-- Floating paper plane / arrow (right-top) -->
           <path d="M286 72 L344 58 L314 96 L306 81 Z" fill="#F7DEC6" stroke="#1A1A1A" stroke-width="2.3" stroke-linejoin="round"/>
           <path d="M286 72 L344 58 L306 81" stroke="#1A1A1A" stroke-width="2"/>
           <path d="M262 92 Q276 84 286 80" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
 
-          <!-- Main Monitor -->
           <rect x="114" y="64" width="176" height="122" fill="#F7DEC6" stroke="#1A1A1A" stroke-width="3"/>
           <rect x="123" y="73" width="158" height="96" fill="#F0C8A0" stroke="#1A1A1A" stroke-width="2"/>
-          <!-- Mini Org Chart drawn inside monitor -->
           <rect x="174" y="84" width="56" height="18" fill="#1A1A1A"/>
           <line x1="202" y1="102" x2="202" y2="116" stroke="#1A1A1A" stroke-width="2"/>
           <line x1="150" y1="116" x2="254" y2="116" stroke="#1A1A1A" stroke-width="2"/>
@@ -724,28 +716,22 @@
           <rect x="186" y="128" width="32" height="24" fill="#E8B88E" stroke="#1A1A1A" stroke-width="2"/>
           <rect x="238" y="128" width="32" height="24" fill="#F7DEC6" stroke="#1A1A1A" stroke-width="2"/>
 
-          <!-- Monitor Stand -->
           <path d="M188 186 L182 214 L222 214 L216 186 Z" fill="#E8B88E" stroke="#1A1A1A" stroke-width="2.5" stroke-linejoin="round"/>
           <line x1="164" y1="214" x2="240" y2="214" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
 
-          <!-- Left Side: Desk Lamp -->
           <path d="M58 214 L88 214 L82 204 L64 204 Z" fill="#1A1A1A"/>
           <path d="M73 204 L64 162 L92 146" stroke="#1A1A1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M88 136 L108 154 L96 164 L82 148 Z" fill="#E8B88E" stroke="#1A1A1A" stroke-width="2.3" stroke-linejoin="round"/>
 
-          <!-- Right Side: Coffee Mug with Steam -->
           <rect x="304" y="178" width="32" height="36" fill="#F7DEC6" stroke="#1A1A1A" stroke-width="2.5"/>
           <path d="M336 186 C348 186 348 204 336 204" stroke="#1A1A1A" stroke-width="2.5" fill="none"/>
           <path d="M314 170 Q311 162 316 156" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
           <path d="M325 168 Q322 160 327 154" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
 
-          <!-- Desk Surface & Legs -->
           <rect x="34" y="214" width="332" height="14" fill="#1A1A1A"/>
           <line x1="58" y1="228" x2="58" y2="274" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
           <line x1="342" y1="228" x2="342" y2="274" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
-          <!-- Keyboard on desk -->
           <rect x="148" y="206" width="108" height="8" fill="#F7DEC6" stroke="#1A1A1A" stroke-width="2"/>
-          <!-- Floor sketch lines -->
           <line x1="22" y1="274" x2="378" y2="274" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
         </svg>
       </div>
@@ -756,31 +742,31 @@
     </svg>
 
     <!-- =========================================================
-         PROJECT 01: AI 入职材料智能归档助手
+         PROJECT 01: AI Onboarding Document Archive Assistant
     ========================================================== -->
     <article class="project-row" id="case-01">
       <div class="proj-left">
         <div class="step-circle filled">01</div>
-        <h2 class="proj-title">AI 入职材料智能归档助手</h2>
+        <h2 class="proj-title">AI Onboarding Document Archive Assistant</h2>
 
         <div class="proj-award-badge">
-          <span>★ 华大基因 · AI 应用优秀案例</span>
-          <span class="sub-rank">（Top 5 / 157）</span>
+          <span>★ BGI Genomics · Outstanding AI Case</span>
+          <span class="sub-rank">(Top 5 of 157)</span>
         </div>
 
         <p class="proj-desc">
-          面向高频入职的纸质扫描件与邮箱补交材料归档场景，打通扫描仪目录与邮件附件，自动辨认潦草手写姓名及近 60 类中英文材料，按规范重命名并生成配套系统导入台账。
+          Automates high-volume new-hire paper scanning and email straggler collection — deciphering messy cursive signatures and ~60 bilingual document types, renaming files to spec, and auto-filling bulk archive import spreadsheets.
         </p>
 
         <ul class="proj-highlights">
-          <li>每周两班定时交付（周三 10:00 扫描件归档 + 周五 16:00 邮箱补交兜底）</li>
-          <li>“打印体翻查 + 同人多档交叉 + 手机号反查”纠偏，两轮交叉质检拦截混扫/错题</li>
-          <li>单周人工耗时从 <strong>6.5 小时压缩至 15 分钟</strong>，零代码门槛全员可复用</li>
+          <li>Two weekly autopilot runs: Wed 10:00 AM paper scan batch + Fri 4:00 PM email follow-up sweep</li>
+          <li>Cross-document &amp; phone-number rescue for illegible handwriting, plus 2-round QA blocking mis-scans</li>
+          <li>Slashes weekly manual filing from <strong>6.5 hours down to ~15 minutes</strong> with zero coding required</li>
         </ul>
 
         <div class="proj-cta-group">
-          <a class="proj-cta" data-case="1" href="/pepe/ai-archive/" target="_blank" rel="noopener">进入完整案例展示 ↗</a>
-          <span class="proj-meta-note">独立脱敏页面 · 附受控 Skill 体验包</span>
+          <a class="proj-cta" data-case="1" href="/pepe/ai-archive/" target="_blank" rel="noopener">View Full Case Study ↗</a>
+          <span class="proj-meta-note">Desensitized showcase · Includes password-gated Skill pack</span>
         </div>
       </div>
 
@@ -795,29 +781,29 @@
             <div class="rc-author">
               <span class="rc-avatar">01</span>
               <div>
-                <div class="rc-author-name">华大股份「百川汇智 · 全员 AI 行动」</div>
-                <div class="rc-author-sub">终评路演获奖作品 · 157 个案例 Top 5</div>
+                <div class="rc-author-name">BGI Genomics · 2026 All-Hands AI Innovation Awards</div>
+                <div class="rc-author-sub">Finals Roadshow Winner · Top 5 of 157 Entries</div>
               </div>
             </div>
-            <span class="rc-chip">独立脱敏版</span>
+            <span class="rc-chip">Desensitized</span>
           </div>
 
           <p class="rc-lead">
-            把每周三面对 130 份乱码扫描件的 6.5 小时枯燥手工，改造成“两班自动交付 + 两轮交叉质检 + 人工 15 分钟确认放行”的零代码 AI 归档流水线。
+            Turns a grueling 6.5-hour Wednesday chore across 130 cryptic timestamp PDFs into a zero-code pipeline: twice-weekly autopilot runs, 2-round cross-QA, and a ~15-minute human sign-off.
           </p>
 
-          <a class="preview-link" data-case="1" href="/pepe/ai-archive/" target="_blank" rel="noopener" aria-label="打开 AI 入职材料智能归档助手完整案例">
-            <img src="assets/case01-preview.png" alt="AI 入职材料智能归档助手脱敏案例封面预览">
-            <span class="preview-open-badge">打开完整案例 ↗</span>
-            <span class="preview-tag">12 屏完整案例 + 密码提取脱敏 Skill</span>
+          <a class="preview-link" data-case="1" href="/pepe/ai-archive/" target="_blank" rel="noopener" aria-label="Open AI Onboarding Document Archive Assistant full case study">
+            <img src="assets/case01-en-preview.png" alt="AI Onboarding Document Archive Assistant English cover preview">
+            <span class="preview-open-badge">Open Case Study ↗</span>
+            <span class="preview-tag">12-Screen Deck + Password-Gated Skill Bundle</span>
           </a>
 
           <div class="rc-footer">
             <div class="rc-metrics">
-              <span><strong>6.5h → 15min</strong> 周人工耗时</span>
-              <span><strong>2 轮</strong> 交叉质检 0 误删</span>
+              <span><strong>6.5h → 15m</strong> Weekly Effort</span>
+              <span><strong>2-Round</strong> QA · Zero Collateral Deletes</span>
             </div>
-            <a class="rc-foot-link" data-case="1" href="/pepe/ai-archive/" target="_blank" rel="noopener">查看案例 ↗</a>
+            <a class="rc-foot-link" data-case="1" href="/pepe/ai-archive/" target="_blank" rel="noopener">Explore Case ↗</a>
           </div>
         </div>
       </div>
@@ -828,31 +814,31 @@
     </svg>
 
     <!-- =========================================================
-         PROJECT 02: 多级组织全景看板与架构图自动化生成器
+         PROJECT 02: Multi-Tier Org Chart & Panorama Generator
     ========================================================== -->
     <article class="project-row" id="case-02">
       <div class="proj-left">
         <div class="step-circle outlined">02</div>
-        <h2 class="proj-title">多级组织全景看板与架构图自动化生成器</h2>
+        <h2 class="proj-title">Multi-Tier Org Chart &amp; Panorama Generator</h2>
 
         <div class="proj-award-badge">
-          <span>★ 华大基因 · 最佳员工赋能奖</span>
-          <span class="sub-rank">（仅 2 席 / 157）</span>
+          <span>★ BGI Genomics · Best Employee Empowerment</span>
+          <span class="sub-rank">(2 of 157)</span>
         </div>
 
         <p class="proj-desc">
-          针对大型企业组织调整频繁、HR 系统二开动辄 ￥10 万元+ 且手工 PPT 拖框画线极易出错的痛点，仅用 3 个人天自研纯前端弹性排版引擎，导入一份底表 3 秒生成单部门架构树、多中心全景合并页及原生矢量可编辑 16:9 PPTX。
+          Built in just 3 man-days to bypass $14K+ (¥100K+) HRIS customizations and fragile manual PowerPoint box-dragging. Drop in one structured spreadsheet to render single-hub trees, multi-hub panoramas, and native editable vector 16:9 PPTX decks in 3 seconds.
         </p>
 
         <ul class="proj-highlights">
-          <li><strong>3 个人天敏捷自研</strong>替代 ￥10 万+ 外部定制开发；50 部门月度盘点<strong>年省 150 小时</strong></li>
-          <li>超 12 个下级部门自动双排折行、4 档动态缩字、SVG 像素级正交连线</li>
-          <li>作品页内置<strong>在线真机互动沙盒</strong>：可现场改虚拟 Excel、拖拽投喂并下载真矢量 PPTX</li>
+          <li><strong>3 man-days in-house build</strong> replacing $14K+ vendor dev; saves <strong>150 hours/year</strong> across 50 monthly charts</li>
+          <li>Auto 2-row wrap (&gt;12 units), 4-tier dynamic type scaling, and pixel-accurate orthogonal SVG lines</li>
+          <li>Includes a <strong>live browser sandbox</strong>: edit virtual Excel cells, drag-and-drop, and download real vector PPTX</li>
         </ul>
 
         <div class="proj-cta-group">
-          <a class="proj-cta" data-case="2" href="/pepe/org-chart/" target="_blank" rel="noopener">进入案例 + 在线沙盒 ↗</a>
-          <span class="proj-meta-note">独立脱敏页面 · 支持现场改表试跑</span>
+          <a class="proj-cta" data-case="2" href="/pepe/org-chart/" target="_blank" rel="noopener">Open Case + Live Sandbox ↗</a>
+          <span class="proj-meta-note">Desensitized demo · Try live cell edits &amp; PPTX export</span>
         </div>
       </div>
 
@@ -867,29 +853,29 @@
             <div class="rc-author">
               <span class="rc-avatar">02</span>
               <div>
-                <div class="rc-author-name">华大股份「百川汇智 · 全员 AI 行动」</div>
-                <div class="rc-author-sub">年度专项大奖 · 全司 157 个案例仅 2 席</div>
+                <div class="rc-author-name">BGI Genomics · 2026 All-Hands AI Innovation Awards</div>
+                <div class="rc-author-sub">Special Recognition · Only 2 Winners of 157 Entries</div>
               </div>
             </div>
-            <span class="rc-chip">内置在线沙盒</span>
+            <span class="rc-chip">Live Sandbox</span>
           </div>
 
           <p class="rc-lead">
-            无需下载安装：点进案例第 4 屏，任选 3 套虚拟公司表格在线改几格数据，保存后拖进生成器，3 秒看实时生成的商务蓝架构图并下载原生矢量可编辑 PPTX。
+            Zero install required: jump to Screen 04, edit any cell across 3 fictional company presets, drag the virtual .xlsx file into the engine, and export a real native editable PowerPoint deck in 3 seconds.
           </p>
 
-          <a class="preview-link" data-case="2" href="/pepe/org-chart/" target="_blank" rel="noopener" aria-label="打开多级组织全景看板与架构图自动化生成器完整案例与在线沙盒">
-            <img src="assets/case02-preview.png" alt="多级组织全景看板与架构图自动化生成器在线互动沙盒预览">
-            <span class="preview-open-badge">进入沙盒试跑 ↗</span>
-            <span class="preview-tag">7 屏案例 + 在线改表拖拽 3 秒导矢量 PPTX</span>
+          <a class="preview-link" data-case="2" href="/pepe/org-chart/" target="_blank" rel="noopener" aria-label="Open Multi-Tier Org Chart and Panorama Generator case study and live sandbox">
+            <img src="assets/case02-en-preview.png" alt="Multi-Tier Org Chart and Panorama Generator live English sandbox preview">
+            <span class="preview-open-badge">Launch Sandbox ↗</span>
+            <span class="preview-tag">7-Screen Case + Live Virtual Excel → Vector PPTX</span>
           </a>
 
           <div class="rc-footer">
             <div class="rc-metrics">
-              <span><strong>3 人天</strong> vs ￥10万+二开</span>
-              <span><strong>150h / 年</strong> 人工释放</span>
+              <span><strong>3 Man-Days</strong> vs $14K+ Dev</span>
+              <span><strong>150 hrs / yr</strong> Labor Saved</span>
             </div>
-            <a class="rc-foot-link" data-case="2" href="/pepe/org-chart/" target="_blank" rel="noopener">打开沙盒 ↗</a>
+            <a class="rc-foot-link" data-case="2" href="/pepe/org-chart/" target="_blank" rel="noopener">Try Live Demo ↗</a>
           </div>
         </div>
       </div>
@@ -906,30 +892,33 @@
           <path d="M17 3 L19.5 13.5 L30 16 L19.5 19 L17 30 L14.5 19 L4 16 L14.5 13.5 Z" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
         </svg>
         <p class="footer-note">
-          <strong>脱敏与隐私说明：</strong>本作品集目录页仅用于展示个人真实获奖履历；点击进入各子作品页及在线互动沙盒后，内容与数据均已做独立脱敏处理，不含原公司任何涉密信息。本目录页已启用防搜索引擎收录保护。
+          <strong>Privacy &amp; Desensitization Note:</strong> This directory highlights verified personal award credentials. Each linked case study and live interactive sandbox is independently desensitized using fictional demonstration data — zero confidential employer records are exposed. Search-engine indexing is disabled.
         </p>
       </div>
-      <div class="footer-status">More Automation &amp; AI Works Coming Soon · 持续更新</div>
+      <div class="footer-status">More RPA &amp; AI Works Coming Soon</div>
     </footer>
 
   </div>
 
 <script>
-  // Smart dual-mode links: works seamlessly BOTH on local file:// preview AND on www.pepeyuan.com/pepe/projects
   (function () {
     const isLocalFile = location.protocol === 'file:';
     const ROUTES = {
       '1': isLocalFile
-        ? '../入职材料扫描/股份AI大赛参赛/脱敏版/index.html'
+        ? '../../入职材料扫描/股份AI大赛参赛/脱敏版/en/index.html'
         : '/pepe/ai-archive/',
       '2': isLocalFile
-        ? '../O3-O4组织情况概览APP/脱敏版/index.html'
+        ? '../../O3-O4组织情况概览APP/脱敏版/en/index.html'
         : '/pepe/org-chart/'
     };
     document.querySelectorAll('[data-case]').forEach(function (a) {
       const id = a.getAttribute('data-case');
       if (ROUTES[id]) a.setAttribute('href', ROUTES[id]);
     });
+    if (isLocalFile) {
+      const zh = document.getElementById('link-zh-version');
+      if (zh) zh.setAttribute('href', '../index.html');
+    }
   })();
 </script>
 </body>
