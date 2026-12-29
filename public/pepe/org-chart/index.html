@@ -67,7 +67,7 @@ window.__loadPptxFallback = function() {
   body[data-only="5"] #s5,
   body[data-only="6"] #s6,
   body[data-only="7"] #s7 { display: flex !important; }
-  body[data-only] { overflow: hidden; }
+  body[data-only] { overflow-x: hidden; overflow-y: auto; }
 
   /* ===== PERSISTENT PORTFOLIO CHROME ===== */
   .progress-track {
@@ -156,12 +156,19 @@ window.__loadPptxFallback = function() {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: clamp(24px, 3.2vh, 38px) clamp(38px, 4.4vw, 66px) clamp(20px, 2.6vh, 30px);
+    padding: clamp(22px, 2.8vh, 36px) clamp(38px, 4.4vw, 66px) clamp(18px, 2.2vh, 28px);
     background:
       radial-gradient(120% 90% at 20% 10%, rgba(255, 255, 255, 0.22), transparent 60%),
       radial-gradient(140% 100% at 80% 95%, rgba(0, 0, 0, 0.06), transparent 55%),
       var(--paper);
-    overflow: hidden;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+  .slide-body {
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(12px, 1.5vh, 18px);
   }
   .slide::before {
     content: "";
@@ -182,6 +189,7 @@ window.__loadPptxFallback = function() {
       radial-gradient(80% 80% at 15% 85%, rgba(239, 229, 106, 0.08), transparent 55%),
       var(--ink-deep);
     color: var(--paper);
+    overflow: clip;
   }
   .slide-ink::before {
     opacity: 0.22;
@@ -194,7 +202,7 @@ window.__loadPptxFallback = function() {
     align-items: center;
     justify-content: space-between;
     font-family: var(--font-mono);
-    font-size: clamp(11px, 0.92vw, 13.5px);
+    font-size: clamp(11.5px, 0.92vw, 13.5px);
     font-weight: 500;
     letter-spacing: 0.11em;
     text-transform: uppercase;
@@ -211,11 +219,11 @@ window.__loadPptxFallback = function() {
     align-items: center;
     justify-content: space-between;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: clamp(11px, 0.84vw, 12.5px);
     font-weight: 500;
     letter-spacing: 0.13em;
     text-transform: uppercase;
-    opacity: 0.68;
+    opacity: 0.72;
     flex-shrink: 0;
     margin-top: 10px;
   }
@@ -227,7 +235,7 @@ window.__loadPptxFallback = function() {
     border: 1.5px solid var(--ink);
     border-radius: 4px;
     box-shadow: 5px 6px 0 0 var(--ink);
-    padding: clamp(15px, 1.9vh, 22px) clamp(17px, 1.9vw, 24px);
+    padding: clamp(16px, 1.9vh, 22px) clamp(18px, 1.9vw, 24px);
   }
   .pinned-card.alt { background: var(--paper-2); }
   .pinned-card.alt2 { background: var(--paper-extra); transform: rotate(0.7deg); }
@@ -354,18 +362,18 @@ window.__loadPptxFallback = function() {
     justify-content: space-between;
     align-items: flex-end;
     gap: 18px;
-    margin: 6px 0 clamp(12px, 1.6vh, 18px);
+    margin: 2px 0 clamp(6px, 1vh, 12px);
     flex-shrink: 0;
   }
   .sec-title {
     font-family: var(--font-display);
-    font-size: clamp(22px, 2.25vw, 35px);
+    font-size: clamp(26px, 2.5vw, 40px);
     font-weight: 700;
-    line-height: 1.14;
+    line-height: 1.12;
     letter-spacing: -0.025em;
   }
   .sec-head .scribble {
-    font-size: clamp(19px, 1.5vw, 23px) !important;
+    font-size: clamp(20px, 1.55vw, 24px) !important;
     white-space: nowrap;
     flex-shrink: 0;
   }
@@ -373,24 +381,24 @@ window.__loadPptxFallback = function() {
   /* ===== SCREEN 01: COVER ===== */
   .cover-grid {
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: clamp(24px, 3vw, 44px);
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: clamp(22px, 2.8vw, 42px);
     align-items: center;
     margin: auto 0;
   }
   .cover-title {
     font-family: var(--font-display);
-    font-size: clamp(32px, 3.7vw, 54px);
+    font-size: clamp(36px, 4.2vw, 64px);
     font-weight: 700;
-    line-height: 1.08;
+    line-height: 1.06;
     letter-spacing: -0.03em;
-    margin: 14px 0 14px;
+    margin: 12px 0 12px;
   }
   .cover-lead {
-    font-size: clamp(14px, 1.08vw, 16.5px);
-    line-height: 1.62;
-    max-width: 580px;
-    margin-bottom: 14px;
+    font-size: clamp(14.5px, 1.06vw, 16.5px);
+    line-height: 1.6;
+    max-width: 590px;
+    margin-bottom: 12px;
   }
   .cover-actions {
     display: flex;
@@ -424,58 +432,57 @@ window.__loadPptxFallback = function() {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: clamp(14px, 1.8vw, 24px);
-    margin-top: clamp(10px, 1.6vh, 18px);
-    margin-bottom: 4px;
+    margin-top: clamp(10px, 1.4vh, 16px);
+    margin-bottom: 2px;
     flex-shrink: 0;
   }
   .note-mini .note-tag {
     font-family: var(--font-mono);
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.13em;
     text-transform: uppercase;
-    opacity: 0.72;
+    opacity: 0.76;
     margin-bottom: 4px;
   }
   .note-mini h3 {
-    font-size: clamp(18px, 1.58vw, 23px);
+    font-size: clamp(19px, 1.55vw, 25px);
     font-weight: 700;
-    margin-bottom: 4px;
+    margin-bottom: 5px;
     line-height: 1.18;
     letter-spacing: -0.02em;
   }
   .note-mini p {
-    font-size: clamp(12px, 0.92vw, 14px);
-    line-height: 1.46;
+    font-size: clamp(14.5px, 1.02vw, 15.5px);
+    line-height: 1.55;
   }
 
   /* ===== SCREEN 02: DOUBLE DILEMMA ===== */
   .table-card {
     padding: 0;
     overflow: visible;
-    margin-bottom: clamp(14px, 2vh, 22px);
   }
   .table-clip {
-    overflow: hidden;
+    overflow-x: auto;
     border-radius: 3px;
   }
   .cmp-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: clamp(12px, 0.95vw, 14.5px);
+    font-size: clamp(14.5px, 1.02vw, 15.8px);
   }
   .cmp-table th, .cmp-table td {
-    padding: clamp(9px, 1.2vh, 13px) clamp(11px, 1.25vw, 16px);
+    padding: clamp(9px, 1.1vh, 12px) clamp(12px, 1.25vw, 16px);
     text-align: left;
     border-bottom: 1.5px solid rgba(31, 58, 138, 0.4);
     border-right: 1.5px solid rgba(31, 58, 138, 0.4);
-    line-height: 1.38;
+    line-height: 1.5;
   }
   .cmp-table th:last-child, .cmp-table td:last-child { border-right: none; }
   .cmp-table tr:last-child td { border-bottom: none; }
   .cmp-table thead th {
     background: var(--paper-2);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 11.5px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
@@ -487,74 +494,130 @@ window.__loadPptxFallback = function() {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: clamp(18px, 2.2vw, 28px);
-    flex: 1;
-    min-height: 0;
-    margin-bottom: 4px;
+    align-items: stretch;
   }
   .pain-card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
   }
   .pain-big {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(28px, 2.65vw, 40px);
+    font-size: clamp(24px, 2.3vw, 34px);
     font-weight: 700;
-    line-height: 1.06;
+    line-height: 1.08;
     letter-spacing: -0.025em;
-    margin: 6px 0 10px;
+    margin: 5px 0 8px;
   }
   .pain-list {
     padding-left: 18px;
-    font-size: clamp(12.5px, 0.94vw, 14.5px);
+    font-size: clamp(14.5px, 1.02vw, 16px);
     line-height: 1.58;
   }
-  .pain-list li { margin-bottom: 5px; }
+  .pain-list li { margin-bottom: 6px; }
 
   /* ===== SCREEN 03: CORE ENGINE MECHANICS ===== */
   .engine-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: clamp(16px, 2vw, 24px);
-    flex: 1;
-    min-height: 0;
-    margin-bottom: 4px;
+    gap: clamp(14px, 1.8vw, 22px);
+    align-items: stretch;
   }
   .engine-card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    padding: clamp(13px, 1.5vh, 19px) clamp(16px, 1.7vw, 22px);
   }
   .step-num-script {
     font-family: 'Caveat', cursive;
-    font-size: clamp(42px, 3.6vw, 54px);
+    font-size: clamp(36px, 3vw, 48px);
     font-weight: 700;
-    line-height: 0.84;
-    margin-bottom: 8px;
+    line-height: 0.82;
+    margin-bottom: 5px;
   }
   .engine-card h3 {
-    font-size: clamp(17.5px, 1.48vw, 22px);
+    font-size: clamp(19px, 1.55vw, 25px);
     font-weight: 700;
     letter-spacing: -0.02em;
-    margin-bottom: 7px;
+    line-height: 1.15;
+    margin-bottom: 6px;
   }
   .engine-card p {
-    font-size: clamp(12.5px, 0.93vw, 14px);
+    font-size: clamp(14.5px, 1.02vw, 15.8px);
     line-height: 1.52;
-    margin-bottom: 9px;
+    margin-bottom: 8px;
   }
   .engine-bullets {
     padding-left: 18px;
-    font-size: clamp(12px, 0.9vw, 13.5px);
-    line-height: 1.55;
+    font-size: clamp(14.5px, 0.98vw, 15.3px);
+    line-height: 1.5;
+    margin-bottom: 10px;
   }
-  .engine-bullets li { margin-bottom: 5px; }
+  .engine-bullets li { margin-bottom: 4px; }
+  .engine-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 2px;
+  }
+  .spec-chip {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border: 1.5px solid rgba(31, 58, 138, 0.55);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.6);
+  }
   .card-margin-foot {
     margin-top: 10px;
-    padding-top: 9px;
+    padding-top: 8px;
     border-top: 1.5px dashed rgba(31, 58, 138, 0.42);
-    font-size: clamp(19px, 1.48vw, 23px);
+    font-size: clamp(18.5px, 1.4vw, 22px);
     transform: rotate(-1deg);
+  }
+  .pain-card .card-margin-foot {
+    margin-top: auto;
+    padding-top: 10px;
+  }
+  .engine-pipeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    padding: clamp(10px, 1.2vh, 14px) clamp(16px, 1.8vw, 22px);
+    background: var(--paper-2);
+  }
+  .pipe-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-right: 12px;
+    border-right: 1.5px dashed rgba(31, 58, 138, 0.4);
+  }
+  .pipe-stage:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+  .pipe-step {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.78;
+  }
+  .pipe-title {
+    font-size: clamp(14.5px, 1.05vw, 16px);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .pipe-desc {
+    font-size: clamp(14px, 0.98vw, 15px);
+    line-height: 1.45;
+    opacity: 0.9;
   }
 
   /* ===== SCREEN 04: LIVE INTERACTIVE SANDBOX ===== */
@@ -985,7 +1048,7 @@ window.__loadPptxFallback = function() {
     display: flex;
     align-items: center;
     gap: 5px;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     flex-shrink: 0;
   }
   .mini-tool-btn {
@@ -1132,11 +1195,20 @@ window.__loadPptxFallback = function() {
   }
   .result-wrap.show { display: flex; }
 
+  .corp-stage-frame {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    container-type: size;
+  }
   .corp-stage {
     position: relative;
-    width: 100%;
+    width: min(100cqw, calc(100cqh * 16 / 9));
+    height: min(100cqh, calc(100cqw * 9 / 16));
     aspect-ratio: 16 / 9;
-    max-height: 100%;
     background: #FFFFFF;
     border: 1.5px solid #B6C6E0;
     box-shadow: 0 6px 20px rgba(15, 20, 35, 0.12);
@@ -1145,6 +1217,12 @@ window.__loadPptxFallback = function() {
     flex-direction: column;
     font-family: var(--font-corp);
     color: var(--corp-dark);
+  }
+  #zoom-stage {
+    width: min(100%, calc(76vh * 16 / 9));
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
   }
   .c-hdr {
     padding: 2.4% 4.2% 0;
@@ -1370,18 +1448,23 @@ window.__loadPptxFallback = function() {
     display: grid;
     grid-template-columns: 0.96fr 1.04fr;
     gap: clamp(18px, 2.4vw, 30px);
-    flex: 1;
-    min-height: 0;
-    margin-bottom: 4px;
+    align-items: stretch;
   }
   .roi-card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+  }
+  .roi-card .card-margin-foot {
+    margin-top: auto;
+    padding-top: 10px;
+  }
+  .roi-desc {
+    font-size: clamp(14.5px, 1.04vw, 16.5px);
+    line-height: 1.6;
   }
   .roi-hero-num {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(42px, 4.4vw, 66px);
+    font-size: clamp(42px, 4.3vw, 64px);
     font-weight: 700;
     line-height: 0.95;
     letter-spacing: -0.03em;
@@ -1396,8 +1479,8 @@ window.__loadPptxFallback = function() {
   .bar-group {
     display: flex;
     flex-direction: column;
-    gap: 9px;
-    margin: 10px 0;
+    gap: 10px;
+    margin: 12px 0;
   }
   .bar-item {
     display: flex;
@@ -1407,7 +1490,7 @@ window.__loadPptxFallback = function() {
   .bar-meta {
     display: flex;
     justify-content: space-between;
-    font-size: 12px;
+    font-size: clamp(13px, 0.96vw, 14.5px);
     font-weight: 600;
     gap: 8px;
   }
@@ -1425,31 +1508,28 @@ window.__loadPptxFallback = function() {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 8px;
-    margin: 8px 0;
+    margin: 10px 0;
   }
   .f-box {
     background: var(--cream);
     border: 1.5px solid var(--ink);
     border-radius: 3px;
-    padding: 7px 6px;
+    padding: 8px 6px;
     text-align: center;
   }
-  .f-box strong { display: block; font-size: 16px; }
-  .f-box span { font-size: 10.5px; opacity: 0.8; }
+  .f-box strong { display: block; font-size: clamp(15.5px, 1.25vw, 18px); }
+  .f-box span { font-size: 11.5px; opacity: 0.82; }
 
   /* ===== SCREEN 06: REUSABILITY & PRIVACY ===== */
   .reuse-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: clamp(14px, 1.9vw, 22px);
-    flex: 1;
-    min-height: 0;
-    margin-bottom: 10px;
+    align-items: stretch;
   }
   .reuse-card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
   }
   .reuse-top {
     display: flex;
@@ -1458,20 +1538,33 @@ window.__loadPptxFallback = function() {
     margin-bottom: 6px;
   }
   .reuse-card h3 {
-    font-size: clamp(17.5px, 1.48vw, 22px);
+    font-size: clamp(19px, 1.55vw, 25px);
     font-weight: 700;
     letter-spacing: -0.02em;
-    margin-bottom: 7px;
+    line-height: 1.18;
+    margin-bottom: 8px;
   }
   .reuse-card p {
-    font-size: clamp(12.5px, 0.94vw, 14.5px);
-    line-height: 1.56;
+    font-size: clamp(14.5px, 1.04vw, 16px);
+    line-height: 1.58;
+  }
+  .reuse-card-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1.5px dashed rgba(31, 58, 138, 0.4);
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    opacity: 0.82;
+    gap: 10px;
+    flex-wrap: wrap;
   }
   .reuse-banner {
     border: 1.5px dashed var(--ink);
     background: var(--cream);
     border-radius: 4px;
-    padding: 11px 18px;
+    padding: 12px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1482,24 +1575,24 @@ window.__loadPptxFallback = function() {
   /* ===== SCREEN 07: CLOSING (DEEP COBALT) ===== */
   .closing-main {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: 1.16fr 0.84fr;
     gap: clamp(26px, 3.4vw, 52px);
     align-items: center;
     margin: auto 0;
   }
   .closing-title {
     font-family: var(--font-display);
-    font-size: clamp(32px, 3.7vw, 54px);
+    font-size: clamp(36px, 4.2vw, 64px);
     font-weight: 700;
-    line-height: 1.1;
+    line-height: 1.08;
     letter-spacing: -0.03em;
     color: var(--paper);
     margin: 16px 0 16px;
   }
   .closing-sub {
-    font-size: clamp(14.5px, 1.1vw, 17px);
-    line-height: 1.66;
-    color: rgba(239, 229, 106, 0.85);
+    font-size: clamp(15px, 1.1vw, 17px);
+    line-height: 1.65;
+    color: rgba(239, 229, 106, 0.88);
     max-width: 600px;
     margin-bottom: 22px;
   }
@@ -1517,18 +1610,18 @@ window.__loadPptxFallback = function() {
     box-shadow: 6px 7px 0 0 rgba(239, 229, 106, 0.3);
   }
   .closing-card h3 {
-    font-size: 21px;
+    font-size: clamp(19px, 1.55vw, 25px);
     color: var(--paper);
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
   .closing-list {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 9px;
-    font-size: 13.5px;
-    color: rgba(239, 229, 106, 0.88);
-    line-height: 1.5;
+    gap: 10px;
+    font-size: clamp(14.5px, 1.04vw, 16px);
+    color: rgba(239, 229, 106, 0.9);
+    line-height: 1.56;
   }
   .closing-list li {
     padding-top: 9px;
@@ -1604,14 +1697,60 @@ window.__loadPptxFallback = function() {
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  @media (min-width: 1025px) {
+    .excel-scroll { max-height: clamp(195px, 31vh, 340px); }
+  }
+
   @media (max-width: 1024px) {
-    .slide { height: auto; min-height: 100vh; padding: 24px 20px; }
+    .slide { height: auto; min-height: 100vh; padding: 24px 20px; gap: 18px; }
+    .top-chrome, .footer-chrome { flex-wrap: wrap; gap: 8px; }
     .cover-grid, .pain-split, .engine-grid, .sandbox-stage, .roi-grid, .reuse-grid, .closing-main, .cover-notes {
       grid-template-columns: 1fr;
     }
-    .sec-head { flex-direction: column; align-items: flex-start; }
+    .engine-pipeline { grid-template-columns: repeat(2, 1fr); }
+    .pipe-stage:nth-child(2n) { border-right: none; padding-right: 0; }
+    .sec-head { flex-direction: column; align-items: flex-start; gap: 8px; }
     .sec-head .scribble { white-space: normal; }
-    .excel-panel { max-height: 520px; }
+    .sandbox-top-bar { flex-direction: column; align-items: flex-start; }
+    .table-clip { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .cmp-table { min-width: 640px; }
+    .gen-toolbar { flex-wrap: wrap; }
+    .corp-stage-frame { container-type: normal; height: auto; min-height: 200px; }
+    .corp-stage { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+    .excel-panel { max-height: none; }
+    .excel-scroll { max-height: 260px; }
+    .reuse-banner { flex-direction: column; align-items: flex-start; gap: 10px; }
+  }
+
+  @media (max-width: 640px) {
+    .slide { padding: 18px 14px; gap: 14px; }
+    .pinned-card.alt2, .pinned-card.tilt-l { transform: none; }
+    .pin-svg { width: 64px; height: auto; }
+    .engine-pipeline { grid-template-columns: 1fr; gap: 10px; }
+    .pipe-stage { border-right: none; padding-right: 0; padding-bottom: 10px; border-bottom: 1.5px dashed rgba(31, 58, 138, 0.35); }
+    .pipe-stage:last-child { border-bottom: none; padding-bottom: 0; }
+    .excel-meta-grid { grid-template-columns: repeat(2, 1fr); }
+    .em-cell:nth-child(4n) { border-right: 1px solid #D5E2DA; }
+    .em-cell:nth-child(2n) { border-right: none; }
+    .formula-strip { grid-template-columns: repeat(2, 1fr); }
+    .tray-top { flex-wrap: wrap; }
+    .virtual-file { flex-wrap: wrap; }
+    .gen-header { flex-direction: column; align-items: flex-start; }
+    .result-status-bar { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .result-status-bar .scribble { white-space: normal !important; }
+    .corp-stage-frame { container-type: normal; height: auto; min-height: 200px; }
+    .corp-stage { width: 100%; height: auto; aspect-ratio: auto; min-height: 210px; padding-bottom: 14px; }
+    .c-title { font-size: 12px !important; }
+    .c-sum { font-size: 7.5px !important; }
+    .c-rbox { font-size: 8px !important; padding: 4px 7px; }
+    .c-mbox { font-size: 7px !important; padding: 3px 6px; }
+    .c-spacer { height: 12px !important; }
+    .c-dbox { font-size: 6.8px !important; padding: 3px 2px; }
+    .c-pbox { font-size: 6.4px !important; padding: 2.5px 2px; }
+    .pano-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .bar-meta { flex-wrap: wrap; }
+    .dossier-head { flex-wrap: wrap; }
+    .mini-corp-frame svg { height: auto; }
   }
 </style>
 </head>
@@ -1660,7 +1799,7 @@ window.__loadPptxFallback = function() {
         <svg width="28" height="14"><use href="#mark"/></svg>
         <span>PEPE YEUNG · AI PORTFOLIO 02</span>
       </div>
-      <div>DEMO ENTITY // PEPE'S COMPANY</div>
+      <div>DEMO ENTITY // PEPE'S CAFE</div>
     </header>
 
     <main class="cover-grid">
@@ -1693,39 +1832,39 @@ window.__loadPptxFallback = function() {
         <div class="mini-corp-frame">
           <div style="display:flex;align-items:center;margin-bottom:4px;">
             <span style="display:inline-block;width:0;height:0;border-left:8px solid #4874CB;border-top:11px solid transparent;margin-right:6px;"></span>
-            <strong style="font-size:12.5px;color:#0F1423;">Pepe's Company · Regional Commercial Hub</strong>
+            <strong style="font-size:12.5px;color:#0F1423;">Pepe's Cafe · Metro Store Operations Hub</strong>
           </div>
           <div style="height:2px;background:linear-gradient(90deg,#E6724B,#E6724B 28%,rgba(230,114,75,.12));margin-bottom:5px;"></div>
           <div style="font-size:8.5px;color:#76879B;line-height:1.45;margin-bottom:8px;">
             Headcount: 148 · Full-Time: 132, Contractors: 6, Interns: 10 · Avg Tenure: 4.2 yrs
           </div>
           <svg viewBox="0 0 380 132" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="46" y="2" width="134" height="34" fill="#4874CB"/>
-            <text x="113" y="22" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">Regional Commercial Hub</text>
-            <rect x="180" y="2" width="154" height="34" fill="#FFFFFF" stroke="#4874CB" stroke-width="1.5"/>
-            <text x="188" y="14" fill="#76879B" font-size="7.5" letter-spacing="0.5">LEADERSHIP TEAM</text>
-            <text x="188" y="28" fill="#0F1423" font-size="8.8" font-weight="700">Lead: Alex Chen · Dep: Maya Lin</text>
+            <rect x="30" y="2" width="146" height="34" fill="#4874CB"/>
+            <text x="103" y="22" text-anchor="middle" fill="#FFFFFF" font-size="9.0" font-weight="700">Metro Store Operations Hub</text>
+            <rect x="176" y="2" width="174" height="34" fill="#FFFFFF" stroke="#4874CB" stroke-width="1.5"/>
+            <text x="184" y="14" fill="#76879B" font-size="7.2" letter-spacing="0.5">LEADERSHIP TEAM</text>
+            <text x="184" y="28" fill="#0F1423" font-size="8.1" font-weight="700">Lead: Carmen Chan · Dep: Jason Wong</text>
             <path d="M190 36 V56 M42 56 H338 M42 56 V70 M116 56 V70 M190 56 V70 M264 56 V70 M338 56 V70" stroke="#4874CB" stroke-width="1.5"/>
-            <g font-size="7.6" text-anchor="middle">
-              <rect x="10" y="70" width="64" height="24" fill="#4874CB"/><text x="42" y="85" fill="#fff" font-weight="600">NA Sales</text>
+            <g font-size="7.4" text-anchor="middle">
+              <rect x="10" y="70" width="64" height="24" fill="#4874CB"/><text x="42" y="85" fill="#fff" font-weight="600">Central Flagship</text>
               <line x1="42" y1="94" x2="42" y2="100" stroke="#4874CB" stroke-width="1.5"/>
-              <rect x="10" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="42" y="115" fill="#0F1423">D. Brooks</text>
+              <rect x="10" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="42" y="115" fill="#0F1423">Kelvin Lam</text>
 
-              <rect x="84" y="70" width="64" height="24" fill="#4874CB"/><text x="116" y="85" fill="#fff" font-weight="600">EMEA</text>
+              <rect x="84" y="70" width="64" height="24" fill="#4874CB"/><text x="116" y="85" fill="#fff" font-weight="600">Harbourfront</text>
               <line x1="116" y1="94" x2="116" y2="100" stroke="#4874CB" stroke-width="1.5"/>
-              <rect x="84" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="116" y="115" fill="#0F1423">S. Laurent</text>
+              <rect x="84" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="116" y="115" fill="#0F1423">Fiona Ho</text>
 
-              <rect x="158" y="70" width="64" height="24" fill="#4874CB"/><text x="190" y="85" fill="#fff" font-weight="600">APAC</text>
+              <rect x="158" y="70" width="64" height="24" fill="#4874CB"/><text x="190" y="85" fill="#fff" font-weight="600">Midtown Exp</text>
               <line x1="190" y1="94" x2="190" y2="100" stroke="#4874CB" stroke-width="1.5"/>
-              <rect x="158" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="190" y="115" fill="#0F1423">K. Sato</text>
+              <rect x="158" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="190" y="115" fill="#0F1423">Marcus Lee</text>
 
-              <rect x="232" y="70" width="64" height="24" fill="#4874CB"/><text x="264" y="85" fill="#fff" font-weight="600">LATAM</text>
+              <rect x="232" y="70" width="64" height="24" fill="#4874CB"/><text x="264" y="85" fill="#fff" font-weight="600">Financial Core</text>
               <line x1="264" y1="94" x2="264" y2="100" stroke="#4874CB" stroke-width="1.5"/>
-              <rect x="232" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="264" y="115" fill="#0F1423">E. Alvarez</text>
+              <rect x="232" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="264" y="115" fill="#0F1423">Chloe Ng</text>
 
-              <rect x="306" y="70" width="64" height="24" fill="#4874CB"/><text x="338" y="85" fill="#fff" font-weight="600">Key Accts</text>
+              <rect x="306" y="70" width="64" height="24" fill="#4874CB"/><text x="338" y="85" fill="#fff" font-weight="600">Corp Catering</text>
               <line x1="338" y1="94" x2="338" y2="100" stroke="#4874CB" stroke-width="1.5"/>
-              <rect x="306" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="338" y="115" fill="#0F1423">M. Reed</text>
+              <rect x="306" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="338" y="115" fill="#0F1423">R. Cheung</text>
             </g>
           </svg>
         </div>
@@ -1773,80 +1912,82 @@ window.__loadPptxFallback = function() {
       <div>WHY WE BUILT THIS ENGINE</div>
     </header>
 
-    <div class="sec-head">
-      <h2 class="sec-title">Why Ditch Costly HRIS Add-Ons &amp; Manual Slides?</h2>
-      <div class="scribble" style="transform:rotate(-1.8deg);">Stuck between a <span class="u">$14K+ budget wall</span> and <span class="u">12.5h slide drudgery</span> ↓</div>
-    </div>
+    <div class="slide-body">
+      <div class="sec-head">
+        <h2 class="sec-title">Why Ditch Costly HRIS Add-Ons &amp; Manual Slides?</h2>
+        <div class="scribble" style="transform:rotate(-1.8deg);">Stuck between a <span class="u">$14K+ budget wall</span> and <span class="u">12.5h slide drudgery</span> ↓</div>
+      </div>
 
-    <div class="pinned-card table-card">
-      <svg class="pin-svg" width="110" height="34" style="top:-18px;left:34px;transform:rotate(-8deg);"><use href="#pin"/></svg>
-      <div class="table-clip">
-        <table class="cmp-table">
-          <thead>
-            <tr>
-              <th style="width:22%;">Approach</th>
-              <th style="width:22%;">Build / Vendor Cost</th>
-              <th style="width:22%;">Monthly Effort (50 Depts)</th>
-              <th style="width:20%;">Layout &amp; Data Integrity</th>
-              <th style="width:14%;">Verdict</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Vendor HRIS Customization</strong></td>
-              <td>$14K+ (¥100K+), months of IT queue</td>
-              <td>Every style tweak requires a new vendor ticket</td>
-              <td>Rigid exports; no custom executive rollups</td>
-              <td><span class="pill-no">HIGH COST</span></td>
-            </tr>
-            <tr>
-              <td><strong>Manual PowerPoint Drawing</strong></td>
-              <td>$0 cash, steep hidden HR labor</td>
-              <td>12.5 hrs / refresh (150 hrs / year)</td>
-              <td>Misaligned connectors, stale numbers, typos</td>
-              <td><span class="pill-part">Slow &amp; Fragile</span></td>
-            </tr>
-            <tr class="highlight-row">
-              <td><strong>Automated Panorama Engine</strong></td>
-              <td>3 man-days agile in-house build</td>
-              <td>Drop 1 spreadsheet → 3-second full deck</td>
-              <td>Single source of truth · 0 mislinks · vector PPTX</td>
-              <td><span class="pill-yes">Best Fit</span></td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="pinned-card table-card">
+        <svg class="pin-svg" width="110" height="34" style="top:-18px;left:34px;transform:rotate(-8deg);"><use href="#pin"/></svg>
+        <div class="table-clip">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th style="width:22%;">Approach</th>
+                <th style="width:22%;">Build / Vendor Cost</th>
+                <th style="width:22%;">Monthly Effort (50 Depts)</th>
+                <th style="width:20%;">Layout &amp; Data Integrity</th>
+                <th style="width:14%;">Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Vendor HRIS Customization</strong></td>
+                <td>$14K+ (¥100K+), months of IT queue</td>
+                <td>Every style tweak requires a new vendor ticket</td>
+                <td>Rigid exports; no custom executive rollups</td>
+                <td><span class="pill-no">HIGH COST</span></td>
+              </tr>
+              <tr>
+                <td><strong>Manual PowerPoint Drawing</strong></td>
+                <td>$0 cash, steep hidden HR labor</td>
+                <td>12.5 hrs / refresh (150 hrs / year)</td>
+                <td>Misaligned connectors, stale numbers, typos</td>
+                <td><span class="pill-part">Slow &amp; Fragile</span></td>
+              </tr>
+              <tr class="highlight-row">
+                <td><strong>Automated Panorama Engine</strong></td>
+                <td>3 man-days agile in-house build</td>
+                <td>Drop 1 spreadsheet → 3-second full deck</td>
+                <td>Single source of truth · 0 mislinks · vector PPTX</td>
+                <td><span class="pill-yes">Best Fit</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="pain-split">
+        <article class="pinned-card alt pain-card tilt-l">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;opacity:.75;">PAIN 01 · SYSTEM CUSTOMIZATION WALL</div>
+            <div class="pain-big">$14K+ &amp; Months of Waiting</div>
+            <ul class="pain-list">
+              <li>Off-the-shelf HRIS org charts export bare hierarchical trees — they cannot package boardroom metrics like workforce mix, average tenure, and Lead/Deputy splits on one slide.</li>
+              <li>Custom vendor development runs <strong>$14K+ (¥100K+)</strong> with multi-month delivery queues, and every future formatting change triggers another change order.</li>
+            </ul>
+          </div>
+          <div class="scribble card-margin-foot">Heavy enterprise dev can never outpace reorgs!</div>
+        </article>
+
+        <article class="pinned-card alt2 pain-card">
+          <svg class="pin-svg" width="92" height="30" style="top:-15px;right:20px;transform:rotate(12deg);"><use href="#pin-open"/></svg>
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;opacity:.75;">PAIN 02 · MONTHLY MANUAL DRUDGERY</div>
+            <div class="pain-big">12.5 Hrs / Month × 12</div>
+            <ul class="pain-list">
+              <li>Enterprise reviews span ~<strong>50 Tier-1 departments</strong> and hundreds of sub-teams. Dragging boxes, centering lines, and hand-copying headcount averages <strong>15 minutes per chart</strong>.</li>
+              <li>Pure slide formatting burns <strong>750 minutes (12.5 hours)</strong> per cycle — stretching to 2–3 days with audits — and one leadership move forces a full redraw.</li>
+            </ul>
+          </div>
+          <div class="scribble card-margin-foot">Turning strategic OD partners into slide-alignment clerks…</div>
+        </article>
       </div>
     </div>
 
-    <div class="pain-split">
-      <article class="pinned-card alt pain-card tilt-l">
-        <div>
-          <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;opacity:.72;">PAIN 01 · SYSTEM CUSTOMIZATION WALL</div>
-          <div class="pain-big">$14K+ &amp; Months of Waiting</div>
-          <ul class="pain-list">
-            <li>Off-the-shelf HRIS org charts export bare hierarchical trees — they cannot package boardroom metrics like workforce mix, average tenure, and Lead/Deputy splits on one slide.</li>
-            <li>Custom vendor development runs <strong>$14K+ (¥100K+)</strong> with multi-month delivery queues, and every future formatting change triggers another change order.</li>
-          </ul>
-        </div>
-        <div class="scribble card-margin-foot">Heavy enterprise dev can never outpace reorgs!</div>
-      </article>
-
-      <article class="pinned-card alt2 pain-card">
-        <svg class="pin-svg" width="92" height="30" style="top:-15px;right:20px;transform:rotate(12deg);"><use href="#pin-open"/></svg>
-        <div>
-          <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;opacity:.72;">PAIN 02 · MONTHLY MANUAL DRUDGERY</div>
-          <div class="pain-big">12.5 Hrs / Month × 12</div>
-          <ul class="pain-list">
-            <li>Enterprise reviews span ~<strong>50 Tier-1 departments</strong> and hundreds of sub-teams. Dragging boxes, centering lines, and hand-copying headcount averages <strong>15 minutes per chart</strong>.</li>
-            <li>Pure slide formatting burns <strong>750 minutes (12.5 hours)</strong> per cycle — stretching to 2–3 days with audits — and one leadership move forces a full redraw.</li>
-          </ul>
-        </div>
-        <div class="scribble card-margin-foot">Turning strategic OD partners into slide-alignment clerks…</div>
-      </article>
-    </div>
-
     <footer class="footer-chrome">
-      <span>PEPE'S COMPANY · PAIN POINT AUDIT</span>
+      <span>PEPE'S CAFE · PAIN POINT AUDIT</span>
       <span>02 / 07</span>
     </footer>
   </section>
@@ -1863,55 +2004,95 @@ window.__loadPptxFallback = function() {
       <div>HOW ONE SPREADSHEET BECOMES AN EXECUTIVE DECK</div>
     </header>
 
-    <div class="sec-head">
-      <h2 class="sec-title">One Structured Sheet In — Three Engine Pillars Out</h2>
-      <div class="scribble" style="transform:rotate(-1.5deg);">Distilled from production code, <span class="u">auditable line by line</span></div>
-    </div>
+    <div class="slide-body">
+      <div class="sec-head">
+        <h2 class="sec-title">One Structured Sheet In — Three Engine Pillars Out</h2>
+        <div class="scribble" style="transform:rotate(-1.5deg);">Distilled from production code, <span class="u">auditable line by line</span></div>
+      </div>
 
-    <div class="engine-grid">
-      <article class="pinned-card engine-card">
-        <svg class="pin-svg" width="90" height="28" style="top:-14px;right:20px;transform:rotate(10deg);"><use href="#pin"/></svg>
-        <div>
-          <div class="step-num-script">01</div>
-          <h3>Sheet-Driven Auto-Reconciliation</h3>
-          <p>Strict schema parsing keeps every slide number locked to the underlying roster — zero copy-paste drift.</p>
-          <ul class="engine-bullets">
-            <li><strong>Live Headcount Rollups</strong>: Aggregates 7 worker types (Full-Time, Contractors, Interns, Advisors, etc.) and auto-totals multi-hub divisions.</li>
-            <li><strong>Smart Visual Declutter</strong>: Automatically hides zero-count categories and empty leadership frames to keep slides crisp.</li>
-            <li><strong>Instant Guardrails</strong>: Flags missing sheets or malformed columns immediately on drop.</li>
-          </ul>
-        </div>
-        <div class="scribble card-margin-foot">Edit the sheet, fix the deck — zero version mismatch!</div>
-      </article>
+      <div class="engine-grid">
+        <article class="pinned-card engine-card">
+          <svg class="pin-svg" width="90" height="28" style="top:-14px;right:20px;transform:rotate(10deg);"><use href="#pin"/></svg>
+          <div>
+            <div class="step-num-script">01</div>
+            <h3>Sheet-Driven Auto-Reconciliation</h3>
+            <p>Strict schema parsing keeps every slide number locked to the underlying roster — zero copy-paste drift.</p>
+            <ul class="engine-bullets">
+              <li><strong>Live Headcount Rollups</strong>: Aggregates 7 worker types (Full-Time, Contractors, Interns, Advisors, etc.) and auto-totals multi-hub divisions.</li>
+              <li><strong>Smart Visual Declutter</strong>: Automatically hides zero-count categories and empty leadership frames to keep slides crisp.</li>
+              <li><strong>Instant Guardrails</strong>: Flags missing sheets or malformed columns immediately on drop.</li>
+            </ul>
+          </div>
+          <div class="engine-specs">
+            <span class="spec-chip">7 Worker Types</span>
+            <span class="spec-chip">0-Count Auto-Hide</span>
+            <span class="spec-chip">Schema Guard</span>
+          </div>
+          <div class="scribble card-margin-foot">Edit the sheet, fix the deck — zero version mismatch!</div>
+        </article>
 
-      <article class="pinned-card alt engine-card tilt-l">
-        <div>
-          <div class="step-num-script">02</div>
-          <h3>Elastic Geometry Layout Engine</h3>
-          <p>Deterministic layout math automates alignment, wrapping, font scaling, and orthogonal routing at any team size.</p>
-          <ul class="engine-bullets">
-            <li><strong>Auto 2-Row Wrap (&gt;12 Teams)</strong>: Centers ≤6 teams cleanly on one line; automatically splits &gt;12 units into balanced dual rows.</li>
-            <li><strong>4-Tier Dynamic Type Scale</strong>: Steps font sizes smoothly by unit count (≤12 / 13–20 / 21–30 / &gt;30) to prevent awkward clipping.</li>
-            <li><strong>Equalized Heights + SVG Lines</strong>: Normalizes card heights per row before drawing pixel-accurate orthogonal connectors.</li>
-          </ul>
-        </div>
-        <div class="scribble card-margin-foot">Connectors stay dead-center — never 1px off!</div>
-      </article>
+        <article class="pinned-card alt engine-card tilt-l">
+          <div>
+            <div class="step-num-script">02</div>
+            <h3>Elastic Geometry Layout Engine</h3>
+            <p>Deterministic layout math automates alignment, wrapping, font scaling, and orthogonal routing at any team size.</p>
+            <ul class="engine-bullets">
+              <li><strong>Auto 2-Row Wrap (&gt;12 Teams)</strong>: Centers ≤6 teams cleanly on one line; automatically splits &gt;12 units into balanced dual rows.</li>
+              <li><strong>4-Tier Dynamic Type Scale</strong>: Steps font sizes smoothly by unit count (≤12 / 13–20 / 21–30 / &gt;30) to prevent awkward clipping.</li>
+              <li><strong>Equalized Heights + SVG Lines</strong>: Normalizes card heights per row before drawing pixel-accurate orthogonal connectors.</li>
+            </ul>
+          </div>
+          <div class="engine-specs">
+            <span class="spec-chip">&le;6 Single Row</span>
+            <span class="spec-chip">&gt;12 Dual-Row</span>
+            <span class="spec-chip">4-Tier Scale</span>
+          </div>
+          <div class="scribble card-margin-foot">Connectors stay dead-center — never 1px off!</div>
+        </article>
 
-      <article class="pinned-card alt2 engine-card">
-        <svg class="pin-svg" width="88" height="30" style="top:-16px;left:22px;transform:rotate(-13deg);"><use href="#pin-open"/></svg>
-        <div>
-          <div class="step-num-script">03</div>
-          <h3>Dual Views &amp; Native Vector PPTX</h3>
-          <p>Built for both instant browser exploration and boardroom-ready PowerPoint handoffs that executives can still edit.</p>
-          <ul class="engine-bullets">
-            <li><strong>Deep Tree + Multi-Hub Panorama</strong>: Inspect a single hub in full detail or zoom out to a paginated division-wide panorama grid.</li>
-            <li><strong>Real Client-Side Vector PPTX</strong>: Compiles native PowerPoint rectangles, lines, and editable text frames directly in the browser.</li>
-            <li><strong>100% Local Privacy</strong>: Zero server uploads — sensitive org rosters never leave the user's machine.</li>
-          </ul>
+        <article class="pinned-card alt2 engine-card">
+          <svg class="pin-svg" width="88" height="30" style="top:-16px;left:22px;transform:rotate(-13deg);"><use href="#pin-open"/></svg>
+          <div>
+            <div class="step-num-script">03</div>
+            <h3>Dual Views &amp; Native Vector PPTX</h3>
+            <p>Built for both instant browser exploration and boardroom-ready PowerPoint handoffs that executives can still edit.</p>
+            <ul class="engine-bullets">
+              <li><strong>Deep Tree + Multi-Hub Panorama</strong>: Inspect a single hub in full detail or zoom out to a paginated division-wide panorama grid.</li>
+              <li><strong>Real Client-Side Vector PPTX</strong>: Compiles native PowerPoint rectangles, lines, and editable text frames directly in the browser.</li>
+              <li><strong>100% Local Privacy</strong>: Zero server uploads — sensitive org rosters never leave the user's machine.</li>
+            </ul>
+          </div>
+          <div class="engine-specs">
+            <span class="spec-chip">Single + 2×2 Pano</span>
+            <span class="spec-chip">Vector PPTX</span>
+            <span class="spec-chip">100% Local</span>
+          </div>
+          <div class="scribble card-margin-foot">Next screen: edit cells &amp; run it live →</div>
+        </article>
+      </div>
+
+      <div class="pinned-card engine-pipeline" aria-label="4-stage processing pipeline">
+        <div class="pipe-stage">
+          <span class="pipe-step">STAGE 01</span>
+          <span class="pipe-title">01 Roster Sheet</span>
+          <span class="pipe-desc">Single structured workbook with workforce splits &amp; team leads</span>
         </div>
-        <div class="scribble card-margin-foot">Next screen: edit live cells and run it yourself →</div>
-      </article>
+        <div class="pipe-stage">
+          <span class="pipe-step">STAGE 02</span>
+          <span class="pipe-title">02 Auto-Sum &amp; Zero-Hide</span>
+          <span class="pipe-desc">Reconciles totals &amp; suppresses empty boxes automatically</span>
+        </div>
+        <div class="pipe-stage">
+          <span class="pipe-step">STAGE 03</span>
+          <span class="pipe-title">03 Elastic 2-Row &amp; SVG</span>
+          <span class="pipe-desc">Balances &gt;12 rows, equalizes heights &amp; routes connectors</span>
+        </div>
+        <div class="pipe-stage">
+          <span class="pipe-step">STAGE 04</span>
+          <span class="pipe-title">04 16:9 View &amp; Vector PPTX</span>
+          <span class="pipe-desc">Instant browser stage + editable native PowerPoint shapes</span>
+        </div>
+      </div>
     </div>
 
     <footer class="footer-chrome">
@@ -1921,13 +2102,13 @@ window.__loadPptxFallback = function() {
   </section>
 
   <!-- =========================================================
-       SCREEN 04: LIVE INTERACTIVE SANDBOX (PEPE'S COMPANY)
+       SCREEN 04: LIVE INTERACTIVE SANDBOX (PEPE'S CAFE)
   ========================================================== -->
   <section class="slide" id="s4">
     <header class="top-chrome">
       <div class="brand-lockup">
         <svg width="28" height="14"><use href="#mark"/></svg>
-        <span>04 // LIVE INTERACTIVE SANDBOX · PEPE'S COMPANY</span>
+        <span>04 // LIVE INTERACTIVE SANDBOX · PEPE'S CAFE</span>
       </div>
       <div>① EDIT CELLS → ② SAVE &amp; DRAG .XLSX → ③ 3S RENDER → ④ VECTOR PPTX</div>
     </header>
@@ -1937,9 +2118,9 @@ window.__loadPptxFallback = function() {
         <h2 class="sandbox-title">Live Sandbox: Edit Cells → Drag Into Engine → Export Real PPTX</h2>
       </div>
       <div class="preset-tabs" id="preset-tabs">
-        <button class="preset-btn active" data-preset="0">① Commercial Hub (5 Teams)</button>
-        <button class="preset-btn" data-preset="1">② Global R&amp;D (14 Teams · 2-Row)</button>
-        <button class="preset-btn" data-preset="2">③ Innovation Group (4-Hub Merge)</button>
+        <button class="preset-btn active" data-preset="0">① Metro Store Ops (5 Teams)</button>
+        <button class="preset-btn" data-preset="1">② Roastery &amp; Supply (14 Teams · 2-Row)</button>
+        <button class="preset-btn" data-preset="2">③ Omnichannel Group (4-Hub Merge)</button>
       </div>
     </div>
 
@@ -1949,7 +2130,7 @@ window.__loadPptxFallback = function() {
         <div class="excel-ribbon">
           <div class="excel-file-id">
             <span>📗</span>
-            <span id="xl-filename">PepeCompany_Regional_Commercial_Hub.xlsx</span>
+            <span id="xl-filename">PepesCafe_Metro_Store_Operations.xlsx</span>
             <span class="excel-badge" id="xl-dirty-badge">Click any cell to edit</span>
           </div>
           <button class="excel-reset" id="btn-reset-preset" type="button">↺ Reset</button>
@@ -2073,7 +2254,9 @@ window.__loadPptxFallback = function() {
 
           <!-- STATE 3: LIVE 16:9 CORPORATE-BLUE RESULT -->
           <div class="result-wrap" id="result-wrap">
-            <div class="corp-stage" id="corp-stage"></div>
+            <div class="corp-stage-frame">
+              <div class="corp-stage" id="corp-stage"></div>
+            </div>
             <div class="result-status-bar">
               <span id="result-meta-note">Rendered locally from your edited cells · 100% client-side</span>
               <span class="scribble" style="font-size:18px;white-space:nowrap;">← Tweak a cell &amp; re-drop!</span>
@@ -2084,7 +2267,7 @@ window.__loadPptxFallback = function() {
     </div>
 
     <footer class="footer-chrome">
-      <span>PEPE'S COMPANY SANDBOX · 100% CLIENT-SIDE · REAL VECTOR PPTX EXPORT</span>
+      <span>PEPE'S CAFE SANDBOX · 100% CLIENT-SIDE · REAL VECTOR PPTX EXPORT</span>
       <span>04 / 07</span>
     </footer>
   </section>
@@ -2101,66 +2284,68 @@ window.__loadPptxFallback = function() {
       <div>COST AVOIDANCE &amp; RECURRING LABOR SAVINGS</div>
     </header>
 
-    <div class="sec-head">
-      <h2 class="sec-title">Two Grounded Ledgers: 3 Man-Days Beating Both CapEx &amp; OpEx</h2>
-      <div class="scribble" style="transform:rotate(-1.6deg);">Zero fluff — measured on <span class="u">conservative baselines</span></div>
-    </div>
+    <div class="slide-body">
+      <div class="sec-head">
+        <h2 class="sec-title">Two Grounded Ledgers: 3 Man-Days Beating Both CapEx &amp; OpEx</h2>
+        <div class="scribble" style="transform:rotate(-1.6deg);">Zero fluff — measured on <span class="u">conservative baselines</span></div>
+      </div>
 
-    <div class="roi-grid">
-      <article class="pinned-card roi-card tilt-l">
-        <svg class="pin-svg" width="98" height="30" style="top:-15px;right:24px;transform:rotate(12deg);"><use href="#pin"/></svg>
-        <div>
-          <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;opacity:.75;">LEDGER A · BUILD VS BUY</div>
-          <div class="roi-hero-num">3<small>man-days</small></div>
-          <p style="font-size:14px;line-height:1.58;">
-            Instead of commissioning a custom HRIS org-chart and PowerPoint export module (quoted at <strong>$14K+ / ¥100K+</strong> with multi-month IT lead times), this engine was built and multi-round iterated in-house with AI assistance in just <strong>3 man-days</strong>.
-          </p>
-          <div class="bar-group">
-            <div class="bar-item">
-              <div class="bar-meta"><span>External HRIS Vendor Customization</span><span style="color:var(--red);">$14K+ (¥100K+) / Months</span></div>
-              <div class="bar-rail"><div class="bar-fill-red" style="width:100%;"></div></div>
+      <div class="roi-grid">
+        <article class="pinned-card roi-card tilt-l">
+          <svg class="pin-svg" width="98" height="30" style="top:-15px;right:24px;transform:rotate(12deg);"><use href="#pin"/></svg>
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;opacity:.75;">LEDGER A · BUILD VS BUY</div>
+            <div class="roi-hero-num">3<small>man-days</small></div>
+            <p class="roi-desc">
+              Instead of commissioning a custom HRIS org-chart and PowerPoint export module (quoted at <strong>$14K+ / ¥100K+</strong> with multi-month IT lead times), this engine was built and multi-round iterated in-house with AI assistance in just <strong>3 man-days</strong>.
+            </p>
+            <div class="bar-group">
+              <div class="bar-item">
+                <div class="bar-meta"><span>External HRIS Vendor Customization</span><span style="color:var(--red);">$14K+ (¥100K+) / Months</span></div>
+                <div class="bar-rail"><div class="bar-fill-red" style="width:100%;"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-meta"><span>In-House AI-Assisted Engine (Final)</span><span>3 Man-Days / $0 Vendor Fee</span></div>
+                <div class="bar-rail"><div class="bar-fill-ink" style="width:6%;"></div></div>
+              </div>
             </div>
-            <div class="bar-item">
-              <div class="bar-meta"><span>In-House AI-Assisted Engine (Final)</span><span>3 Man-Days / $0 Vendor Fee</span></div>
-              <div class="bar-rail"><div class="bar-fill-ink" style="width:6%;"></div></div>
-            </div>
+            <ul class="pain-list" style="margin-top:10px;">
+              <li><strong>Zero Procurement Bottlenecks</strong>: Moved from first prototype to production-hardened build inside a single workweek.</li>
+              <li><strong>Instant Format Agility</strong>: Adding multi-hub panoramas or vector PPTX export took hours directly on the business side.</li>
+            </ul>
           </div>
-          <ul class="pain-list" style="margin-top:10px;">
-            <li><strong>Zero Procurement Bottlenecks</strong>: Moved from first prototype to production-hardened build inside a single workweek.</li>
-            <li><strong>Instant Format Agility</strong>: Adding multi-hub panoramas or vector PPTX export took hours directly on the business side.</li>
-          </ul>
-        </div>
-        <div class="scribble card-margin-foot">Need a new leadership metric? Ship it in 30 minutes!</div>
-      </article>
+          <div class="scribble card-margin-foot">Need a new leadership metric? Ship it in 30 minutes!</div>
+        </article>
 
-      <article class="pinned-card alt2 roi-card">
-        <svg class="pin-svg" width="90" height="30" style="top:-15px;left:24px;transform:rotate(-12deg);"><use href="#pin-open"/></svg>
-        <div>
-          <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;opacity:.75;">LEDGER B · RECURRING MONTHLY LABOR</div>
-          <div class="roi-hero-num">150<small>hrs / year</small></div>
-          <div class="formula-strip">
-            <div class="f-box"><strong>50</strong><span>Tier-1 Depts</span></div>
-            <div class="f-box"><strong>15 min</strong><span>Manual / Chart</span></div>
-            <div class="f-box"><strong>12.5 hrs</strong><span>Per Refresh</span></div>
-            <div class="f-box"><strong>× 12 mo</strong><span>~19 Workdays</span></div>
-          </div>
-          <div class="bar-group">
-            <div class="bar-item">
-              <div class="bar-meta"><span>Manual PPT Box &amp; Connector Formatting (50 Depts)</span><span style="color:var(--red);">750 min (12.5 hrs)</span></div>
-              <div class="bar-rail"><div class="bar-fill-red" style="width:100%;"></div></div>
+        <article class="pinned-card alt2 roi-card">
+          <svg class="pin-svg" width="90" height="30" style="top:-15px;left:24px;transform:rotate(-12deg);"><use href="#pin-open"/></svg>
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;opacity:.75;">LEDGER B · RECURRING MONTHLY LABOR</div>
+            <div class="roi-hero-num">150<small>hrs / year</small></div>
+            <div class="formula-strip">
+              <div class="f-box"><strong>50</strong><span>Tier-1 Depts</span></div>
+              <div class="f-box"><strong>15 min</strong><span>Manual / Chart</span></div>
+              <div class="f-box"><strong>12.5 hrs</strong><span>Per Refresh</span></div>
+              <div class="f-box"><strong>× 12 mo</strong><span>~19 Workdays</span></div>
             </div>
-            <div class="bar-item">
-              <div class="bar-meta"><span>Drop Standard Sheet · Automated Full Deck</span><span>3 sec (0.05 min)</span></div>
-              <div class="bar-rail"><div class="bar-fill-ink" style="width:2.5%;"></div></div>
+            <div class="bar-group">
+              <div class="bar-item">
+                <div class="bar-meta"><span>Manual PPT Box &amp; Connector Formatting (50 Depts)</span><span style="color:var(--red);">750 min (12.5 hrs)</span></div>
+                <div class="bar-rail"><div class="bar-fill-red" style="width:100%;"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-meta"><span>Drop Standard Sheet · Automated Full Deck</span><span>3 sec (0.05 min)</span></div>
+                <div class="bar-rail"><div class="bar-fill-ink" style="width:2.5%;"></div></div>
+              </div>
             </div>
+            <ul class="pain-list" style="margin-top:10px;">
+              <li><strong>Before Rework Hours</strong>: Ad-hoc reorganizations typically add 1–2 extra days of manual number-checking — true savings exceed 150 hrs/yr.</li>
+              <li><strong>Higher-Leverage OD</strong>: Frees HRBPs from pixel alignment to focus on span-of-control and workforce health diagnostics.</li>
+            </ul>
           </div>
-          <ul class="pain-list" style="margin-top:10px;">
-            <li><strong>Before Rework Hours</strong>: Ad-hoc reorganizations typically add 1–2 extra days of manual number-checking — true savings exceed 150 hrs/yr.</li>
-            <li><strong>Higher-Leverage OD</strong>: Frees HRBPs from pixel alignment to focus on span-of-control and workforce health diagnostics.</li>
-          </ul>
-        </div>
-        <div class="scribble card-margin-foot">Less time nudging boxes, more time advising leaders!</div>
-      </article>
+          <div class="scribble card-margin-foot">Less time nudging boxes, more time advising leaders!</div>
+        </article>
+      </div>
     </div>
 
     <footer class="footer-chrome">
@@ -2181,76 +2366,78 @@ window.__loadPptxFallback = function() {
       <div>ZERO-CODE ADOPTION ACROSS ORGANIZATIONS</div>
     </header>
 
-    <div class="sec-head">
-      <h2 class="sec-title">One Roster Sheet — Four High-Frequency OD Scenarios</h2>
-      <div class="scribble" style="transform:rotate(-1.4deg);">HRIS-agnostic — fits <span class="u">any multi-tier enterprise</span></div>
-    </div>
-
-    <div class="reuse-grid">
-      <article class="pinned-card reuse-card">
-        <svg class="pin-svg" width="84" height="26" style="top:-13px;right:18px;transform:rotate(10deg);"><use href="#pin"/></svg>
-        <div>
-          <div class="reuse-top">
-            <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.13em;">SCENARIO 01</span>
-            <span class="pill-yes">Monthly Cadence</span>
-          </div>
-          <h3>Monthly Business &amp; Org Reviews</h3>
-          <p>Before every operating review or leadership rotation, refresh the standard Excel roster and drop it in — dozens of Tier-1 charts update simultaneously with reconciled headcount.</p>
-        </div>
-        <div style="margin-top:10px;padding-top:8px;border-top:1.5px dashed rgba(31,58,138,.4);display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;opacity:.8;">
-          <span>ROLE: HRBP / OD / HR OPS</span><span>CADENCE: MONTHLY</span>
-        </div>
-      </article>
-
-      <article class="pinned-card alt reuse-card tilt-l">
-        <div>
-          <div class="reuse-top">
-            <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.13em;">SCENARIO 02</span>
-            <span class="pill-part">Exec Briefings</span>
-          </div>
-          <h3>Executive Strategy &amp; Workforce Mix Reviews</h3>
-          <p>Scan division-wide headcount and spans of control from the merged panorama view, then drill into individual hubs to inspect full-time vs. contractor ratios and average tenure.</p>
-        </div>
-        <div style="margin-top:10px;padding-top:8px;border-top:1.5px dashed rgba(31,58,138,.4);display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;opacity:.8;">
-          <span>OUTPUT: 16:9 VECTOR PPTX</span><span>DUAL VIEW</span>
-        </div>
-      </article>
-
-      <article class="pinned-card alt2 reuse-card">
-        <svg class="pin-svg" width="82" height="28" style="top:-15px;left:20px;transform:rotate(-13deg);"><use href="#pin-open"/></svg>
-        <div>
-          <div class="reuse-top">
-            <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.13em;">SCENARIO 03</span>
-            <span class="pill-part">What-If Modeling</span>
-          </div>
-          <h3>Reorg &amp; Merger Scenario Planning</h3>
-          <p>When exploring team splits, consolidations, or new business lines, OD partners tweak a few spreadsheet rows and compare visual options live instead of debating raw tables.</p>
-        </div>
-        <div style="margin-top:10px;padding-top:8px;border-top:1.5px dashed rgba(31,58,138,.4);display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;opacity:.8;">
-          <span>WHAT-IF SIMULATION</span><span>3-SECOND ITERATION</span>
-        </div>
-      </article>
-
-      <article class="pinned-card reuse-card">
-        <div>
-          <div class="reuse-top">
-            <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.13em;">SECURITY 04</span>
-            <span class="pill-yes">100% Local</span>
-          </div>
-          <h3>Zero-Upload Client-Side Privacy</h3>
-          <p>Org charts, headcount splits, and leadership rosters are highly confidential. Every parse, geometric layout pass, and PPTX export runs inside the local browser with zero cloud transmission.</p>
-        </div>
-        <div style="margin-top:10px;padding-top:8px;border-top:1.5px dashed rgba(31,58,138,.4);display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;opacity:.8;">
-          <span>PRIVACY: CLIENT-SIDE ONLY</span><span>ZERO CLOUD UPLOAD</span>
-        </div>
-      </article>
-    </div>
-
-    <div class="reuse-banner">
-      <div class="scribble" style="font-size:clamp(20px,1.65vw,25px);">
-        → Next roadmap step: wire directly into enterprise HRIS master-data APIs for <span class="u">zero-touch monthly refreshes</span>!
+    <div class="slide-body">
+      <div class="sec-head">
+        <h2 class="sec-title">One Roster Sheet — Four High-Frequency OD Scenarios</h2>
+        <div class="scribble" style="transform:rotate(-1.4deg);">HRIS-agnostic — fits <span class="u">any multi-tier enterprise</span></div>
       </div>
-      <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;white-space:nowrap;">READY TO SCALE</span>
+
+      <div class="reuse-grid">
+        <article class="pinned-card reuse-card">
+          <svg class="pin-svg" width="84" height="26" style="top:-13px;right:18px;transform:rotate(10deg);"><use href="#pin"/></svg>
+          <div>
+            <div class="reuse-top">
+              <span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.13em;">SCENARIO 01</span>
+              <span class="pill-yes">Monthly Cadence</span>
+            </div>
+            <h3>Monthly Business &amp; Org Reviews</h3>
+            <p>Before every operating review or leadership rotation, refresh the standard Excel roster and drop it in — dozens of Tier-1 charts update simultaneously with reconciled headcount.</p>
+          </div>
+          <div class="reuse-card-foot">
+            <span>ROLE: HRBP / OD / HR OPS</span><span>CADENCE: MONTHLY</span>
+          </div>
+        </article>
+
+        <article class="pinned-card alt reuse-card tilt-l">
+          <div>
+            <div class="reuse-top">
+              <span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.13em;">SCENARIO 02</span>
+              <span class="pill-part">Exec Briefings</span>
+            </div>
+            <h3>Executive Strategy &amp; Workforce Mix Reviews</h3>
+            <p>Scan division-wide headcount and spans of control from the merged panorama view, then drill into individual hubs to inspect full-time vs. contractor ratios and average tenure.</p>
+          </div>
+          <div class="reuse-card-foot">
+            <span>OUTPUT: 16:9 VECTOR PPTX</span><span>DUAL VIEW</span>
+          </div>
+        </article>
+
+        <article class="pinned-card alt2 reuse-card">
+          <svg class="pin-svg" width="82" height="28" style="top:-15px;left:20px;transform:rotate(-13deg);"><use href="#pin-open"/></svg>
+          <div>
+            <div class="reuse-top">
+              <span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.13em;">SCENARIO 03</span>
+              <span class="pill-part">What-If Modeling</span>
+            </div>
+            <h3>Reorg &amp; Merger Scenario Planning</h3>
+            <p>When exploring team splits, consolidations, or new business lines, OD partners tweak a few spreadsheet rows and compare visual options live instead of debating raw tables.</p>
+          </div>
+          <div class="reuse-card-foot">
+            <span>WHAT-IF SIMULATION</span><span>3-SECOND ITERATION</span>
+          </div>
+        </article>
+
+        <article class="pinned-card reuse-card">
+          <div>
+            <div class="reuse-top">
+              <span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.13em;">SECURITY 04</span>
+              <span class="pill-yes">100% Local</span>
+            </div>
+            <h3>Zero-Upload Client-Side Privacy</h3>
+            <p>Org charts, headcount splits, and leadership rosters are highly confidential. Every parse, geometric layout pass, and PPTX export runs inside the local browser with zero cloud transmission.</p>
+          </div>
+          <div class="reuse-card-foot">
+            <span>PRIVACY: CLIENT-SIDE ONLY</span><span>ZERO CLOUD UPLOAD</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="reuse-banner">
+        <div class="scribble" style="font-size:clamp(20px,1.65vw,25px);">
+          → Next roadmap step: wire directly into enterprise HRIS master-data APIs for <span class="u">zero-touch monthly refreshes</span>!
+        </div>
+        <span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;white-space:nowrap;">READY TO SCALE</span>
+      </div>
     </div>
 
     <footer class="footer-chrome">
@@ -2297,7 +2484,7 @@ window.__loadPptxFallback = function() {
           <li><strong>Sole Designer &amp; Builder:</strong> Pepe Yeung (workflow discovery → layout algorithm → client-side vector PPTX engine)</li>
           <li><strong>Recognition:</strong> 2026 All-Hands AI Innovation Awards · Best Employee Empowerment Award (2 winners out of 157 submissions)</li>
           <li><strong>Companion Award Case:</strong> AI Onboarding Document Archive Assistant (Outstanding AI Case · Top 5 of 157)</li>
-          <li><strong>Desensitization Note:</strong> "Pepe's Company" and every team, name, and headcount figure on this page are fictional demonstration data — zero confidential records.</li>
+          <li><strong>Desensitization Note:</strong> "Pepe's Cafe" and every team, name, and headcount figure on this page are fictional coffee-chain demonstration data — zero confidential records.</li>
         </ul>
       </aside>
     </main>
@@ -2324,123 +2511,123 @@ window.__loadPptxFallback = function() {
 
 <script>
 /* ============================================================================
-   1. PRESET VIRTUAL DATA — 100% DESENSITIZED "PEPE'S COMPANY" (NATIVE ENGLISH)
+   1. PRESET VIRTUAL DATA — 100% DESENSITIZED "PEPE'S CAFE" (NATIVE ENGLISH)
 ============================================================================ */
 const PRESET_TEMPLATES = [
   {
-    id: 'commercial',
+    id: 'stores',
     mode: 'single',
-    fileBase: 'PepeCompany_Regional_Commercial_Hub',
-    divisionName: 'Regional Commercial Hub',
+    fileBase: 'PepesCafe_Metro_Store_Operations',
+    divisionName: 'Metro Store Operations Hub',
     centers: [
       {
-        name: 'Regional Commercial Hub',
+        name: 'Metro Store Operations Hub',
         tenure: 4.2,
-        mgmtMain: 'Alex Chen',
-        mgmtDeps: 'Maya Lin',
+        mgmtMain: 'Carmen Chan',
+        mgmtDeps: 'Jason Wong',
         cats: { formal: 132, outsource: 6, intern: 10, advisor: 0 },
         depts: [
-          { n: 'North America Sales', l: 'Daniel Brooks' },
-          { n: 'EMEA Commercial', l: 'Sophie Laurent' },
-          { n: 'APAC Growth', l: 'Kenji Sato' },
-          { n: 'LATAM Channels', l: 'Elena Alvarez' },
-          { n: 'Enterprise Key Accts', l: 'Marcus Reed' }
+          { n: 'Central Flagship', l: 'Kelvin Lam' },
+          { n: 'Harbourfront District', l: 'Fiona Ho' },
+          { n: 'Midtown Express', l: 'Marcus Lee' },
+          { n: 'Financial Core', l: 'Chloe Ng' },
+          { n: 'Corporate Catering', l: 'Raymond Cheung' }
         ]
       }
     ]
   },
   {
-    id: 'rnd',
+    id: 'roastery',
     mode: 'single',
-    fileBase: 'PepeCompany_Global_Product_RD_14Teams',
-    divisionName: 'Global Product & R&D',
+    fileBase: 'PepesCafe_Roastery_Supply_Chain_14Teams',
+    divisionName: 'Roastery & Supply Chain Hub',
     centers: [
       {
-        name: 'Global Product & R&D',
+        name: 'Roastery & Supply Chain Hub',
         tenure: 3.6,
-        mgmtMain: 'Rachel Park',
-        mgmtDeps: 'Liam Patel, Nora Lind',
+        mgmtMain: 'Tiffany Tse',
+        mgmtDeps: 'Vincent Kwok, Michelle Lau',
         cats: { formal: 214, outsource: 18, intern: 22, advisor: 4 },
         depts: [
-          { n: 'Core Infrastructure', l: 'Owen Carter' },
-          { n: 'AI & ML Platform', l: 'Priya Nair' },
-          { n: 'Product Strategy', l: 'Lucas Meyer' },
-          { n: 'Web Experience', l: 'Chloe Bennett' },
-          { n: 'Data Intelligence', l: 'Ethan Kim' },
-          { n: 'QA & Reliability', l: 'Hannah Ross' },
-          { n: 'Security & Trust', l: 'Victor Silva' },
-          { n: 'Mobile Apps', l: 'Zoe Campbell' },
-          { n: 'Design Systems', l: 'Noah Wright' },
-          { n: 'Partner Ecosystem', l: 'Claire Dubois' },
-          { n: 'Localization Ops', l: 'Tariq Hassan' },
-          { n: 'Commerce Platform', l: 'Grace Liu' },
-          { n: 'DevOps & SRE', l: 'Ryan Cooper' },
-          { n: 'Applied R&D Lab', l: 'Mia Foster' }
+          { n: 'Green Bean Sourcing', l: 'Bosco Tang' },
+          { n: 'Artisan Roasting', l: 'Hazel Poon' },
+          { n: 'Seasonal Drinks R&D', l: 'Kenneth Mok' },
+          { n: 'Bakery & Pastry', l: 'Joanne Tsang' },
+          { n: 'Cold Chain Logistics', l: 'Stanley Yip' },
+          { n: 'Food Safety & QA', l: 'Serena Tam' },
+          { n: 'Packaging Design', l: 'Terence Chow' },
+          { n: 'Espresso Tech Eng', l: 'Wendy Hui' },
+          { n: 'Mobile Order App', l: 'Patrick Yu' },
+          { n: 'Barista Academy', l: 'Sharon Leung' },
+          { n: 'Loyalty & CRM', l: 'Alvin Ip' },
+          { n: 'Central Kitchen', l: 'Cathy Ma' },
+          { n: 'Store Standards QA', l: 'Derek Lo' },
+          { n: 'Eco Packaging Lab', l: 'Benson Koo' }
         ]
       }
     ]
   },
   {
-    id: 'division',
+    id: 'group',
     mode: 'panorama',
-    fileBase: 'PepeCompany_Innovation_Group_Panorama',
-    divisionName: 'Innovation Business Group (4-Hub Panorama)',
+    fileBase: 'PepesCafe_Omnichannel_Group_Panorama',
+    divisionName: 'Omnichannel Group (4-Hub Panorama)',
     centers: [
       {
-        name: 'Americas Hub',
+        name: 'Metro Flagship Stores',
         tenure: 4.5,
-        mgmtMain: 'Alex Chen',
-        mgmtDeps: 'Maya Lin',
+        mgmtMain: 'Carmen Chan',
+        mgmtDeps: 'Jason Wong',
         cats: { formal: 68, outsource: 4, intern: 6, advisor: 0 },
         depts: [
-          { n: 'US Direct Sales', l: 'Daniel Brooks' },
-          { n: 'Canada Channels', l: 'Claire Martin' },
-          { n: 'LATAM Ops', l: 'Carlos Vega' },
-          { n: 'Delivery Desk', l: 'Hannah Ross' },
-          { n: 'Solutions Arch', l: 'Marcus Reed' },
-          { n: 'Customer Success', l: 'Grace Liu' }
+          { n: 'Central Flagship', l: 'Kelvin Lam' },
+          { n: 'Harbourfront', l: 'Fiona Ho' },
+          { n: 'Midtown Express', l: 'Marcus Lee' },
+          { n: 'West Rail Hub', l: 'Chloe Ng' },
+          { n: 'Civic Plaza', l: 'Raymond Cheung' },
+          { n: 'Office Catering', l: 'Bosco Tang' }
         ]
       },
       {
-        name: 'EMEA Hub',
+        name: 'Neighborhood & Transit',
         tenure: 4.1,
-        mgmtMain: 'Sophie Laurent',
-        mgmtDeps: 'Lucas Meyer',
+        mgmtMain: 'Tiffany Tse',
+        mgmtDeps: 'Vincent Kwok',
         cats: { formal: 74, outsource: 5, intern: 8, advisor: 1 },
         depts: [
-          { n: 'UK & Nordics', l: 'Nora Lind' },
-          { n: 'DACH Enterprise', l: 'Felix Weber' },
-          { n: 'Alliances', l: 'Chloe Bennett' },
-          { n: 'EMEA Delivery', l: 'Tariq Hassan' },
-          { n: 'RevOps Desk', l: 'Mia Foster' }
+          { n: 'Suburban Commons', l: 'Hazel Poon' },
+          { n: 'Airport Concourse', l: 'Kenneth Mok' },
+          { n: 'Drive-Thru Lanes', l: 'Stanley Yip' },
+          { n: 'Campus Kiosks', l: 'Serena Tam' },
+          { n: 'New Store Rollout', l: 'Terence Chow' }
         ]
       },
       {
-        name: 'Product & AI Hub',
+        name: 'Roastery & Supply Hub',
         tenure: 3.4,
-        mgmtMain: 'Rachel Park',
-        mgmtDeps: 'Victor Silva',
+        mgmtMain: 'Michelle Lau',
+        mgmtDeps: 'Wendy Hui',
         cats: { formal: 92, outsource: 10, intern: 12, advisor: 2 },
         depts: [
-          { n: 'AI Engine', l: 'Priya Nair' },
-          { n: 'Platform Eng', l: 'Owen Carter' },
-          { n: 'Product Design', l: 'Noah Wright' },
-          { n: 'Quality Eng', l: 'Zoe Campbell' },
-          { n: 'Data Arch', l: 'Ethan Kim' },
-          { n: 'AppSec', l: 'Ryan Cooper' }
+          { n: 'Artisan Roasting', l: 'Joanne Tsang' },
+          { n: 'Cold Chain Ops', l: 'Cathy Ma' },
+          { n: 'Central Kitchen', l: 'Derek Lo' },
+          { n: 'Food Safety QA', l: 'Benson Koo' },
+          { n: 'Espresso Tech', l: 'Alvin Ip' },
+          { n: 'Barista Academy', l: 'Sharon Leung' }
         ]
       },
       {
-        name: 'APAC Expansion Hub',
+        name: 'Digital & RTD Retail',
         tenure: 3.9,
-        mgmtMain: 'Kenji Sato',
+        mgmtMain: 'Chloe Ng',
         mgmtDeps: '',
         cats: { formal: 42, outsource: 3, intern: 4, advisor: 2 },
         depts: [
-          { n: 'SEA Markets', l: 'Liam Patel' },
-          { n: 'ANZ Partners', l: 'Olivia Grant' },
-          { n: 'Cross-Border Reg', l: 'Claire Dubois' },
-          { n: 'Field Delivery', l: 'Samir Roy' }
+          { n: 'RTD Bottled Coffee', l: 'Mandy Fung' },
+          { n: 'Drip Bag E-Com', l: 'Gavin Mak' },
+          { n: 'Order-Ahead App', l: 'Patrick Yu' },
+          { n: 'Bean Club Loyalty', l: 'Ruby Siu' }
         ]
       }
     ]
@@ -2507,6 +2694,7 @@ const el = {
 };
 
 function showToast(msg) {
+  if (window.__suppressToast) return;
   el.toast.textContent = msg;
   el.toast.classList.add('show');
   clearTimeout(showToast._t);
@@ -2877,7 +3065,7 @@ function renderCorporateSlideInto(container, snap, viewMode, singleIdx, isZoomed
           }).join('')}
         </div>
       </div>
-      <div class="c-foot">Pepe's Company · As of ${dateTag}</div>
+      <div class="c-foot">Pepe's Cafe · As of ${dateTag}</div>
     `;
     container.querySelectorAll('.pano-card').forEach(card => {
       card.addEventListener('click', () => {
@@ -2944,7 +3132,7 @@ function renderCorporateSlideInto(container, snap, viewMode, singleIdx, isZoomed
         `).join('')}
       </div>
     </div>
-    <div class="c-foot" style="font-size:${isZoomed ? '10.5px' : '8px'};">Pepe's Company · As of ${dateTag}</div>
+    <div class="c-foot" style="font-size:${isZoomed ? '10.5px' : '8px'};">Pepe's Cafe · As of ${dateTag}</div>
   `;
 
   requestAnimationFrame(() => {
@@ -3045,7 +3233,7 @@ function buildVectorPptxDeck(PptxCtor, snap) {
   const pptx = new PptxCtor();
   pptx.layout = 'LAYOUT_WIDE'; // 13.333 x 7.5 in
   pptx.author = 'Pepe Yeung';
-  pptx.company = "Pepe's Company";
+  pptx.company = "Pepe's Cafe";
   pptx.title = `${snap.divisionName} — Org Structure Overview`;
 
   const BLUE = '4874CB';
@@ -3061,10 +3249,10 @@ function buildVectorPptxDeck(PptxCtor, snap) {
   const sCover = pptx.addSlide();
   sCover.background = { color: DARK_BLUE };
   sCover.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 0.14, h: 7.5, fill: { color: ORANGE }, line: { color: ORANGE, width: 0 } });
-  sCover.addShape(pptx.ShapeType.ellipse, { x: 9.2, y: -1.4, w: 5.4, h: 5.4, fill: { color: BLUE, transparency: 45 }, line: { transparency: 100 } });
-  sCover.addShape(pptx.ShapeType.ellipse, { x: 10.6, y: 4.5, w: 3.4, h: 3.4, fill: { color: '6B93E0', transparency: 55 }, line: { transparency: 100 } });
-  sCover.addText("PEPE'S COMPANY · ORGANIZATIONAL STRUCTURE", { x: 1.0, y: 1.7, w: 10.5, h: 0.4, fontSize: 13, color: 'C7D6F5', charSpacing: 3, fontFace: FONT });
-  sCover.addText(`Pepe's Company\n${snap.divisionName}`, { x: 1.0, y: 2.3, w: 10.8, h: 2.0, fontSize: 38, bold: true, color: WHITE, fontFace: FONT, lineSpacingMultiple: 1.15 });
+  sCover.addShape(pptx.ShapeType.ellipse, { x: 8.6, y: 0.25, w: 4.45, h: 4.45, fill: { color: BLUE, transparency: 45 }, line: { transparency: 100 } });
+  sCover.addShape(pptx.ShapeType.ellipse, { x: 10.15, y: 4.2, w: 2.95, h: 2.95, fill: { color: '6B93E0', transparency: 55 }, line: { transparency: 100 } });
+  sCover.addText("PEPE'S CAFE · ORGANIZATIONAL STRUCTURE", { x: 1.0, y: 1.7, w: 10.5, h: 0.4, fontSize: 13, color: 'C7D6F5', charSpacing: 3, fontFace: FONT });
+  sCover.addText(`Pepe's Cafe\n${snap.divisionName}`, { x: 1.0, y: 2.3, w: 10.8, h: 2.0, fontSize: 38, bold: true, color: WHITE, fontFace: FONT, lineSpacingMultiple: 1.15 });
   sCover.addText('Generated via Multi-Tier Org Panorama Engine (100% native editable vector boxes & connectors)', { x: 1.0, y: 4.65, w: 10.5, h: 0.5, fontSize: 15, color: 'DCE6FA', fontFace: FONT });
   sCover.addText(`Pepe Yeung · As of ${dateTag}`, { x: 8.6, y: 6.75, w: 4.2, h: 0.35, align: 'right', fontSize: 11, color: 'B4C7EB', fontFace: FONT });
 
@@ -3177,7 +3365,7 @@ function buildVectorPptxDeck(PptxCtor, snap) {
       });
     }
 
-    s.addText(`Pepe's Company · As of ${dateTag}`, { x: 9.2, y: 7.05, w: 3.6, h: 0.28, align: 'right', fontSize: 9, color: 'AEB8C6', fontFace: FONT });
+    s.addText(`Pepe's Cafe · As of ${dateTag}`, { x: 9.2, y: 7.05, w: 3.6, h: 0.28, align: 'right', fontSize: 9, color: 'AEB8C6', fontFace: FONT });
   }
 
   // --- OPTIONAL PANORAMA MERGED SLIDE (Preset 3) ---
@@ -3194,11 +3382,11 @@ function buildVectorPptxDeck(PptxCtor, snap) {
 
     const cols = 2, gapX = 0.28, gapY = 0.24;
     const cardW = (12.23 - gapX) / 2;
-    const cardH = 2.82;
+    const cardH = 2.76;
     snap.centers.slice(0, 4).forEach((c, idx) => {
       const r = Math.floor(idx / cols), ci = idx % cols;
       const cx = 0.55 + ci * (cardW + gapX);
-      const cy = 1.18 + r * (cardH + gapY);
+      const cy = 1.14 + r * (cardH + gapY);
       sp.addShape(pptx.ShapeType.rect, { x: cx, y: cy, w: cardW, h: cardH, fill: { color: 'FAFBFD' }, line: { color: 'C6D4EA', width: 1 } });
       sp.addShape(pptx.ShapeType.rect, { x: cx, y: cy, w: cardW, h: 0.42, fill: { color: BLUE }, line: { color: BLUE, width: 0 } });
       sp.addText(`${c.name}  ·  ${sumCenter(c)} pax (Avg ${c.tenure}y)`, {
@@ -3220,7 +3408,7 @@ function buildVectorPptxDeck(PptxCtor, snap) {
         sp.addText(d.l || '—', { x: sx + 0.03, y: sy + 0.4, w: subW - 0.06, h: 0.42, align: 'center', valign: 'middle', fontSize: 8.5, color: INK, fontFace: FONT });
       });
     });
-    sp.addText(`Pepe's Company · As of ${dateTag}`, { x: 9.2, y: 7.05, w: 3.6, h: 0.28, align: 'right', fontSize: 9, color: 'AEB8C6', fontFace: FONT });
+    sp.addText(`Pepe's Cafe · As of ${dateTag}`, { x: 9.2, y: 7.05, w: 3.6, h: 0.28, align: 'right', fontSize: 9, color: 'AEB8C6', fontFace: FONT });
   }
 
   snap.centers.forEach(c => addOrgVectorSlide(c));
@@ -3342,7 +3530,9 @@ if (location.protocol === 'file:') {
 }
 if (qs.get('demo') === '1') {
   if (qs.get('preset')) loadPreset(Number(qs.get('preset')));
+  window.__suppressToast = true;
   document.getElementById('btn-save-xl').click();
+  window.__suppressToast = false;
   renderedSnapshot = deepClone(savedSnapshot);
   resultViewMode = renderedSnapshot.mode === 'panorama' ? 'panorama' : 'single';
   resultSingleCenterIdx = 0;

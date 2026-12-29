@@ -7,7 +7,9 @@
 <title>Pepe Yeung | 多级组织全景看板与架构图自动化生成器</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Mono:wght@400;500&family=LXGW+WenKai+TC&family=Long+Cang&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Mono:wght@400;500&family=Long+Cang&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-bold.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js" onerror="window.__loadPptxFallback()"></script>
 <script>
 window.__loadPptxFallback = function() {
@@ -33,8 +35,8 @@ window.__loadPptxFallback = function() {
     --corp-orange: #E6724B;
     --corp-dark: #0F1423;
     --corp-grey: #76879B;
-    --font-display: 'Space Grotesk', 'LXGW WenKai TC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
-    --font-body: 'Space Grotesk', 'LXGW WenKai TC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+    --font-display: 'Space Grotesk', 'LXGW WenKai', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+    --font-body: 'Space Grotesk', 'LXGW WenKai', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
     --font-script: 'Caveat', 'Long Cang', 'KaiTi', cursive;
     --font-mono: 'DM Mono', ui-monospace, Consolas, monospace;
     --font-corp: 'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif;
@@ -67,7 +69,7 @@ window.__loadPptxFallback = function() {
   body[data-only="5"] #s5,
   body[data-only="6"] #s6,
   body[data-only="7"] #s7 { display: flex !important; }
-  body[data-only] { overflow: hidden; }
+  body[data-only] { overflow-x: hidden; overflow-y: auto; }
 
   /* ===== PERSISTENT PORTFOLIO CHROME ===== */
   .progress-track {
@@ -156,12 +158,19 @@ window.__loadPptxFallback = function() {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: clamp(26px, 3.6vh, 42px) clamp(38px, 4.4vw, 66px) clamp(22px, 2.8vh, 34px);
+    padding: clamp(22px, 3vh, 36px) clamp(38px, 4.4vw, 66px) clamp(18px, 2.4vh, 28px);
     background:
       radial-gradient(120% 90% at 20% 10%, rgba(255, 255, 255, 0.22), transparent 60%),
       radial-gradient(140% 100% at 80% 95%, rgba(0, 0, 0, 0.06), transparent 55%),
       var(--paper);
-    overflow: hidden;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+  .slide-body {
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(14px, 1.9vh, 22px);
   }
   .slide::before {
     content: "";
@@ -182,6 +191,7 @@ window.__loadPptxFallback = function() {
       radial-gradient(80% 80% at 15% 85%, rgba(239, 229, 106, 0.08), transparent 55%),
       var(--ink-deep);
     color: var(--paper);
+    overflow: clip;
   }
   .slide-ink::before {
     opacity: 0.22;
@@ -354,18 +364,18 @@ window.__loadPptxFallback = function() {
     justify-content: space-between;
     align-items: flex-end;
     gap: 16px;
-    margin: 6px 0 clamp(12px, 1.8vh, 20px);
+    margin: 2px 0 clamp(6px, 1vh, 12px);
     flex-shrink: 0;
   }
   .sec-title {
     font-family: var(--font-display);
-    font-size: clamp(23px, 2.35vw, 37px);
+    font-size: clamp(26px, 2.5vw, 40px);
     font-weight: 700;
-    line-height: 1.18;
-    letter-spacing: -0.02em;
+    line-height: 1.2;
+    letter-spacing: 0;
   }
   .sec-head .scribble {
-    font-size: clamp(18px, 1.45vw, 21px) !important;
+    font-size: clamp(19px, 1.5vw, 23px) !important;
     white-space: nowrap;
     flex-shrink: 0;
   }
@@ -380,17 +390,17 @@ window.__loadPptxFallback = function() {
   }
   .cover-title {
     font-family: var(--font-display);
-    font-size: clamp(34px, 4vw, 60px);
+    font-size: clamp(36px, 4.2vw, 64px);
     font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    margin: 14px 0 14px;
+    line-height: 1.16;
+    letter-spacing: -0.01em;
+    margin: 12px 0 14px;
   }
   .cover-lead {
-    font-size: clamp(14.5px, 1.12vw, 17.5px);
-    line-height: 1.66;
-    max-width: 580px;
-    margin-bottom: 16px;
+    font-size: clamp(15px, 1.08vw, 17px);
+    line-height: 1.68;
+    max-width: 590px;
+    margin-bottom: 14px;
   }
   .cover-actions {
     display: flex;
@@ -423,57 +433,57 @@ window.__loadPptxFallback = function() {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: clamp(14px, 1.8vw, 24px);
-    margin-top: clamp(12px, 1.8vh, 20px);
-    margin-bottom: 6px;
+    margin-top: clamp(10px, 1.5vh, 18px);
+    margin-bottom: 4px;
     flex-shrink: 0;
   }
   .note-mini .note-tag {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 11.5px;
     letter-spacing: 0.13em;
     text-transform: uppercase;
     opacity: 0.72;
     margin-bottom: 4px;
   }
   .note-mini h3 {
-    font-size: clamp(19px, 1.7vw, 25px);
+    font-size: clamp(19px, 1.55vw, 25px);
     font-weight: 700;
-    margin-bottom: 4px;
-    line-height: 1.18;
+    margin-bottom: 5px;
+    line-height: 1.22;
   }
   .note-mini p {
-    font-size: clamp(12.5px, 0.94vw, 14.5px);
-    line-height: 1.48;
+    font-size: clamp(14.5px, 1.02vw, 16px);
+    line-height: 1.6;
   }
 
   /* ===== SCREEN 02: DOUBLE DILEMMA ===== */
   .table-card {
     padding: 0;
     overflow: visible;
-    margin-bottom: clamp(16px, 2.2vh, 24px);
+    margin-bottom: 0;
   }
   .table-clip {
-    overflow: hidden;
+    overflow-x: auto;
     border-radius: 3px;
   }
   .cmp-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: clamp(12.5px, 0.98vw, 15px);
+    font-size: clamp(14.5px, 1.04vw, 16px);
   }
   .cmp-table th, .cmp-table td {
-    padding: clamp(10px, 1.3vh, 14px) clamp(12px, 1.3vw, 18px);
+    padding: clamp(10px, 1.2vh, 13px) clamp(12px, 1.3vw, 18px);
     text-align: left;
     border-bottom: 1.5px solid rgba(31, 58, 138, 0.4);
     border-right: 1.5px solid rgba(31, 58, 138, 0.4);
-    line-height: 1.42;
+    line-height: 1.55;
   }
   .cmp-table th:last-child, .cmp-table td:last-child { border-right: none; }
   .cmp-table tr:last-child td { border-bottom: none; }
   .cmp-table thead th {
     background: var(--paper-2);
     font-family: var(--font-mono);
-    font-size: 11.5px;
+    font-size: 12px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
@@ -485,72 +495,126 @@ window.__loadPptxFallback = function() {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: clamp(18px, 2.2vw, 28px);
-    flex: 1;
-    min-height: 0;
-    margin-bottom: 6px;
   }
   .pain-card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
   }
   .pain-big {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(32px, 3vw, 46px);
+    font-size: clamp(30px, 2.8vw, 44px);
     font-weight: 700;
-    line-height: 1.05;
+    line-height: 1.08;
     margin: 6px 0 10px;
   }
   .pain-list {
     padding-left: 18px;
-    font-size: clamp(13px, 0.98vw, 15px);
-    line-height: 1.65;
+    font-size: clamp(14.5px, 1.04vw, 16px);
+    line-height: 1.66;
   }
-  .pain-list li { margin-bottom: 4px; }
+  .pain-list li { margin-bottom: 5px; }
 
   /* ===== SCREEN 03: CORE ENGINE MECHANICS ===== */
   .engine-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: clamp(16px, 2vw, 26px);
-    flex: 1;
-    min-height: 0;
-    margin-bottom: 6px;
+    gap: clamp(16px, 2vw, 24px);
+    align-items: stretch;
   }
   .engine-card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    padding: clamp(18px, 2vh, 24px) clamp(18px, 1.9vw, 24px);
   }
   .step-num-script {
     font-family: 'Caveat', cursive;
-    font-size: clamp(44px, 3.8vw, 58px);
+    font-size: clamp(46px, 3.8vw, 60px);
     font-weight: 700;
-    line-height: 0.84;
-    margin-bottom: 8px;
+    line-height: 0.86;
+    margin-bottom: 6px;
   }
   .engine-card h3 {
-    font-size: clamp(18px, 1.55vw, 24px);
+    font-size: clamp(19px, 1.55vw, 25px);
     font-weight: 700;
+    line-height: 1.24;
     margin-bottom: 8px;
   }
   .engine-card p {
-    font-size: clamp(13px, 0.96vw, 14.5px);
-    line-height: 1.56;
+    font-size: clamp(14.5px, 1.04vw, 16px);
+    line-height: 1.62;
     margin-bottom: 10px;
   }
   .engine-bullets {
     padding-left: 18px;
-    font-size: clamp(12.5px, 0.92vw, 14px);
-    line-height: 1.62;
+    font-size: clamp(14.5px, 1.02vw, 15.8px);
+    line-height: 1.6;
+    margin-bottom: 12px;
   }
-  .engine-bullets li { margin-bottom: 4px; }
+  .engine-bullets li { margin-bottom: 5px; }
+  .spec-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+  .spec-chip {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border: 1.2px solid var(--ink);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--ink);
+    letter-spacing: 0.03em;
+  }
   .card-margin-foot {
     margin-top: 12px;
     padding-top: 10px;
     border-top: 1.5px dashed rgba(31, 58, 138, 0.42);
-    font-size: clamp(18px, 1.45vw, 22px);
+    font-size: clamp(19px, 1.45vw, 23px);
     transform: rotate(-1.2deg);
+  }
+  .pain-card .card-margin-foot,
+  .roi-card .card-margin-foot {
+    margin-top: auto;
+  }
+  .engine-pipeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    padding: clamp(12px, 1.5vh, 16px) clamp(16px, 1.8vw, 22px);
+  }
+  .pipe-stage {
+    padding: 2px 14px;
+    border-right: 1.5px dashed rgba(31, 58, 138, 0.38);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .pipe-stage:first-child { padding-left: 4px; }
+  .pipe-stage:last-child { border-right: none; padding-right: 4px; }
+  .pipe-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .pipe-num {
+    font-family: 'Caveat', cursive;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .pipe-title {
+    font-size: clamp(14.5px, 1.05vw, 16.5px);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .pipe-desc {
+    font-size: clamp(14px, 0.98vw, 15px);
+    line-height: 1.5;
+    opacity: 0.88;
   }
 
   /* ===== SCREEN 04: LIVE INTERACTIVE SANDBOX ===== */
@@ -971,7 +1035,7 @@ window.__loadPptxFallback = function() {
     display: flex;
     align-items: center;
     gap: 5px;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     flex-shrink: 0;
   }
   .mini-tool-btn {
@@ -1123,7 +1187,7 @@ window.__loadPptxFallback = function() {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
-    max-height: 100%;
+    max-width: 100%;
     background: #FFFFFF;
     border: 1.5px solid #B6C6E0;
     box-shadow: 0 6px 20px rgba(15, 20, 35, 0.12);
@@ -1241,7 +1305,8 @@ window.__loadPptxFallback = function() {
     display: flex;
     align-items: center;
     justify-content: center;
-    word-break: break-all;
+    word-break: normal;
+    overflow-wrap: break-word;
   }
   .c-vstem {
     width: 1.5px;
@@ -1350,18 +1415,19 @@ window.__loadPptxFallback = function() {
     display: grid;
     grid-template-columns: 0.96fr 1.04fr;
     gap: clamp(18px, 2.4vw, 32px);
-    flex: 1;
-    min-height: 0;
-    margin-bottom: 6px;
+    align-items: stretch;
   }
   .roi-card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+  }
+  .roi-card p {
+    font-size: clamp(14.5px, 1.04vw, 16.2px);
+    line-height: 1.65;
   }
   .roi-hero-num {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(46px, 4.8vw, 72px);
+    font-size: clamp(46px, 4.6vw, 70px);
     font-weight: 700;
     line-height: 0.95;
     letter-spacing: -0.03em;
@@ -1387,7 +1453,7 @@ window.__loadPptxFallback = function() {
   .bar-meta {
     display: flex;
     justify-content: space-between;
-    font-size: 12.5px;
+    font-size: clamp(13.5px, 0.98vw, 15px);
     font-weight: 600;
   }
   .bar-rail {
@@ -1410,25 +1476,22 @@ window.__loadPptxFallback = function() {
     background: var(--cream);
     border: 1.5px solid var(--ink);
     border-radius: 3px;
-    padding: 8px 6px;
+    padding: 9px 6px;
     text-align: center;
   }
-  .f-box strong { display: block; font-size: 17px; }
-  .f-box span { font-size: 11px; opacity: 0.8; }
+  .f-box strong { display: block; font-size: clamp(16px, 1.25vw, 19px); }
+  .f-box span { font-size: 12px; opacity: 0.84; }
 
   /* ===== SCREEN 06: REUSABILITY & PRIVACY ===== */
   .reuse-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: clamp(16px, 2vw, 24px);
-    flex: 1;
-    min-height: 0;
-    margin-bottom: 12px;
+    align-items: stretch;
   }
   .reuse-card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
   }
   .reuse-top {
     display: flex;
@@ -1437,13 +1500,24 @@ window.__loadPptxFallback = function() {
     margin-bottom: 6px;
   }
   .reuse-card h3 {
-    font-size: clamp(18px, 1.55vw, 23px);
+    font-size: clamp(19px, 1.55vw, 25px);
     font-weight: 700;
+    line-height: 1.25;
     margin-bottom: 8px;
   }
   .reuse-card p {
-    font-size: clamp(13px, 0.98vw, 15px);
-    line-height: 1.6;
+    font-size: clamp(14.5px, 1.04vw, 16px);
+    line-height: 1.65;
+  }
+  .reuse-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1.5px dashed rgba(31,58,138,.4);
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    opacity: .82;
   }
   .reuse-banner {
     border: 1.5px dashed var(--ink);
@@ -1467,16 +1541,16 @@ window.__loadPptxFallback = function() {
   }
   .closing-title {
     font-family: var(--font-display);
-    font-size: clamp(34px, 4vw, 60px);
+    font-size: clamp(36px, 4.2vw, 64px);
     font-weight: 700;
     line-height: 1.18;
     color: var(--paper);
     margin: 18px 0 18px;
   }
   .closing-sub {
-    font-size: clamp(15px, 1.15vw, 18px);
-    line-height: 1.72;
-    color: rgba(239, 229, 106, 0.85);
+    font-size: clamp(15px, 1.12vw, 17.5px);
+    line-height: 1.7;
+    color: rgba(239, 229, 106, 0.88);
     max-width: 600px;
     margin-bottom: 24px;
   }
@@ -1494,7 +1568,7 @@ window.__loadPptxFallback = function() {
     box-shadow: 6px 7px 0 0 rgba(239, 229, 106, 0.3);
   }
   .closing-card h3 {
-    font-size: 22px;
+    font-size: clamp(20px, 1.55vw, 24px);
     color: var(--paper);
     margin-bottom: 10px;
   }
@@ -1503,9 +1577,9 @@ window.__loadPptxFallback = function() {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    font-size: 14px;
-    color: rgba(239, 229, 106, 0.88);
-    line-height: 1.5;
+    font-size: clamp(14.5px, 1.02vw, 16px);
+    color: rgba(239, 229, 106, 0.9);
+    line-height: 1.6;
   }
   .closing-list li {
     padding-top: 10px;
@@ -1581,12 +1655,49 @@ window.__loadPptxFallback = function() {
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  @media (min-width: 1025px) {
+    .excel-scroll { max-height: clamp(195px, 31vh, 340px); }
+  }
+
   @media (max-width: 1024px) {
-    .slide { height: auto; min-height: 100vh; padding: 24px 20px; }
+    .slide { height: auto; min-height: 100vh; padding: 24px 22px; }
+    .sec-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .sec-head .scribble { white-space: normal; font-size: 19px !important; }
     .cover-grid, .pain-split, .engine-grid, .sandbox-stage, .roi-grid, .reuse-grid, .closing-main, .cover-notes {
       grid-template-columns: 1fr;
     }
-    .excel-panel { max-height: 520px; }
+    .engine-pipeline { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .pipe-stage { border-right: none; border-bottom: 1.5px dashed rgba(31, 58, 138, 0.35); padding: 4px 4px 10px; }
+    .pipe-stage:nth-last-child(-n+2) { border-bottom: none; padding-bottom: 4px; }
+    .excel-panel { max-height: none; }
+    .excel-scroll { max-height: 260px; }
+    .reuse-banner { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+
+  @media (max-width: 640px) {
+    .slide { padding: 18px 16px; min-height: auto; }
+    .top-chrome, .footer-chrome { flex-wrap: wrap; gap: 6px 12px; font-size: 10.5px; letter-spacing: 0.08em; }
+    .sandbox-top-bar { flex-direction: column; align-items: flex-start; }
+    .pinned-card.alt2, .pinned-card.tilt-l { transform: none; }
+    .cmp-table { min-width: 560px; }
+    .excel-meta-grid { grid-template-columns: repeat(2, 1fr); }
+    .em-cell:nth-child(4n) { border-right: 1px solid #D5E2DA; }
+    .em-cell:nth-child(2n) { border-right: none; }
+    .em-cell.span-2 { grid-column: span 2; }
+    .tray-top { flex-wrap: wrap; }
+    .formula-strip { grid-template-columns: repeat(2, 1fr); }
+    .engine-pipeline { grid-template-columns: 1fr; }
+    .pipe-stage:nth-last-child(-n+2) { border-bottom: 1.5px dashed rgba(31, 58, 138, 0.35); padding-bottom: 10px; }
+    .pipe-stage:last-child { border-bottom: none; padding-bottom: 2px; }
+    .gen-header { flex-direction: column; align-items: flex-start; }
+    .gen-toolbar { width: 100%; flex-wrap: wrap; }
+    .result-status-bar { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .c-hdr { padding: 8px 10px 0; }
+    .c-title { font-size: 12px !important; }
+    .c-sum { font-size: 8px !important; padding: 2px 10px; }
+    .corp-stage { aspect-ratio: auto; min-height: 235px; }
+    .pano-grid { grid-template-columns: 1fr; grid-template-rows: auto; overflow-y: auto; }
+    .toast { max-width: calc(100vw - 32px); text-align: center; }
   }
 </style>
 </head>
@@ -1635,7 +1746,7 @@ window.__loadPptxFallback = function() {
         <svg width="28" height="14"><use href="#mark"/></svg>
         <span>PEPE YEUNG · AI PORTFOLIO 02</span>
       </div>
-      <div>DEMO ENTITY // PEPE'S COMPANY</div>
+      <div>DEMO ENTITY // PEPE'S CAFE</div>
     </header>
 
     <main class="cover-grid">
@@ -1664,43 +1775,43 @@ window.__loadPptxFallback = function() {
           <span class="pill-yes">矢量可编辑</span>
         </div>
 
-        <!-- Live Corporate-Blue Mini Specimen -->
+        <!-- Live Corporate-Blue Mini Specimen (Matches Preset 1: Pepe's Cafe) -->
         <div class="mini-corp-frame">
           <div style="display:flex;align-items:center;margin-bottom:4px;">
             <span style="display:inline-block;width:0;height:0;border-left:8px solid #4874CB;border-top:11px solid transparent;margin-right:6px;"></span>
-            <strong style="font-size:13px;color:#0F1423;">Pepe's Company · 大区营销中心</strong>
+            <strong style="font-size:13px;color:#0F1423;">Pepe's Cafe · 港九门店运营中心</strong>
           </div>
           <div style="height:2px;background:linear-gradient(90deg,#E6724B,#E6724B 28%,rgba(230,114,75,.12));margin-bottom:5px;"></div>
           <div style="font-size:9px;color:#76879B;line-height:1.5;margin-bottom:8px;">
             总人数：148人 · 正式在职：132人，岗位外包：6人，实习生：10人 · 平均司龄：4.2年
           </div>
           <svg viewBox="0 0 380 132" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="64" y="2" width="116" height="34" fill="#4874CB"/>
-            <text x="122" y="23" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">大区营销中心</text>
-            <rect x="180" y="2" width="136" height="34" fill="#FFFFFF" stroke="#4874CB" stroke-width="1.5"/>
-            <text x="188" y="15" fill="#76879B" font-size="8.5">【管理团队】</text>
-            <text x="188" y="28" fill="#0F1423" font-size="9.5" font-weight="700">主：陈知行  副：林疏影</text>
+            <rect x="46" y="2" width="120" height="34" fill="#4874CB"/>
+            <text x="106" y="23" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">港九门店运营中心</text>
+            <rect x="166" y="2" width="168" height="34" fill="#FFFFFF" stroke="#4874CB" stroke-width="1.5"/>
+            <text x="174" y="15" fill="#76879B" font-size="8.5">【管理团队】</text>
+            <text x="174" y="28" fill="#0F1423" font-size="9" font-weight="700">主：Carmen 陈 · 副：Jason 张</text>
             <path d="M190 36 V56 M42 56 H338 M42 56 V70 M116 56 V70 M190 56 V70 M264 56 V70 M338 56 V70" stroke="#4874CB" stroke-width="1.5"/>
             <g font-size="8.5" text-anchor="middle">
-              <rect x="10" y="70" width="64" height="24" fill="#4874CB"/><text x="42" y="85" fill="#fff">华南营销部</text>
+              <rect x="10" y="70" width="64" height="24" fill="#4874CB"/><text x="42" y="85" fill="#fff">中环旗舰店</text>
               <line x1="42" y1="94" x2="42" y2="100" stroke="#4874CB" stroke-width="1.5"/>
-              <rect x="10" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="42" y="115" fill="#0F1423">周景明</text>
+              <rect x="10" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="42" y="115" fill="#0F1423">Kelvin 黄</text>
 
-              <rect x="84" y="70" width="64" height="24" fill="#4874CB"/><text x="116" y="85" fill="#fff">华东营销部</text>
+              <rect x="84" y="70" width="64" height="24" fill="#4874CB"/><text x="116" y="85" fill="#fff">铜锣湾店区</text>
               <line x1="116" y1="94" x2="116" y2="100" stroke="#4874CB" stroke-width="1.5"/>
-              <rect x="84" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="116" y="115" fill="#0F1423">沈清和</text>
+              <rect x="84" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="116" y="115" fill="#0F1423">Fiona 林</text>
 
-              <rect x="158" y="70" width="64" height="24" fill="#4874CB"/><text x="190" y="85" fill="#fff">华北营销部</text>
+              <rect x="158" y="70" width="64" height="24" fill="#4874CB"/><text x="190" y="85" fill="#fff">尖沙咀店区</text>
               <line x1="190" y1="94" x2="190" y2="100" stroke="#4874CB" stroke-width="1.5"/>
-              <rect x="158" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="190" y="115" fill="#0F1423">陆明远</text>
+              <rect x="158" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="190" y="115" fill="#0F1423">林子轩</text>
 
-              <rect x="232" y="70" width="64" height="24" fill="#4874CB"/><text x="264" y="85" fill="#fff">华西营销部</text>
+              <rect x="232" y="70" width="64" height="24" fill="#4874CB"/><text x="264" y="85" fill="#fff">旺角快取店</text>
               <line x1="264" y1="94" x2="264" y2="100" stroke="#4874CB" stroke-width="1.5"/>
-              <rect x="232" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="264" y="115" fill="#0F1423">苏婉清</text>
+              <rect x="232" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="264" y="115" fill="#0F1423">Chloe 吴</text>
 
-              <rect x="306" y="70" width="64" height="24" fill="#4874CB"/><text x="338" y="85" fill="#fff">大客户部</text>
+              <rect x="306" y="70" width="64" height="24" fill="#4874CB"/><text x="338" y="85" fill="#fff">企业外送部</text>
               <line x1="338" y1="94" x2="338" y2="100" stroke="#4874CB" stroke-width="1.5"/>
-              <rect x="306" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="338" y="115" fill="#0F1423">顾言蹊</text>
+              <rect x="306" y="100" width="64" height="24" fill="#fff" stroke="#4874CB" stroke-width="1.2"/><text x="338" y="115" fill="#0F1423">Marcus 梁</text>
             </g>
           </svg>
         </div>
@@ -1748,86 +1859,88 @@ window.__loadPptxFallback = function() {
       <div>WHY WE BUILT THIS ENGINE</div>
     </header>
 
-    <div class="sec-head">
-      <h2 class="sec-title">为什么不做 HR 系统二开，也不再手工 PPT 拖框？</h2>
-      <div class="scribble" style="font-size:22px;transform:rotate(-2deg);">一边是 <span class="u">10 万+ 预算墙</span>，一边是 <span class="u">12.5h 熬眼活</span> ↓</div>
-    </div>
+    <div class="slide-body">
+      <div class="sec-head">
+        <h2 class="sec-title">为什么不做 HR 系统二开，也不再手工 PPT 拖框？</h2>
+        <div class="scribble" style="font-size:22px;transform:rotate(-2deg);">一边是 <span class="u">10 万+ 预算墙</span>，一边是 <span class="u">12.5h 熬眼活</span> ↓</div>
+      </div>
 
-    <div class="pinned-card table-card">
-      <svg class="pin-svg" width="114" height="36" style="top:-20px;left:34px;transform:rotate(-8deg);"><use href="#pin"/></svg>
-      <div class="table-clip">
-        <table class="cmp-table">
-          <thead>
-            <tr>
-              <th style="width:22%;">解决路径</th>
-              <th style="width:21%;">研发 / 采购投入</th>
-              <th style="width:23%;">50 部门月度出图耗时</th>
-              <th style="width:20%;">排版与口径准确性</th>
-              <th style="width:14%;">综合结论</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>传统 HR 系统定制二开</strong></td>
-              <td>￥10 万元+，排期数月</td>
-              <td>改样式需重新提 IT 需求</td>
-              <td>模板僵化，多级合并受限</td>
-              <td><span class="pill-no">HIGH COST</span></td>
-            </tr>
-            <tr>
-              <td><strong>HR 纯手工 PPT 拖框绘线</strong></td>
-              <td>￥0 现金，高昂隐性人力</td>
-              <td>12.5 小时/次（年耗 150h）</td>
-              <td>极易连线错位、漏部门、抄错数</td>
-              <td><span class="pill-part">高耗易错</span></td>
-            </tr>
-            <tr class="highlight-row">
-              <td><strong>本自动化全景引擎</strong></td>
-              <td>仅 3 个人天敏捷自研</td>
-              <td>导入底表 3 秒一键全量生成</td>
-              <td>底表直驱汇总 · 0 错连 · 矢量可改</td>
-              <td><span class="pill-yes">最优解</span></td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="pinned-card table-card">
+        <svg class="pin-svg" width="114" height="36" style="top:-20px;left:34px;transform:rotate(-8deg);"><use href="#pin"/></svg>
+        <div class="table-clip">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th style="width:22%;">解决路径</th>
+                <th style="width:21%;">研发 / 采购投入</th>
+                <th style="width:23%;">50 部门月度出图耗时</th>
+                <th style="width:20%;">排版与口径准确性</th>
+                <th style="width:14%;">综合结论</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>传统 HR 系统定制二开</strong></td>
+                <td>￥10 万元+，排期数月</td>
+                <td>改样式需重新提 IT 需求</td>
+                <td>模板僵化，多级合并受限</td>
+                <td><span class="pill-no">HIGH COST</span></td>
+              </tr>
+              <tr>
+                <td><strong>HR 纯手工 PPT 拖框绘线</strong></td>
+                <td>￥0 现金，高昂隐性人力</td>
+                <td>12.5 小时/次（年耗 150h）</td>
+                <td>极易连线错位、漏部门、抄错数</td>
+                <td><span class="pill-part">高耗易错</span></td>
+              </tr>
+              <tr class="highlight-row">
+                <td><strong>本自动化全景引擎</strong></td>
+                <td>仅 3 个人天敏捷自研</td>
+                <td>导入底表 3 秒一键全量生成</td>
+                <td>底表直驱汇总 · 0 错连 · 矢量可改</td>
+                <td><span class="pill-yes">最优解</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="pain-split">
+        <article class="pinned-card alt pain-card tilt-l">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;opacity:.72;">PAIN 01 · SYSTEM CUSTOMIZATION WALL</div>
+            <div class="pain-big">￥10 万+ 与数月等待</div>
+            <ul class="pain-list">
+              <li>商用 HR 系统自带架构图仅支持机械树状导出，无法按高管月度汇报口径组合展示「用工结构 + 平均司龄 + 正副职班子」。</li>
+              <li>按需定制开发报价动辄 <strong>￥10 万元以上</strong>、立项排期数月；后续高管想微调字体或新增多中心合并视图，又得二次付费。</li>
+            </ul>
+          </div>
+          <div class="scribble card-margin-foot">重开发根本追不上组织调整的速度！</div>
+        </article>
+
+        <article class="pinned-card alt2 pain-card">
+          <svg class="pin-svg" width="96" height="32" style="top:-16px;right:20px;transform:rotate(12deg);"><use href="#pin-open"/></svg>
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;opacity:.72;">PAIN 02 · MONTHLY MANUAL TORTURE</div>
+            <div class="pain-big">12.5 小时/次 × 12 月</div>
+            <ul class="pain-list">
+              <li>集团级组织涉及约 <strong>50 个一级部门</strong>、数百个下级团队；手工在 PPT 里拖文本框、对齐居中、拉正交线、手抄人数平均耗时 <strong>15 分钟/部门</strong>。</li>
+              <li>单次纯制图即硬耗 <strong>750 分钟（12.5 小时）</strong>，加上反复核数返工需 2–3 天；干部一调动、部门一合并就得推倒重画。</li>
+            </ul>
+          </div>
+          <div class="scribble card-margin-foot">把高价值 OD 人才逼成了“PPT 连线工”……</div>
+        </article>
       </div>
     </div>
 
-    <div class="pain-split">
-      <article class="pinned-card alt pain-card tilt-l">
-        <div>
-          <div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;opacity:.72;">PAIN 01 · SYSTEM CUSTOMIZATION WALL</div>
-          <div class="pain-big">￥10 万+ 与数月等待</div>
-          <ul class="pain-list">
-            <li>商用 HR 系统自带架构图仅支持机械树状导出，无法按高管月度汇报口径组合展示「用工结构 + 平均司龄 + 正副职班子」。</li>
-            <li>按需定制开发报价动辄 <strong>￥10 万元以上</strong>、立项排期数月；后续高管想微调字体或新增多中心合并视图，又得二次付费。</li>
-          </ul>
-        </div>
-        <div class="scribble card-margin-foot">重开发根本追不上组织调整的速度！</div>
-      </article>
-
-      <article class="pinned-card alt2 pain-card">
-        <svg class="pin-svg" width="96" height="32" style="top:-16px;right:20px;transform:rotate(12deg);"><use href="#pin-open"/></svg>
-        <div>
-          <div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;opacity:.72;">PAIN 02 · MONTHLY MANUAL TORTURE</div>
-          <div class="pain-big">12.5 小时/次 × 12 月</div>
-          <ul class="pain-list">
-            <li>集团级组织涉及约 <strong>50 个一级部门</strong>、数百个下级团队；手工在 PPT 里拖文本框、对齐居中、拉正交线、手抄人数平均耗时 <strong>15 分钟/部门</strong>。</li>
-            <li>单次纯制图即硬耗 <strong>750 分钟（12.5 小时）</strong>，加上反复核数返工需 2–3 天；干部一调动、部门一合并就得推倒重画。</li>
-          </ul>
-        </div>
-        <div class="scribble card-margin-foot">把高价值 OD 人才逼成了“PPT 连线工”……</div>
-      </article>
-    </div>
-
     <footer class="footer-chrome">
-      <span>PEPE'S COMPANY · PAIN POINT AUDIT</span>
+      <span>PEPE'S CAFE · PAIN POINT AUDIT</span>
       <span>02 / 07</span>
     </footer>
   </section>
 
   <!-- =========================================================
-       SCREEN 03: CORE ENGINE MECHANICS (3 PILLARS)
+       SCREEN 03: CORE ENGINE MECHANICS (3 PILLARS + PIPELINE)
   ========================================================== -->
   <section class="slide" id="s3">
     <header class="top-chrome">
@@ -1838,55 +1951,91 @@ window.__loadPptxFallback = function() {
       <div>HOW ONE SPREADSHEET BECOMES AN EXECUTIVE DECK</div>
     </header>
 
-    <div class="sec-head">
-      <h2 class="sec-title">一份结构化底表直驱，三大机制彻底终结手工排版</h2>
-      <div class="scribble" style="font-size:22px;transform:rotate(-1.5deg);">全部基于真实源码沉淀，经得起 <span class="u">逐行复盘</span></div>
-    </div>
+    <div class="slide-body">
+      <div class="sec-head">
+        <h2 class="sec-title">一份结构化底表直驱，三大机制彻底终结手工排版</h2>
+        <div class="scribble" style="font-size:22px;transform:rotate(-1.5deg);">全部基于真实源码沉淀，经得起 <span class="u">逐行复盘</span></div>
+      </div>
 
-    <div class="engine-grid">
-      <article class="pinned-card engine-card">
-        <svg class="pin-svg" width="94" height="30" style="top:-15px;right:20px;transform:rotate(10deg);"><use href="#pin"/></svg>
-        <div>
-          <div class="step-num-script">01</div>
-          <h3>底表直驱与自动汇总</h3>
-          <p>严格校验标准结构化底表字段，数据与图表单源同步，彻底消除人工搬运抄错。</p>
-          <ul class="engine-bullets">
-            <li><strong>实时加总防抄错</strong>：覆盖 7 类用工（正式/外包/实习/返聘/联培/顾问/兼职），自动汇总总人数与事业群合并总数。</li>
-            <li><strong>智能降噪隐藏</strong>：0 人用工项自动隐藏不占版面；无正副职记录的管理团队框自动隐去。</li>
-            <li><strong>结构防呆校验</strong>：导入缺页或格式异常时秒级精准报错，零门槛上手。</li>
-          </ul>
-        </div>
-        <div class="scribble card-margin-foot">改表即改图，杜绝“表图打架”！</div>
-      </article>
+      <div class="engine-grid">
+        <article class="pinned-card engine-card">
+          <svg class="pin-svg" width="94" height="30" style="top:-15px;right:20px;transform:rotate(10deg);"><use href="#pin"/></svg>
+          <div>
+            <div class="step-num-script">01</div>
+            <h3>底表直驱与自动汇总</h3>
+            <p>严格校验标准结构化底表字段，数据与图表单源同步，彻底消除人工搬运抄错。</p>
+            <ul class="engine-bullets">
+              <li><strong>实时加总防抄错</strong>：覆盖 7 类用工（正式 / 外包 / 实习 / 返聘 / 联培 / 顾问 / 兼职），自动汇总总人数与事业群合并总数。</li>
+              <li><strong>智能降噪隐藏</strong>：0 人用工项自动隐藏不占版面；无正副职记录的管理团队框自动隐去。</li>
+              <li><strong>结构防呆校验</strong>：导入缺页或格式异常时秒级精准报错，零门槛上手。</li>
+            </ul>
+          </div>
+          <div class="spec-strip">
+            <span class="spec-chip">7 类用工自动求和</span>
+            <span class="spec-chip">0 人项自动隐去</span>
+            <span class="spec-chip">空班组防噪隐藏</span>
+          </div>
+          <div class="scribble card-margin-foot">改表即改图，杜绝“表图打架”！</div>
+        </article>
 
-      <article class="pinned-card alt engine-card tilt-l">
-        <div>
-          <div class="step-num-script">02</div>
-          <h3>自适应弹性排版引擎</h3>
-          <p>用几何布局算法接管所有“对齐、折行、缩字、连线”机械活，再多部门也不挤不乱。</p>
-          <ul class="engine-bullets">
-            <li><strong>超 12 部门双排折行</strong>：下级部门 ≤6 居中单排；超过 12 个自动均衡拆分双排。</li>
-            <li><strong>4 档动态字号防截断</strong>：按部门数量（≤12 / 13–20 / 21–30 / &gt;30）自动微调字号，保证长名称完整呈现。</li>
-            <li><strong>等高对齐 + 正交连线</strong>：先扫描同排最高卡片统一等高，再用 SVG 实时绘制像素级正交树状连线。</li>
-          </ul>
-        </div>
-        <div class="scribble card-margin-foot">连线永远垂直居中，绝不歪 1 像素！</div>
-      </article>
+        <article class="pinned-card alt engine-card tilt-l">
+          <div>
+            <div class="step-num-script">02</div>
+            <h3>自适应弹性排版引擎</h3>
+            <p>用几何布局算法接管所有“对齐、折行、缩字、连线”机械活，再多部门也不挤不乱。</p>
+            <ul class="engine-bullets">
+              <li><strong>超 12 部门双排折行</strong>：下级部门 ≤6 居中单排；超过 12 个自动均衡拆分双排（如 14 部门拆为 7+7）。</li>
+              <li><strong>4 档动态字号防截断</strong>：按部门数量（≤12 / 13–20 / 21–30 / &gt;30）自动微调字号，保证长名称完整呈现。</li>
+              <li><strong>等高对齐 + 正交连线</strong>：先扫描同排最高卡片统一等高，再用 SVG 实时绘制像素级正交树状连线。</li>
+            </ul>
+          </div>
+          <div class="spec-strip">
+            <span class="spec-chip">≤6 单排 · &gt;12 双排</span>
+            <span class="spec-chip">4 档动态缩字</span>
+            <span class="spec-chip">SVG 像素正交</span>
+          </div>
+          <div class="scribble card-margin-foot">连线永远垂直居中，绝不歪 1 像素！</div>
+        </article>
 
-      <article class="pinned-card alt2 engine-card">
-        <svg class="pin-svg" width="90" height="32" style="top:-17px;left:22px;transform:rotate(-13deg);"><use href="#pin-open"/></svg>
-        <div>
-          <div class="step-num-script">03</div>
-          <h3>双视图与原生矢量 PPTX</h3>
-          <p>兼顾「浏览器即开即查」与「高管例会可二次编辑 PPT 交付」两种刚需场景。</p>
-          <ul class="engine-bullets">
-            <li><strong>单部门深度 + 6 宫格全景</strong>：一页细看单个中心树状结构，或将事业群下多中心等比缩放至 6 宫格全景自动分页。</li>
-            <li><strong>双引擎技术沉淀</strong>：覆盖浏览器前端即时引擎与 Python 矢量批产脚本，本次在线沙盒直接打通<strong>前端原生矢量 PPTX</strong>。</li>
-            <li><strong>纯前端本地隐私</strong>：所有计算均在浏览器完成，敏感人事底表零上传。</li>
-          </ul>
+        <article class="pinned-card alt2 engine-card">
+          <svg class="pin-svg" width="90" height="32" style="top:-17px;left:22px;transform:rotate(-13deg);"><use href="#pin-open"/></svg>
+          <div>
+            <div class="step-num-script">03</div>
+            <h3>双视图与原生矢量 PPTX</h3>
+            <p>兼顾「浏览器即开即查」与「高管例会可二次编辑 PPT 交付」两种刚需场景。</p>
+            <ul class="engine-bullets">
+              <li><strong>单中心深度 + 全景合并</strong>：一页细看单个中心树状结构，或将事业群下多中心等比缩放至多宫格全景自动分页。</li>
+              <li><strong>双引擎技术沉淀</strong>：覆盖浏览器前端即时引擎与 Python 矢量批产脚本，本次在线沙盒直接打通<strong>前端原生矢量 PPTX</strong>。</li>
+              <li><strong>纯前端本地隐私</strong>：所有计算均在浏览器完成，敏感人事底表零上传。</li>
+            </ul>
+          </div>
+          <div class="spec-strip">
+            <span class="spec-chip">单中心 + 2×2 全景</span>
+            <span class="spec-chip">16:9 白底商务蓝</span>
+            <span class="spec-chip">本地可编辑 PPTX</span>
+          </div>
+          <div class="scribble card-margin-foot">下一屏，亲手改几格数据试跑看看 →</div>
+        </article>
+      </div>
+
+      <div class="pinned-card alt engine-pipeline" aria-label="引擎处理四阶段流水线">
+        <div class="pipe-stage">
+          <div class="pipe-head"><span class="pipe-num">01</span><span class="pipe-title">录入花名册底表</span></div>
+          <div class="pipe-desc">结构化 Excel 工作表，改格子即改组织口径</div>
         </div>
-        <div class="scribble card-margin-foot">下一屏，亲手改几格数据试跑看看 →</div>
-      </article>
+        <div class="pipe-stage">
+          <div class="pipe-head"><span class="pipe-num">02</span><span class="pipe-title">自动求和与零值隐藏</span></div>
+          <div class="pipe-desc">7 类用工实时加总，0 人项与空班组自动降噪</div>
+        </div>
+        <div class="pipe-stage">
+          <div class="pipe-head"><span class="pipe-num">03</span><span class="pipe-title">弹性双排与等高 SVG</span></div>
+          <div class="pipe-desc">&gt;12 团队自动均分双排，4 档缩字 + 等高连线</div>
+        </div>
+        <div class="pipe-stage">
+          <div class="pipe-head"><span class="pipe-num">04</span><span class="pipe-title">16:9 看板与矢量 PPTX</span></div>
+          <div class="pipe-desc">单中心 / 全景秒切，导出原生可双击改字 PPT</div>
+        </div>
+      </div>
     </div>
 
     <footer class="footer-chrome">
@@ -1896,13 +2045,13 @@ window.__loadPptxFallback = function() {
   </section>
 
   <!-- =========================================================
-       SCREEN 04: LIVE INTERACTIVE SANDBOX (PEPE'S COMPANY)
+       SCREEN 04: LIVE INTERACTIVE SANDBOX (PEPE'S CAFE)
   ========================================================== -->
   <section class="slide" id="s4">
     <header class="top-chrome">
       <div class="brand-lockup">
         <svg width="28" height="14"><use href="#mark"/></svg>
-        <span>04 // LIVE INTERACTIVE SANDBOX · PEPE'S COMPANY</span>
+        <span>04 // LIVE INTERACTIVE SANDBOX · PEPE'S CAFE</span>
       </div>
       <div>① EDIT CELLS → ② SAVE &amp; DRAG .XLSX → ③ 3S GENERATE → ④ VECTOR PPTX</div>
     </header>
@@ -1912,9 +2061,9 @@ window.__loadPptxFallback = function() {
         <h2 class="sandbox-title">在线真机沙盒：改格子 → 拖进生成器 → 3 秒出图与矢量 PPTX</h2>
       </div>
       <div class="preset-tabs" id="preset-tabs">
-        <button class="preset-btn active" data-preset="0">① 大区营销中心（5 部门单排）</button>
-        <button class="preset-btn" data-preset="1">② 全球产研中心（14 部门双排）</button>
-        <button class="preset-btn" data-preset="2">③ 创新事业群（4 中心合并）</button>
+        <button class="preset-btn active" data-preset="0">① 港九门店运营中心（5 部门单排）</button>
+        <button class="preset-btn" data-preset="1">② 咖啡研发与供应链中心（14 团队双排）</button>
+        <button class="preset-btn" data-preset="2">③ 全渠道咖啡事业群（4 中心合并）</button>
       </div>
     </div>
 
@@ -1924,7 +2073,7 @@ window.__loadPptxFallback = function() {
         <div class="excel-ribbon">
           <div class="excel-file-id">
             <span>📗</span>
-            <span id="xl-filename">PepeCompany_大区营销中心.xlsx</span>
+            <span id="xl-filename">PepesCafe_港九门店运营中心.xlsx</span>
             <span class="excel-badge" id="xl-dirty-badge">可点击任意单元格修改</span>
           </div>
           <button class="excel-reset" id="btn-reset-preset" type="button">↺ 重置本案例</button>
@@ -2059,7 +2208,7 @@ window.__loadPptxFallback = function() {
     </div>
 
     <footer class="footer-chrome">
-      <span>PEPE'S COMPANY SANDBOX · 100% CLIENT-SIDE · REAL VECTOR PPTX EXPORT</span>
+      <span>PEPE'S CAFE SANDBOX · 100% CLIENT-SIDE · REAL VECTOR PPTX EXPORT</span>
       <span>04 / 07</span>
     </footer>
   </section>
@@ -2076,66 +2225,68 @@ window.__loadPptxFallback = function() {
       <div>COST AVOIDANCE &amp; RECURRING LABOR SAVINGS</div>
     </header>
 
-    <div class="sec-head">
-      <h2 class="sec-title">两笔硬核账本：3 个人天，同时打穿开发成本与月度人力</h2>
-      <div class="scribble" style="font-size:22px;transform:rotate(-1.8deg);">不画大饼，全按 <span class="u">保守真实口径</span> 核算</div>
-    </div>
+    <div class="slide-body">
+      <div class="sec-head">
+        <h2 class="sec-title">两笔硬核账本：3 个人天，同时打穿开发成本与月度人力</h2>
+        <div class="scribble" style="font-size:22px;transform:rotate(-1.8deg);">不画大饼，全按 <span class="u">保守真实口径</span> 核算</div>
+      </div>
 
-    <div class="roi-grid">
-      <article class="pinned-card roi-card tilt-l">
-        <svg class="pin-svg" width="102" height="32" style="top:-16px;right:24px;transform:rotate(12deg);"><use href="#pin"/></svg>
-        <div>
-          <div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;opacity:.75;">LEDGER A · BUILD VS BUY</div>
-          <div class="roi-hero-num">3<small>个人天</small></div>
-          <p style="font-size:14.5px;line-height:1.6;">
-            对比在商用 HR 系统中定制同类多级组织架构图与 PPT 导出模块（外部开发费 <strong>￥10 万元+</strong>、需求评审加开发周期数月），本项目通过 AI 协同开发，仅用 <strong>3 个人天</strong> 即完成多轮敏捷迭代并交付稳定终版。
-          </p>
-          <div class="bar-group">
-            <div class="bar-item">
-              <div class="bar-meta"><span>HR 系统外部定制二开</span><span style="color:var(--red);">￥100,000+ / 数月</span></div>
-              <div class="bar-rail"><div class="bar-fill-red" style="width:100%;"></div></div>
+      <div class="roi-grid">
+        <article class="pinned-card roi-card tilt-l">
+          <svg class="pin-svg" width="102" height="32" style="top:-16px;right:24px;transform:rotate(12deg);"><use href="#pin"/></svg>
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;opacity:.75;">LEDGER A · BUILD VS BUY</div>
+            <div class="roi-hero-num">3<small>个人天</small></div>
+            <p>
+              对比在商用 HR 系统中定制同类多级组织架构图与 PPT 导出模块（外部开发费 <strong>￥10 万元+</strong>、需求评审加开发周期数月），本项目通过 AI 协同开发，仅用 <strong>3 个人天</strong> 即完成多轮敏捷迭代并交付稳定终版。
+            </p>
+            <div class="bar-group">
+              <div class="bar-item">
+                <div class="bar-meta"><span>HR 系统外部定制二开</span><span style="color:var(--red);">￥100,000+ / 数月</span></div>
+                <div class="bar-rail"><div class="bar-fill-red" style="width:100%;"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-meta"><span>本项目 AI 敏捷自研终版</span><span>3 人天 / ￥0 外部开发费</span></div>
+                <div class="bar-rail"><div class="bar-fill-ink" style="width:6%;"></div></div>
+              </div>
             </div>
-            <div class="bar-item">
-              <div class="bar-meta"><span>本项目 AI 敏捷自研终版</span><span>3 人天 / ￥0 外部开发费</span></div>
-              <div class="bar-rail"><div class="bar-fill-ink" style="width:6%;"></div></div>
-            </div>
+            <ul class="pain-list" style="margin-top:12px;">
+              <li><strong>零立项阻塞</strong>：绕过漫长采购招标与供应商排期，3 天内完成原型到多轮反馈收敛。</li>
+              <li><strong>极速响应口径变更</strong>：新增多宫格全景合并或矢量 PPTX 导出，业务侧自主即可迭代。</li>
+            </ul>
           </div>
-          <ul class="pain-list" style="margin-top:12px;">
-            <li><strong>零立项阻塞</strong>：绕过漫长采购招标与供应商排期，3 天内完成原型到多轮反馈收敛。</li>
-            <li><strong>极速响应口径变更</strong>：新增 6 宫格全景合并或矢量 PPTX 导出，业务侧自主即可迭代。</li>
-          </ul>
-        </div>
-        <div class="scribble card-margin-foot">业务想改展示维度？自己半小时迭代上线！</div>
-      </article>
+          <div class="scribble card-margin-foot">业务想改展示维度？自己半小时迭代上线！</div>
+        </article>
 
-      <article class="pinned-card alt2 roi-card">
-        <svg class="pin-svg" width="94" height="32" style="top:-16px;left:24px;transform:rotate(-12deg);"><use href="#pin-open"/></svg>
-        <div>
-          <div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;opacity:.75;">LEDGER B · MONTHLY RECURRING LABOR</div>
-          <div class="roi-hero-num">150<small>小时 / 年</small></div>
-          <div class="formula-strip">
-            <div class="f-box"><strong>50 个</strong><span>一级部门</span></div>
-            <div class="f-box"><strong>15 分钟</strong><span>单部门手绘</span></div>
-            <div class="f-box"><strong>12.5 小时</strong><span>单次全量耗时</span></div>
-            <div class="f-box"><strong>× 12 月</strong><span>近 19 个工作日</span></div>
-          </div>
-          <div class="bar-group">
-            <div class="bar-item">
-              <div class="bar-meta"><span>50 部门单次纯手工 PPT 拖框绘线</span><span style="color:var(--red);">750 分钟（12.5 小时）</span></div>
-              <div class="bar-rail"><div class="bar-fill-red" style="width:100%;"></div></div>
+        <article class="pinned-card alt2 roi-card">
+          <svg class="pin-svg" width="94" height="32" style="top:-16px;left:24px;transform:rotate(-12deg);"><use href="#pin-open"/></svg>
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;opacity:.75;">LEDGER B · MONTHLY RECURRING LABOR</div>
+            <div class="roi-hero-num">150<small>小时 / 年</small></div>
+            <div class="formula-strip">
+              <div class="f-box"><strong>50 个</strong><span>一级部门</span></div>
+              <div class="f-box"><strong>15 分钟</strong><span>单部门手绘</span></div>
+              <div class="f-box"><strong>12.5 小时</strong><span>单次全量耗时</span></div>
+              <div class="f-box"><strong>× 12 月</strong><span>近 19 个工作日</span></div>
             </div>
-            <div class="bar-item">
-              <div class="bar-meta"><span>导入标准底表 · 引擎一键全量生成</span><span>3 秒（0.05 分钟）</span></div>
-              <div class="bar-rail"><div class="bar-fill-ink" style="width:2.5%;"></div></div>
+            <div class="bar-group">
+              <div class="bar-item">
+                <div class="bar-meta"><span>50 部门单次纯手工 PPT 拖框绘线</span><span style="color:var(--red);">750 分钟（12.5 小时）</span></div>
+                <div class="bar-rail"><div class="bar-fill-red" style="width:100%;"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-meta"><span>导入标准底表 · 引擎一键全量生成</span><span>3 秒（0.05 分钟）</span></div>
+                <div class="bar-rail"><div class="bar-fill-ink" style="width:2.5%;"></div></div>
+              </div>
             </div>
+            <ul class="pain-list" style="margin-top:12px;">
+              <li><strong>尚未计入返工账</strong>：实际每次大调架构后的核数纠偏往往再多耗 1–2 天，真实节省远超 150 小时。</li>
+              <li><strong>角色价值跃迁</strong>：从机械对齐连线中抽身，把精力投入编制效能分析与管理跨度诊断。</li>
+            </ul>
           </div>
-          <ul class="pain-list" style="margin-top:12px;">
-            <li><strong>尚未计入返工账</strong>：实际每次大调架构后的核数纠偏往往再多耗 1–2 天，真实节省远超 150 小时。</li>
-            <li><strong>角色价值跃迁</strong>：从机械对齐连线中抽身，把精力投入编制效能分析与管理跨度诊断。</li>
-          </ul>
-        </div>
-        <div class="scribble card-margin-foot">把 HR 从“PPT 绘线工具人”解放去做组织健康诊断！</div>
-      </article>
+          <div class="scribble card-margin-foot">把 HR 从“PPT 绘线工具人”解放去做组织健康诊断！</div>
+        </article>
+      </div>
     </div>
 
     <footer class="footer-chrome">
@@ -2156,76 +2307,78 @@ window.__loadPptxFallback = function() {
       <div>ZERO-CODE ADOPTION ACROSS ORGANIZATIONS</div>
     </header>
 
-    <div class="sec-head">
-      <h2 class="sec-title">换一份标准底表，四类高频企业 OD 场景零改造复用</h2>
-      <div class="scribble" style="font-size:22px;transform:rotate(-1.5deg);">不绑死特定系统，天然适配 <span class="u">任意中大型组织</span></div>
-    </div>
-
-    <div class="reuse-grid">
-      <article class="pinned-card reuse-card">
-        <svg class="pin-svg" width="88" height="28" style="top:-14px;right:18px;transform:rotate(10deg);"><use href="#pin"/></svg>
-        <div>
-          <div class="reuse-top">
-            <span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.13em;">SCENARIO 01</span>
-            <span class="pill-yes">月度高频</span>
-          </div>
-          <h3>集团与事业部月度组织盘点</h3>
-          <p>每逢月度经营例会或干部任免调整，只需更新标准 Excel 底表并拖入工具，全公司数十个一级部门架构图秒级刷新，汇报页永远对齐最新编制口径。</p>
-        </div>
-        <div style="margin-top:12px;padding-top:9px;border-top:1.5px dashed rgba(31,58,138,.4);display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;opacity:.8;">
-          <span>ROLE: HRBP / OD / SSC</span><span>CADENCE: MONTHLY</span>
-        </div>
-      </article>
-
-      <article class="pinned-card alt reuse-card tilt-l">
-        <div>
-          <div class="reuse-top">
-            <span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.13em;">SCENARIO 02</span>
-            <span class="pill-part">高管汇报</span>
-          </div>
-          <h3>管理层战略复盘与汇报</h3>
-          <p>通过「事业群全景合并视图」一屏鸟瞰各业务板块的人数体量与管理跨度，再下钻至「单部门深度架构树」审视正式/外包/实习用工配比与平均司龄。</p>
-        </div>
-        <div style="margin-top:12px;padding-top:9px;border-top:1.5px dashed rgba(31,58,138,.4);display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;opacity:.8;">
-          <span>OUTPUT: 16:9 VECTOR PPTX</span><span>DUAL VIEW</span>
-        </div>
-      </article>
-
-      <article class="pinned-card alt2 reuse-card">
-        <svg class="pin-svg" width="84" height="30" style="top:-16px;left:20px;transform:rotate(-13deg);"><use href="#pin-open"/></svg>
-        <div>
-          <div class="reuse-top">
-            <span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.13em;">SCENARIO 03</span>
-            <span class="pill-part">敏捷推演</span>
-          </div>
-          <h3>组织调整与架构重组推演</h3>
-          <p>在部门拆分、合并或新设业务线前期，OD 与 HRBP 直接在 Excel 修改几行映射关系即可即时生成可视化对比方案，让管理层讨论不再停留在抽象表格上。</p>
-        </div>
-        <div style="margin-top:12px;padding-top:9px;border-top:1.5px dashed rgba(31,58,138,.4);display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;opacity:.8;">
-          <span>WHAT-IF SIMULATION</span><span>3-SECOND ITERATION</span>
-        </div>
-      </article>
-
-      <article class="pinned-card reuse-card">
-        <div>
-          <div class="reuse-top">
-            <span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.13em;">SECURITY 04</span>
-            <span class="pill-yes">100% 离线</span>
-          </div>
-          <h3>纯前端本地运行 · 零泄露合规</h3>
-          <p>组织架构、编制人数与管理者名单属于企业核心高敏信息。本引擎所有解析、排版计算与 PPTX 打包均在用户本机浏览器内完成，不调用任何外部存储或云端接口。</p>
-        </div>
-        <div style="margin-top:12px;padding-top:9px;border-top:1.5px dashed rgba(31,58,138,.4);display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;opacity:.8;">
-          <span>PRIVACY: CLIENT-SIDE ONLY</span><span>ZERO CLOUD UPLOAD</span>
-        </div>
-      </article>
-    </div>
-
-    <div class="reuse-banner">
-      <div class="scribble" style="font-size:clamp(20px,1.7vw,25px);">
-        → 下一步演进方向：对接企业 HR 主数据接口（API），实现组织架构图 <span class="u">按月自动同步刷新</span>！
+    <div class="slide-body">
+      <div class="sec-head">
+        <h2 class="sec-title">换一份标准底表，四类高频企业 OD 场景零改造复用</h2>
+        <div class="scribble" style="font-size:22px;transform:rotate(-1.5deg);">不绑死特定系统，天然适配 <span class="u">任意中大型组织</span></div>
       </div>
-      <span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;white-space:nowrap;">READY TO SCALE</span>
+
+      <div class="reuse-grid">
+        <article class="pinned-card reuse-card">
+          <svg class="pin-svg" width="88" height="28" style="top:-14px;right:18px;transform:rotate(10deg);"><use href="#pin"/></svg>
+          <div>
+            <div class="reuse-top">
+              <span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.13em;">SCENARIO 01</span>
+              <span class="pill-yes">月度高频</span>
+            </div>
+            <h3>集团与事业部月度组织盘点</h3>
+            <p>每逢月度经营例会或干部任免调整，只需更新标准 Excel 底表并拖入工具，全公司数十个一级部门架构图秒级刷新，汇报页永远对齐最新编制口径。</p>
+          </div>
+          <div class="reuse-foot">
+            <span>ROLE: HRBP / OD / SSC</span><span>CADENCE: MONTHLY</span>
+          </div>
+        </article>
+
+        <article class="pinned-card alt reuse-card tilt-l">
+          <div>
+            <div class="reuse-top">
+              <span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.13em;">SCENARIO 02</span>
+              <span class="pill-part">高管汇报</span>
+            </div>
+            <h3>管理层战略复盘与汇报</h3>
+            <p>通过「事业群全景合并视图」一屏鸟瞰各业务板块的人数体量与管理跨度，再下钻至「单部门深度架构树」审视正式 / 外包 / 实习用工配比与平均司龄。</p>
+          </div>
+          <div class="reuse-foot">
+            <span>OUTPUT: 16:9 VECTOR PPTX</span><span>DUAL VIEW</span>
+          </div>
+        </article>
+
+        <article class="pinned-card alt2 reuse-card">
+          <svg class="pin-svg" width="84" height="30" style="top:-16px;left:20px;transform:rotate(-13deg);"><use href="#pin-open"/></svg>
+          <div>
+            <div class="reuse-top">
+              <span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.13em;">SCENARIO 03</span>
+              <span class="pill-part">敏捷推演</span>
+            </div>
+            <h3>组织调整与架构重组推演</h3>
+            <p>在部门拆分、合并或新设业务线前期，OD 与 HRBP 直接在 Excel 修改几行映射关系即可即时生成可视化对比方案，让管理层讨论不再停留在抽象表格上。</p>
+          </div>
+          <div class="reuse-foot">
+            <span>WHAT-IF SIMULATION</span><span>3-SECOND ITERATION</span>
+          </div>
+        </article>
+
+        <article class="pinned-card reuse-card">
+          <div>
+            <div class="reuse-top">
+              <span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.13em;">SECURITY 04</span>
+              <span class="pill-yes">100% 离线</span>
+            </div>
+            <h3>纯前端本地运行 · 零泄露合规</h3>
+            <p>组织架构、编制人数与管理者名单属于企业核心高敏信息。本引擎所有解析、排版计算与 PPTX 打包均在用户本机浏览器内完成，不调用任何外部存储或云端接口。</p>
+          </div>
+          <div class="reuse-foot">
+            <span>PRIVACY: CLIENT-SIDE ONLY</span><span>ZERO CLOUD UPLOAD</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="reuse-banner">
+        <div class="scribble" style="font-size:clamp(20px,1.7vw,25px);">
+          → 下一步演进方向：对接企业 HR 主数据接口（API），实现组织架构图 <span class="u">按月自动同步刷新</span>！
+        </div>
+        <span style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;white-space:nowrap;">READY TO SCALE</span>
+      </div>
     </div>
 
     <footer class="footer-chrome">
@@ -2273,7 +2426,7 @@ window.__loadPptxFallback = function() {
           <li><strong>独立设计与研发：</strong>Pepe Yeung（需求洞察 → 架构设计 → 前端排版与矢量 PPTX 引擎实现）</li>
           <li><strong>荣誉认可：</strong>2026 公司全员 AI 创新大赛 · 最佳员工赋能奖（全司 157 个提报案例仅评出 2 席）</li>
           <li><strong>另一同期获奖作品：</strong>AI 入职材料智能归档助手（AI 应用优秀案例 · Top 5 / 157）</li>
-          <li><strong>脱敏声明：</strong>本页中「Pepe's Company」及全部组织、人名、编制数据均为独立虚构的演示样本，零涉密信息。</li>
+          <li><strong>脱敏声明：</strong>本页中「Pepe's Cafe」及全部连锁咖啡组织、人名、编制数据均为独立虚构的演示样本，零涉密信息。</li>
         </ul>
       </aside>
     </main>
@@ -2300,123 +2453,123 @@ window.__loadPptxFallback = function() {
 
 <script>
 /* ============================================================================
-   1. PRESET VIRTUAL DATA — 100% DESENSITIZED "PEPE'S COMPANY"
+   1. PRESET VIRTUAL DATA — 100% DESENSITIZED "PEPE'S CAFE"
 ============================================================================ */
 const PRESET_TEMPLATES = [
   {
-    id: 'sales',
+    id: 'stores',
     mode: 'single',
-    fileBase: 'PepeCompany_大区营销中心',
-    divisionName: '大区营销中心',
+    fileBase: 'PepesCafe_港九门店运营中心',
+    divisionName: '港九门店运营中心',
     centers: [
       {
-        name: '大区营销中心',
+        name: '港九门店运营中心',
         tenure: 4.2,
-        mgmtMain: '陈知行',
-        mgmtDeps: '林疏影',
+        mgmtMain: 'Carmen（陈嘉欣）',
+        mgmtDeps: 'Jason（张志明）',
         cats: { formal: 132, outsource: 6, intern: 10, advisor: 0 },
         depts: [
-          { n: '华南营销部', l: '周景明' },
-          { n: '华东营销部', l: '沈清和' },
-          { n: '华北营销部', l: '陆明远' },
-          { n: '华西营销部', l: '苏婉清' },
-          { n: '大客户战略部', l: '顾言蹊' }
+          { n: '中环旗舰店区', l: 'Kelvin 黄' },
+          { n: '铜锣湾商圈区', l: 'Fiona 林' },
+          { n: '尖沙咀海港区', l: '林子轩' },
+          { n: '旺角快取店区', l: 'Chloe 吴' },
+          { n: '企业外送大客户部', l: 'Marcus 梁' }
         ]
       }
     ]
   },
   {
-    id: 'rnd',
+    id: 'roastery',
     mode: 'single',
-    fileBase: 'PepeCompany_全球产研中心14部门',
-    divisionName: '全球产研中心',
+    fileBase: 'PepesCafe_咖啡研发与供应链14团队',
+    divisionName: '咖啡研发与供应链中心',
     centers: [
       {
-        name: '全球产研中心',
+        name: '咖啡研发与供应链中心',
         tenure: 3.6,
-        mgmtMain: '许嘉树',
-        mgmtDeps: '宋知微、程砚秋',
+        mgmtMain: 'Raymond（何俊杰）',
+        mgmtDeps: 'Tiffany（郑凯晴）、Vincent（蔡文轩）',
         cats: { formal: 214, outsource: 18, intern: 22, advisor: 4 },
         depts: [
-          { n: '基础架构部', l: '叶景行' },
-          { n: 'AI 算法平台部', l: '唐书瑶' },
-          { n: '核心产品部', l: '梁思远' },
-          { n: '前端体验部', l: '韩若初' },
-          { n: '数据智能部', l: '纪明轩' },
-          { n: '质量效能部', l: '温知夏' },
-          { n: '安全合规部', l: '傅云深' },
-          { n: '移动端研发部', l: '季清岚' },
-          { n: '设计系统部', l: '裴景辰' },
-          { n: '开放生态部', l: '莫星河' },
-          { n: '海外本地化部', l: '江晚晴' },
-          { n: '商业中台部', l: '贺承泽' },
-          { n: '研发运维部', l: '魏知礼' },
-          { n: '前沿创新实验室', l: '谢昭宁' }
+          { n: '生豆寻源采购部', l: '刘浩然' },
+          { n: '精品烘焙工坊', l: 'Hazel 周' },
+          { n: '季节特调研发部', l: 'Bosco 潘' },
+          { n: '手工烘焙轻食部', l: '许思敏' },
+          { n: '冷链配送调度部', l: '郭朗然' },
+          { n: '食品安全与品控部', l: 'Michelle 邓' },
+          { n: '杯套与包装设计部', l: '谭芷晴' },
+          { n: '意式设备工程部', l: 'Jason 张' },
+          { n: '自助点单 App 部', l: 'Kelvin 黄' },
+          { n: '咖啡师学院', l: 'Fiona 林' },
+          { n: '会员私域运营部', l: '罗家朗' },
+          { n: '中央厨房调度部', l: '叶浩宇' },
+          { n: '门店品效督导部', l: '曾佩珊' },
+          { n: '可持续包装实验室', l: 'Carmen 陈' }
         ]
       }
     ]
   },
   {
-    id: 'division',
+    id: 'group',
     mode: 'panorama',
-    fileBase: 'PepeCompany_创新事业群合并',
-    divisionName: '创新事业群（4 中心全景）',
+    fileBase: 'PepesCafe_全渠道咖啡事业群合并',
+    divisionName: '全渠道咖啡事业群（4 中心全景）',
     centers: [
       {
-        name: '华南业务中心',
+        name: '港九核心门店中心',
         tenure: 4.5,
-        mgmtMain: '陈知行',
-        mgmtDeps: '林疏影',
+        mgmtMain: 'Carmen（陈嘉欣）',
+        mgmtDeps: 'Jason（张志明）',
         cats: { formal: 68, outsource: 4, intern: 6, advisor: 0 },
         depts: [
-          { n: '深圳直营部', l: '周景明' },
-          { n: '广州渠道部', l: '沈清和' },
-          { n: '闽粤运营部', l: '陆明远' },
-          { n: '交付支持组', l: '苏婉清' },
-          { n: '区域方案组', l: '顾言蹊' },
-          { n: '客户成功部', l: '叶景行' }
+          { n: '中环旗舰店区', l: 'Kelvin 黄' },
+          { n: '铜锣湾商圈区', l: 'Fiona 林' },
+          { n: '尖沙咀海港区', l: '林子轩' },
+          { n: '西九龙交通枢纽', l: 'Chloe 吴' },
+          { n: '太古写字楼店区', l: 'Marcus 梁' },
+          { n: '企业茶歇专送部', l: '刘浩然' }
         ]
       },
       {
-        name: '华东业务中心',
+        name: '新界及机场枢纽中心',
         tenure: 4.1,
-        mgmtMain: '许嘉树',
-        mgmtDeps: '宋知微',
+        mgmtMain: 'Raymond（何俊杰）',
+        mgmtDeps: 'Tiffany（郑凯晴）',
         cats: { formal: 74, outsource: 5, intern: 8, advisor: 1 },
         depts: [
-          { n: '上海大客户部', l: '唐书瑶' },
-          { n: '苏浙渠道部', l: '梁思远' },
-          { n: '行业生态部', l: '韩若初' },
-          { n: '华东交付部', l: '纪明轩' },
-          { n: '商机运营组', l: '温知夏' }
+          { n: '沙田社区店区', l: 'Hazel 周' },
+          { n: '荃湾及屯门区', l: 'Bosco 潘' },
+          { n: '机场航站楼专店', l: '许思敏' },
+          { n: '高铁口岸快取区', l: '郭朗然' },
+          { n: '新店选址拓展部', l: '谭芷晴' }
         ]
       },
       {
-        name: '智能产研中心',
+        name: '烘焙工坊与供应链中心',
         tenure: 3.4,
-        mgmtMain: '程砚秋',
-        mgmtDeps: '傅云深',
+        mgmtMain: 'Vincent（蔡文轩）',
+        mgmtDeps: 'Michelle（邓心怡）',
         cats: { formal: 92, outsource: 10, intern: 12, advisor: 2 },
         depts: [
-          { n: 'AI 引擎部', l: '季清岚' },
-          { n: '平台工程部', l: '裴景辰' },
-          { n: '产品设计部', l: '莫星河' },
-          { n: '测试保障部', l: '江晚晴' },
-          { n: '数据架构部', l: '贺承泽' },
-          { n: '安全研发组', l: '魏知礼' }
+          { n: '精品烘焙工坊', l: '叶浩宇' },
+          { n: '冷链仓配中心', l: '曾佩珊' },
+          { n: '中央轻食厨房', l: '罗家朗' },
+          { n: '品控与食安部', l: '林子轩' },
+          { n: '意式设备运维组', l: 'Jason 张' },
+          { n: '咖啡师培训学院', l: 'Fiona 林' }
         ]
       },
       {
-        name: '国际拓展中心',
+        name: '数字零售与精品豆中心',
         tenure: 3.9,
-        mgmtMain: '谢昭宁',
+        mgmtMain: 'Chloe（吴颖欣）',
         mgmtDeps: '',
         cats: { formal: 42, outsource: 3, intern: 4, advisor: 2 },
         depts: [
-          { n: '亚太业务部', l: '林知遥' },
-          { n: '欧洲合作部', l: '沈弈辰' },
-          { n: '跨境合规部', l: '周清欢' },
-          { n: '海外交付组', l: '陆书白' }
+          { n: '即饮瓶装零售部', l: 'Marcus 梁' },
+          { n: '挂耳及周边电商', l: '许思敏' },
+          { n: '点单小程序团队', l: 'Kelvin 黄' },
+          { n: '咖啡会员俱乐部', l: 'Hazel 周' }
         ]
       }
     ]
@@ -2483,6 +2636,7 @@ const el = {
 };
 
 function showToast(msg) {
+  if (window.__suppressToast) return;
   el.toast.textContent = msg;
   el.toast.classList.add('show');
   clearTimeout(showToast._t);
@@ -2856,7 +3010,7 @@ function renderCorporateSlideInto(container, snap, viewMode, singleIdx, isZoomed
           }).join('')}
         </div>
       </div>
-      <div class="c-foot">Pepe's Company · ${dateTag}</div>
+      <div class="c-foot">Pepe's Cafe · ${dateTag}</div>
     `;
     container.querySelectorAll('.pano-card').forEach(card => {
       card.addEventListener('click', () => {
@@ -2925,7 +3079,7 @@ function renderCorporateSlideInto(container, snap, viewMode, singleIdx, isZoomed
         `).join('')}
       </div>
     </div>
-    <div class="c-foot" style="font-size:${isZoomed ? '11px' : '8.5px'};">Pepe's Company · ${dateTag}</div>
+    <div class="c-foot" style="font-size:${isZoomed ? '11px' : '8.5px'};">Pepe's Cafe · ${dateTag}</div>
   `;
 
   // Equalize heights + draw pixel-accurate orthogonal SVG lines after DOM paints
@@ -3027,7 +3181,7 @@ function buildVectorPptxDeck(PptxCtor, snap) {
   const pptx = new PptxCtor();
   pptx.layout = 'LAYOUT_WIDE'; // 13.333 x 7.5 in
   pptx.author = 'Pepe Yeung';
-  pptx.company = "Pepe's Company";
+  pptx.company = "Pepe's Cafe";
   pptx.title = `${snap.divisionName} 组织架构概览`;
 
   const BLUE = '4874CB';
@@ -3043,10 +3197,10 @@ function buildVectorPptxDeck(PptxCtor, snap) {
   const sCover = pptx.addSlide();
   sCover.background = { color: DARK_BLUE };
   sCover.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 0.14, h: 7.5, fill: { color: ORANGE }, line: { color: ORANGE, width: 0 } });
-  sCover.addShape(pptx.ShapeType.ellipse, { x: 9.2, y: -1.4, w: 5.4, h: 5.4, fill: { color: BLUE, transparency: 45 }, line: { transparency: 100 } });
-  sCover.addShape(pptx.ShapeType.ellipse, { x: 10.6, y: 4.5, w: 3.4, h: 3.4, fill: { color: '6B93E0', transparency: 55 }, line: { transparency: 100 } });
-  sCover.addText("PEPE'S COMPANY · ORGANIZATIONAL STRUCTURE", { x: 1.0, y: 1.7, w: 10, h: 0.4, fontSize: 13, color: 'C7D6F5', charSpacing: 3, fontFace: FONT });
-  sCover.addText(`Pepe's Company\n${snap.divisionName}组织情况概览`, { x: 1.0, y: 2.3, w: 10.5, h: 2.0, fontSize: 38, bold: true, color: WHITE, fontFace: FONT, lineSpacingMultiple: 1.18 });
+  sCover.addShape(pptx.ShapeType.ellipse, { x: 8.6, y: 0.25, w: 4.4, h: 4.4, fill: { color: BLUE, transparency: 45 }, line: { transparency: 100 } });
+  sCover.addShape(pptx.ShapeType.ellipse, { x: 10.1, y: 4.25, w: 2.9, h: 2.9, fill: { color: '6B93E0', transparency: 55 }, line: { transparency: 100 } });
+  sCover.addText("PEPE'S CAFE · ORGANIZATIONAL STRUCTURE", { x: 1.0, y: 1.7, w: 10, h: 0.4, fontSize: 13, color: 'C7D6F5', charSpacing: 3, fontFace: FONT });
+  sCover.addText(`Pepe's Cafe\n${snap.divisionName}组织情况概览`, { x: 1.0, y: 2.3, w: 10.5, h: 2.0, fontSize: 38, bold: true, color: WHITE, fontFace: FONT, lineSpacingMultiple: 1.18 });
   sCover.addText('自动化全景看板与原生矢量 PPTX 引擎生成（所有文本框与连线均可双击编辑）', { x: 1.0, y: 4.65, w: 10, h: 0.5, fontSize: 15, color: 'DCE6FA', fontFace: FONT });
   sCover.addText(`Pepe Yeung · ${dateTag}`, { x: 8.6, y: 6.75, w: 4.2, h: 0.35, align: 'right', fontSize: 11, color: 'B4C7EB', fontFace: FONT });
 
@@ -3167,7 +3321,7 @@ function buildVectorPptxDeck(PptxCtor, snap) {
       });
     }
 
-    s.addText(`Pepe's Company · ${dateTag}`, { x: 9.2, y: 7.05, w: 3.6, h: 0.28, align: 'right', fontSize: 9, color: 'AEB8C6', fontFace: FONT });
+    s.addText(`Pepe's Cafe · ${dateTag}`, { x: 9.2, y: 7.05, w: 3.6, h: 0.28, align: 'right', fontSize: 9, color: 'AEB8C6', fontFace: FONT });
   }
 
   // --- OPTIONAL PANORAMA MERGED SLIDE (Preset 3) ---
@@ -3184,11 +3338,11 @@ function buildVectorPptxDeck(PptxCtor, snap) {
 
     const cols = 2, gapX = 0.28, gapY = 0.24;
     const cardW = (12.23 - gapX) / 2;
-    const cardH = 2.82;
+    const cardH = 2.76;
     snap.centers.slice(0, 4).forEach((c, idx) => {
       const r = Math.floor(idx / cols), ci = idx % cols;
       const cx = 0.55 + ci * (cardW + gapX);
-      const cy = 1.18 + r * (cardH + gapY);
+      const cy = 1.14 + r * (cardH + gapY);
       sp.addShape(pptx.ShapeType.rect, { x: cx, y: cy, w: cardW, h: cardH, fill: { color: 'FAFBFD' }, line: { color: 'C6D4EA', width: 1 } });
       sp.addShape(pptx.ShapeType.rect, { x: cx, y: cy, w: cardW, h: 0.42, fill: { color: BLUE }, line: { color: BLUE, width: 0 } });
       sp.addText(`${c.name}  ·  ${sumCenter(c)}人（均龄 ${c.tenure}年）`, {
@@ -3210,7 +3364,7 @@ function buildVectorPptxDeck(PptxCtor, snap) {
         sp.addText(d.l || '—', { x: sx + 0.02, y: sy + 0.4, w: subW - 0.04, h: 0.42, align: 'center', valign: 'middle', fontSize: 8.5, color: INK, fontFace: FONT });
       });
     });
-    sp.addText(`Pepe's Company · ${dateTag}`, { x: 9.2, y: 7.05, w: 3.6, h: 0.28, align: 'right', fontSize: 9, color: 'AEB8C6', fontFace: FONT });
+    sp.addText(`Pepe's Cafe · ${dateTag}`, { x: 9.2, y: 7.05, w: 3.6, h: 0.28, align: 'right', fontSize: 9, color: 'AEB8C6', fontFace: FONT });
   }
 
   // Add detailed vector slide for every center
@@ -3339,7 +3493,9 @@ if (location.protocol === 'file:') {
 if (qs.get('demo') === '1') {
   // Optional instant demo preview state for visual audit of Screen 4
   if (qs.get('preset')) loadPreset(Number(qs.get('preset')));
+  window.__suppressToast = true;
   document.getElementById('btn-save-xl').click();
+  window.__suppressToast = false;
   renderedSnapshot = deepClone(savedSnapshot);
   resultViewMode = renderedSnapshot.mode === 'panorama' ? 'panorama' : 'single';
   resultSingleCenterIdx = 0;
